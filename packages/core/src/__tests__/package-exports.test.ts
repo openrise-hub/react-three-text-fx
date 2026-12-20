@@ -88,4 +88,26 @@ describe("packages/core package exports and cleanup invariants", () => {
       expect(existsSync(path.join(repoRoot, relPath))).toBe(false);
     }
   });
+
+  it("avoids tilde ranges and upper-caps peerDependencies", () => {
+    const manifests = ["package.json", "packages/core/package.json", "apps/demo/package.json"];
+
+    for (const relPath of manifests) {
+      const pkg = readJson(path.join(repoRoot, relPath));
+      const allRanges = [
+        ...Object.values(pkg.dependencies ?? {}),
+        ...Object.values(pkg.devDependencies ?? {}),
+        ...Object.values(pkg.peerDependencies ?? {}),
+      ];
+      for (const range of allRanges) {
+        expect(range.startsWith("~")).toBe(false);
+      }
+    }
+
+    const corePkg = readJson(path.join(coreDir, "package.json"));
+    expect(corePkg.peerDependencies?.react).toBe("^19.0.0");
+    expect(corePkg.peerDependencies?.["react-dom"]).toBe("^19.0.0");
+    expect(corePkg.peerDependencies?.["@react-three/fiber"]).toBe("^9.0.0");
+    expect(corePkg.peerDependencies?.three).toBe(">=0.182.0 <0.200.0");
+  });
 });
