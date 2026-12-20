@@ -2,8 +2,12 @@ export type { BezierTextHandle, BezierTextProps } from "./components/BezierText"
 export { BezierText } from "./components/BezierText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
+export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
+export { FlipDotText } from "./components/FlipDotText";
 export type { GlitchTextHandle, GlitchTextProps } from "./components/GlitchText";
 export { GlitchText } from "./components/GlitchText";
+export type { HologramTextHandle, HologramTextProps } from "./components/HologramText";
+export { HologramText } from "./components/HologramText";
 export type {
   KineticMarqueeTextHandle,
   KineticMarqueeTextProps,
@@ -32,10 +36,13 @@ export type {
   TessellatedRippleTextProps,
 } from "./components/TessellatedRippleText";
 export { TessellatedRippleText } from "./components/TessellatedRippleText";
+export type { TrailEchoTextHandle, TrailEchoTextProps } from "./components/TrailEchoText";
+export { TrailEchoText } from "./components/TrailEchoText";
 export type { TwistRibbonTextHandle, TwistRibbonTextProps } from "./components/TwistRibbonText";
 export { TwistRibbonText } from "./components/TwistRibbonText";
 export type { VoxelTextHandle, VoxelTextProps } from "./components/VoxelText";
 export { VoxelText } from "./components/VoxelText";
 export type { KineticManifoldShape } from "./geometry/kinetic";
 export type { OrbitDirection } from "./geometry/orbit";
+export type { TrailPattern } from "./geometry/trail";
 export type { LiquidChromeFinish } from "./shaders/chrome";
