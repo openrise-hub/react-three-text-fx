@@ -1,14 +1,45 @@
 {
   "name": "react-three-text-fx",
   "version": "0.1.0",
-  "description": "Dynamic 3D typography for React.",
-  "main": "src/index.ts",
-  "module": "src/index.ts",
-  "types": "src/index.ts",
+  "description": "Procedural 3D typography effects for React Three Fiber.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/openrise-hub/react-three-text-fx.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/openrise-hub/react-three-text-fx#readme",
+  "bugs": {
+    "url": "https://github.com/openrise-hub/react-three-text-fx/issues"
+  },
+  "keywords": [
+    "react",
+    "three",
+    "react-three-fiber",
+    "r3f",
+    "3d-text",
+    "typography",
+    "webgl",
+    "shaders",
+    "animation"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "import": "./src/index.ts",
-      "types": "./src/index.ts"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -16,10 +47,11 @@
   ],
   "sideEffects": false,
   "dependencies": {
-    "gsap": "^3.13.0"
+    "gsap": "^3.15.1"
   },
   "scripts": {
-    "build": "tsup"
+    "build": "tsup && tsc -p tsconfig.build.json --emitDeclarationOnly && node -e \"import('node:fs').then((fs) => fs.writeFileSync('dist/index.d.cts', 'export * from \\x27./index.js\\x27;\\n'))\"",
+    "check": "tsc --noEmit"
   },
   "peerDependencies": {
     "react": ">=19.0.0",
@@ -28,9 +60,15 @@
     "@react-three/fiber": ">=9.0.0"
   },
   "devDependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
-    "tsup": "^8.0.0",
-    "typescript": "^5.4.0",
-    "three": "^0.187.0"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2"
   }
 }

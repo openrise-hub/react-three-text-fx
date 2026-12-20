@@ -1,6 +1,5 @@
-import React from "react";
-import { Button } from "@/components/retroui/Button";
 import { componentCards } from "@/components/landing/constants";
+import { Button } from "@/components/retroui/Button";
 
 export function ComponentsSection() {
   return (

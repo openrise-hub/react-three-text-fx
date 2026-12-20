@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useRef } from 'react';
-import { useFrame, useLoader, useThree } from '@react-three/fiber';
-import * as THREE from 'three';
-import gsap from 'gsap';
-import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
-import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
+import { useFrame, useLoader, useThree } from "@react-three/fiber";
+import gsap from "gsap";
+import { useEffect, useMemo, useRef } from "react";
+import * as THREE from "three";
+import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
+import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 
 export interface ExplodingTextProps {
   text: string | string[];
@@ -25,30 +25,33 @@ export interface ExplodingTextProps {
   repeatDelay?: number;
 }
 
-// Fibonacci sphere point distribution
 function fibSpherePoint(i: number, n: number, radius: number) {
   const G = Math.PI * (3 - Math.sqrt(5));
   const step = 2.0 / n;
-  
-  const y = i * step - 1 + (step * 0.5);
+
+  const y = i * step - 1 + step * 0.5;
   const r = Math.sqrt(1 - y * y);
   const phi = i * G;
   const x = Math.cos(phi) * r;
   const z = Math.sin(phi) * r;
-  
+
   return {
     x: x * radius,
     y: y * radius,
-    z: z * radius
+    z: z * radius,
   };
 }
 
-// Compute centroid of a triangle from positions
-function computeCentroid(positions: Float32Array, i0: number, i1: number, i2: number): THREE.Vector3 {
+function computeCentroid(
+  positions: Float32Array,
+  i0: number,
+  i1: number,
+  i2: number,
+): THREE.Vector3 {
   return new THREE.Vector3(
     (positions[i0 * 3] + positions[i1 * 3] + positions[i2 * 3]) / 3,
     (positions[i0 * 3 + 1] + positions[i1 * 3 + 1] + positions[i2 * 3 + 1]) / 3,
-    (positions[i0 * 3 + 2] + positions[i1 * 3 + 2] + positions[i2 * 3 + 2]) / 3
+    (positions[i0 * 3 + 2] + positions[i1 * 3 + 2] + positions[i2 * 3 + 2]) / 3,
   );
 }
 
@@ -80,7 +83,7 @@ function createExplosionMaterial(options: ExplosionMaterialOptions) {
     shininess: options.shininess,
     flatShading: true,
     side: THREE.DoubleSide,
-    transparent: true
+    transparent: true,
   });
 
   material.onBeforeCompile = (shader: ShaderLike) => {
@@ -104,35 +107,35 @@ function createExplosionMaterial(options: ExplosionMaterialOptions) {
 
     shader.vertexShader = shader.vertexShader
       .replace(
-        '#include <common>',
+        "#include <common>",
         [
-          '#include <common>',
-          'uniform float uTime;',
-          'attribute vec2 aAnimation;',
-          'attribute vec3 aEndPosition;',
-          'attribute vec4 aAxisAngle;',
-          vertexFunctions
-        ].join('\n')
+          "#include <common>",
+          "uniform float uTime;",
+          "attribute vec2 aAnimation;",
+          "attribute vec3 aEndPosition;",
+          "attribute vec4 aAxisAngle;",
+          vertexFunctions,
+        ].join("\n"),
       )
       .replace(
-        '#include <begin_vertex>',
+        "#include <begin_vertex>",
         [
-          'float tDelay = aAnimation.x;',
-          'float tDuration = aAnimation.y;',
-          'float tTime = clamp(uTime - tDelay, 0.0, tDuration);',
-          'float tProgress = easeCubicOut(tTime, 0.0, 1.0, tDuration);',
-          'vec3 transformed = vec3(position);',
-          'transformed = mix(transformed, aEndPosition, tProgress);',
-          'float angle = aAxisAngle.w * tProgress;',
-          'vec4 tQuat = quatFromAxisAngle(aAxisAngle.xyz, angle);',
-          'transformed = rotateVector(tQuat, transformed);'
-        ].join('\n')
+          "float tDelay = aAnimation.x;",
+          "float tDuration = aAnimation.y;",
+          "float tTime = clamp(uTime - tDelay, 0.0, tDuration);",
+          "float tProgress = easeCubicOut(tTime, 0.0, 1.0, tDuration);",
+          "vec3 transformed = vec3(position);",
+          "transformed = mix(transformed, aEndPosition, tProgress);",
+          "float angle = aAxisAngle.w * tProgress;",
+          "vec4 tQuat = quatFromAxisAngle(aAxisAngle.xyz, angle);",
+          "transformed = rotateVector(tQuat, transformed);",
+        ].join("\n"),
       );
 
     material.userData.uniforms = shader.uniforms;
   };
 
-  material.customProgramCacheKey = () => 'exploding-text-phong';
+  material.customProgramCacheKey = () => "exploding-text-phong";
   material.needsUpdate = true;
 
   return material;
@@ -140,17 +143,16 @@ function createExplosionMaterial(options: ExplosionMaterialOptions) {
 
 function createExplodingMesh(
   geometry: THREE.BufferGeometry,
-  options: ExplosionGeometryOptions
+  options: ExplosionGeometryOptions,
 ): ExplosionMeshData {
   geometry.computeBoundingBox();
   const maxLength = geometry.boundingBox?.max.length() ?? 0;
 
-  const positionAttr = geometry.getAttribute('position') as THREE.BufferAttribute;
+  const positionAttr = geometry.getAttribute("position") as THREE.BufferAttribute;
   const indexAttr = geometry.getIndex();
   const positions = positionAttr.array as Float32Array;
   const vertexCount = positionAttr.count;
 
-  // Determine face count - if no index, every 3 vertices is a face
   let faceCount: number;
   let getVertexIndices: (faceIdx: number) => [number, number, number];
 
@@ -160,19 +162,13 @@ function createExplodingMesh(
     getVertexIndices = (faceIdx: number) => [
       indices[faceIdx * 3],
       indices[faceIdx * 3 + 1],
-      indices[faceIdx * 3 + 2]
+      indices[faceIdx * 3 + 2],
     ];
   } else {
-    // Non-indexed geometry: every 3 vertices is a triangle
     faceCount = vertexCount / 3;
-    getVertexIndices = (faceIdx: number) => [
-      faceIdx * 3,
-      faceIdx * 3 + 1,
-      faceIdx * 3 + 2
-    ];
+    getVertexIndices = (faceIdx: number) => [faceIdx * 3, faceIdx * 3 + 1, faceIdx * 3 + 2];
   }
 
-  // Animation parameters
   const maxDelay = 0.0;
   const minDuration = options.animationDuration;
   const maxDuration = options.animationDuration;
@@ -180,41 +176,32 @@ function createExplodingMesh(
   const lengthFactor = 0.001;
   const animationDuration = maxDuration + maxDelay + stretch + lengthFactor * maxLength;
 
-  // Create buffer attributes for each vertex
   const aAnimation = new Float32Array(vertexCount * 2);
   const aEndPosition = new Float32Array(vertexCount * 3);
   const aAxisAngle = new Float32Array(vertexCount * 4);
 
-  // Process each face
   for (let faceIdx = 0; faceIdx < faceCount; faceIdx++) {
     const [i0, i1, i2] = getVertexIndices(faceIdx);
 
     const centroid = computeCentroid(positions, i0, i1, i2);
     const centroidN = centroid.clone().normalize();
 
-    // Animation timing
     const delay = (maxLength - centroid.length()) * lengthFactor;
     const duration = THREE.MathUtils.randFloat(minDuration, maxDuration);
 
-    // End position - fibonacci sphere distribution
     const point = fibSpherePoint(faceIdx, faceCount, options.particleRadius);
 
-    // Axis angle for rotation
     const axis = new THREE.Vector3(centroidN.x, -centroidN.y, -centroidN.z).normalize();
     const angle = Math.PI * THREE.MathUtils.randFloat(0.5, 2.0);
 
-    // Apply to all 3 vertices of this face
     for (const vertIdx of [i0, i1, i2]) {
-      // Animation (delay, duration)
       aAnimation[vertIdx * 2] = delay + stretch * Math.random();
       aAnimation[vertIdx * 2 + 1] = duration;
 
-      // End position
       aEndPosition[vertIdx * 3] = point.x;
       aEndPosition[vertIdx * 3 + 1] = point.y;
       aEndPosition[vertIdx * 3 + 2] = point.z;
 
-      // Axis angle
       aAxisAngle[vertIdx * 4] = axis.x;
       aAxisAngle[vertIdx * 4 + 1] = axis.y;
       aAxisAngle[vertIdx * 4 + 2] = axis.z;
@@ -222,10 +209,9 @@ function createExplodingMesh(
     }
   }
 
-  // Add attributes to geometry
-  geometry.setAttribute('aAnimation', new THREE.BufferAttribute(aAnimation, 2));
-  geometry.setAttribute('aEndPosition', new THREE.BufferAttribute(aEndPosition, 3));
-  geometry.setAttribute('aAxisAngle', new THREE.BufferAttribute(aAxisAngle, 4));
+  geometry.setAttribute("aAnimation", new THREE.BufferAttribute(aAnimation, 2));
+  geometry.setAttribute("aEndPosition", new THREE.BufferAttribute(aEndPosition, 3));
+  geometry.setAttribute("aAxisAngle", new THREE.BufferAttribute(aAxisAngle, 4));
 
   const material = createExplosionMaterial(options);
   const mesh = new THREE.Mesh(geometry, material);
@@ -251,7 +237,7 @@ export function ExplodingText({
   speed = 1,
   autoplay = true,
   yoyo = true,
-  repeatDelay = 0.5
+  repeatDelay = 0.5,
 }: ExplodingTextProps) {
   const { size } = useThree();
   const font = useLoader(FontLoader, fontPath);
@@ -281,7 +267,7 @@ export function ExplodingText({
         curveSegments,
         bevelEnabled: true,
         bevelSize,
-        bevelThickness
+        bevelThickness,
       });
 
       geometry.computeBoundingBox();
@@ -294,7 +280,7 @@ export function ExplodingText({
         animationDuration: duration,
         color,
         specular,
-        shininess
+        shininess,
       });
 
       const yOffset = totalHeight / 2 - lineIndex * lineHeight - lineHeight / 2;
@@ -315,7 +301,7 @@ export function ExplodingText({
     particleRadius,
     shininess,
     specular,
-    speed
+    speed,
   ]);
 
   useEffect(() => {
@@ -338,13 +324,13 @@ export function ExplodingText({
     const tl = gsap.timeline({
       repeat: -1,
       repeatDelay,
-      yoyo
+      yoyo,
     });
 
     tl.to(timelineState.current, {
       progress: 1,
       duration,
-      ease: 'power1.inOut'
+      ease: "power1.inOut",
     });
 
     return () => {
@@ -353,12 +339,15 @@ export function ExplodingText({
   }, [animationDuration, animationProgress, autoplay, repeatDelay, speed, yoyo]);
 
   useFrame(() => {
-    const progress = animationProgress !== undefined
-      ? THREE.MathUtils.clamp(animationProgress, 0, 1)
-      : timelineState.current.progress;
+    const progress =
+      animationProgress !== undefined
+        ? THREE.MathUtils.clamp(animationProgress, 0, 1)
+        : timelineState.current.progress;
 
     meshDataRef.current.forEach(({ mesh, animationDuration: meshDuration }) => {
-      const uniforms = mesh.material.userData?.uniforms as { uTime?: { value: number } } | undefined;
+      const uniforms = mesh.material.userData?.uniforms as
+        | { uTime?: { value: number } }
+        | undefined;
       if (uniforms?.uTime) {
         uniforms.uTime.value = meshDuration * progress;
       }

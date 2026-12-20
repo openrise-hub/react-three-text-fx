@@ -8,6 +8,6 @@ if (container) {
   createRoot(container).render(
     <React.StrictMode>
       <App />
-    </React.StrictMode>
+    </React.StrictMode>,
   );
 }

@@ -1,9 +1,8 @@
-import React from "react";
-import { SiteHeader } from "@/components/landing/SiteHeader";
-import { HeroSection } from "@/components/landing/HeroSection";
-import { FeaturesSection } from "@/components/landing/FeaturesSection";
-import { ShowcaseSection } from "@/components/landing/ShowcaseSection";
 import { ComponentsSection } from "@/components/landing/ComponentsSection";
+import { FeaturesSection } from "@/components/landing/FeaturesSection";
+import { HeroSection } from "@/components/landing/HeroSection";
+import { ShowcaseSection } from "@/components/landing/ShowcaseSection";
+import { SiteHeader } from "@/components/landing/SiteHeader";
 
 export default function App() {
   return (

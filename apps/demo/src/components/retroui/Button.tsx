@@ -1,4 +1,4 @@
-import * as React from "react";
+import type * as React from "react";
 import { cn } from "@/lib/utils";
 
 export type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -12,7 +12,7 @@ const variants: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
     "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-sm)] hover:bg-[var(--primary-hover)]",
   secondary:
-    "bg-[var(--secondary)] text-[var(--secondary-foreground)] shadow-[var(--shadow-sm)] hover:opacity-90"
+    "bg-[var(--secondary)] text-[var(--secondary-foreground)] shadow-[var(--shadow-sm)] hover:opacity-90",
 };
 
 export function Button({ className, variant = "primary", ...props }: ButtonProps) {

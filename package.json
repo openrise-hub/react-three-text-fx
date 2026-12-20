@@ -8,11 +8,19 @@
   ],
   "scripts": {
     "dev": "npm run -w apps/demo dev",
-    "build": "npm run -w packages/core build && npm run -w apps/demo build",
+    "build": "npm run build:core && npm run build:demo",
     "build:core": "npm run -w packages/core build",
-    "build:demo": "npm run -w apps/demo build"
+    "build:demo": "npm run -w apps/demo build",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "check": "npm run -w packages/core check && npm run -w apps/demo check",
+    "test": "vitest run",
+    "verify:pack": "publint packages/core && npm pack --dry-run -w packages/core"
   },
-  "dependencies": {
-    "three-bas": "^3.0.0"
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "publint": "^0.3.25",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   }
 }

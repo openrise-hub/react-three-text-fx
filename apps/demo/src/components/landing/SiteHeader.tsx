@@ -1,5 +1,3 @@
-import React from "react";
-
 export function SiteHeader() {
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">

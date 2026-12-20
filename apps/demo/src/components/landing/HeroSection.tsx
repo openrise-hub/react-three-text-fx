@@ -1,6 +1,5 @@
-import React from "react";
-import { Button } from "@/components/retroui/Button";
 import { PreviewDialog } from "@/components/landing/PreviewDialog";
+import { Button } from "@/components/retroui/Button";
 
 export function HeroSection() {
   return (
@@ -11,8 +10,8 @@ export function HeroSection() {
           Neon-brutalist 3D text effects built for R3F
         </h2>
         <p className="text-base leading-relaxed text-[var(--muted-foreground)]">
-          Drop expressive 3D typography into any React Three Fiber scene. Animate explosions,
-          glitch cuts, and cinematic motion with a clean, prop-driven API.
+          Drop expressive 3D typography into any React Three Fiber scene. Animate explosions, glitch
+          cuts, and cinematic motion with a clean, prop-driven API.
         </p>
         <div className="flex flex-wrap gap-3">
           <Button>Get started</Button>

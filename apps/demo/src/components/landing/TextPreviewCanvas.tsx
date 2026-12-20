@@ -1,4 +1,3 @@
-import React from "react";
 import { Canvas } from "@react-three/fiber";
 import { ExplodingText, type ExplodingTextProps } from "react-three-text-fx";
 
@@ -36,7 +35,7 @@ export function TextPreviewCanvas({
   speed = 1.25,
   autoplay,
   yoyo,
-  repeatDelay
+  repeatDelay,
 }: TextPreviewCanvasProps) {
   return (
     <div className={className}>
