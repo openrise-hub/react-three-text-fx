@@ -1,7 +1,7 @@
 {
   "name": "react-three-text-fx",
   "version": "0.1.0",
-  "description": "Procedural 3D typography effects for React Three Fiber.",
+  "description": "44 procedural 3D typography effects for React Three Fiber and Three.js.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -9,20 +9,27 @@
     "url": "git+https://github.com/openrise-hub/react-three-text-fx.git",
     "directory": "packages/core"
   },
-  "homepage": "https://github.com/openrise-hub/react-three-text-fx#readme",
+  "homepage": "https://fx.openrise.tech",
+  "author": "openrise-hub",
   "bugs": {
     "url": "https://github.com/openrise-hub/react-three-text-fx/issues"
   },
   "keywords": [
     "react",
     "three",
+    "threejs",
     "react-three-fiber",
     "r3f",
     "3d-text",
+    "3d-typography",
     "typography",
+    "text-effects",
     "webgl",
+    "glsl",
     "shaders",
-    "animation"
+    "kinetic-typography",
+    "animation",
+    "procedural"
   ],
   "engines": {
     "node": ">=22.18.0"
@@ -43,7 +50,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "sideEffects": false,
   "dependencies": {
