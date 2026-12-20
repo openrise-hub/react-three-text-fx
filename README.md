@@ -1,6 +1,6 @@
 # react-three-text-fx
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Sixteen components built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Twenty-four components built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 - `ExplodingText`: Fibonacci sphere shard explosion with centroid-origin rotation and transformed Phong normals
 - `GlitchText`: horizontal slice displacement, chromatic RGB tint offset, and scanline flicker
@@ -18,6 +18,14 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `HologramText`: additive Fresnel scanline shader paired with a synchronized `EdgesGeometry` wireframe pass and Y-axis scan reveal
 - `TrailEchoText`: additive chromatic motion-echo afterimages trailing along Lissajous, orbit, and wave curves
 - `FlipDotText`: single-draw-call instanced discs flipping 180 degrees across a 2D polygon-with-holes grid
+- `NeonTubeText`: volumetric bent-glass neon tubes with additive UV-surge halo glow and ballast flicker
+- `BalloonInflateText`: tessellated typography inflated along welded smooth normals into glossy floating foil balloons
+- `SliceStackText`: parallel color-graded `ShapeGeometry` strata slices swaying along Z
+- `BoidsFlockText`: instanced velocity-banked origami dart agents with steering, curl turbulence, and pointer scatter
+- `ClothBannerText`: pinned pure-TS Verlet physics cloth banner textured with crisp canvas typography (no typeface JSON required)
+- `GravityDropText`: pure-TS rigid-body gravity drop with bounce restitution, pairwise glyph collisions, and tap launch
+- `AsciiMatrixText`: single-draw-call instanced monospace glyph atlas masked to font silhouettes with vertical rain cascades
+- `ConstellationText`: surface-sampled star nodes connected by additive `LineSegments` filaments in gentle 3D drift
 
 https://github.com/user-attachments/assets/43bda4d2-65b5-476e-99c7-2fdace0dcccf
 
@@ -75,7 +83,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All sixteen components accept these common playback and accessibility props (all except `KineticMarqueeText` also accept `fontPath` and `fontSize`):
+All twenty-four components accept these common playback and accessibility props (all except `KineticMarqueeText` and `ClothBannerText` also accept `fontPath` and `fontSize`):
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -108,6 +116,14 @@ All sixteen components accept these common playback and accessibility props (all
 | `HologramText` | `wireColor` (`0x99f6ff`), `scanlineDensity` (`0.45`), `fresnelPower` (`2.2`), `flicker` (`0.25`), `revealDuration` (`2.6`) | `HologramTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
 | `TrailEchoText` | `trailCount` (`8`), `trailSpread` (`0.14`), `motionRadius` (`36`), `hueSpread` (`0.28`), `pattern` (`"lissajous"`) | `TrailEchoTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 | `FlipDotText` | `backColor` (`0x1e2028`), `dotSpacing` (`8`), `waveFrequency` (`2.6`), `flipSpeed` (`1.2`) | `FlipDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `NeonTubeText` | `coreColor` (`0xffffff`), `tubeRadius` (`2.2`), `glowIntensity` (`1.2`), `flicker` (`0.35`) | `NeonTubeTextHandle`: `play()`, `pause()`, `reset()`, `triggerFlicker()`, `setProgress(p)` |
+| `BalloonInflateText` | `inflation` (`4.2`), `creaseStrength` (`0.28`), `buoyancy` (`10`), `roughness` (`0.16`), `metalness` (`0.65`) | `BalloonInflateTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `SliceStackText` | `backColor` (`0x22d3ee`), `sliceCount` (`12`), `sliceGap` (`4.5`), `waveShear` (`14`) | `SliceStackTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `BoidsFlockText` | `boidCount` (`360`), `boidSize` (`4.5`), `turbulence` (`18`), `repelRadius` (`110`) | `BoidsFlockTextHandle`: `play()`, `pause()`, `scatter()`, `reset()`, `setProgress(p)` |
+| `ClothBannerText` | `backgroundColor` (`0x14151c`), `width` (`340`), `height` (`170`), `windStrength` (`26`), `gravity` (`14`) | `ClothBannerTextHandle`: `play()`, `pause()`, `gust()`, `reset()`, `setProgress(p)` |
+| `GravityDropText` | `gravity` (`420`), `restitution` (`0.58`), `dropHeight` (`180`), `cycleDuration` (`5`) | `GravityDropTextHandle`: `play()`, `pause()`, `drop()`, `launch()`, `setProgress(p)` |
+| `AsciiMatrixText` | `cellSize` (`8`), `rainSpeed` (`2.2`), `charset` (`"0123456789ABCDEF"`) | `AsciiMatrixTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `ConstellationText` | `nodeColor` (`0xffffff`), `nodeCount` (`280`), `linkDistance` (`26`), `driftAmplitude` (`5`), `pointSize` (`4.5`) | `ConstellationTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 

@@ -37,7 +37,15 @@ export type ComponentApiDoc = {
     | "MeltingText"
     | "HologramText"
     | "TrailEchoText"
-    | "FlipDotText";
+    | "FlipDotText"
+    | "NeonTubeText"
+    | "BalloonInflateText"
+    | "SliceStackText"
+    | "BoidsFlockText"
+    | "ClothBannerText"
+    | "GravityDropText"
+    | "AsciiMatrixText"
+    | "ConstellationText";
   summary: string;
   handle: string;
   props: ApiPropDoc[];
@@ -413,6 +421,178 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "2.6 / 1.2",
         description: "Diagonal sweep frequency and disc flip velocity.",
+      },
+    ],
+  },
+  {
+    name: "NeonTubeText",
+    summary:
+      "Extrudes font contours into volumetric glass neon tubes with additive halo glow and flicker.",
+    handle: "NeonTubeTextHandle { play, pause, reset, triggerFlicker, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "tubeRadius / glowIntensity",
+        type: "number / number",
+        defaultValue: "2.2 / 1.2",
+        description: "Glass tube radius and additive halo glow multiplier.",
+      },
+      {
+        name: "flicker",
+        type: "number",
+        defaultValue: "0.35",
+        description: "Ballast ignition flicker strength.",
+      },
+    ],
+  },
+  {
+    name: "BalloonInflateText",
+    summary:
+      "Inflates tessellated typography along welded smooth normals into glossy floating foil balloons.",
+    handle: "BalloonInflateTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "inflation / creaseStrength",
+        type: "number / number",
+        defaultValue: "4.2 / 0.28",
+        description: "Smooth normal inflation amount and midplane foil seam pinch.",
+      },
+      {
+        name: "buoyancy / roughness",
+        type: "number / number",
+        defaultValue: "10 / 0.16",
+        description: "Vertical floating amplitude and metallic foil roughness.",
+      },
+    ],
+  },
+  {
+    name: "SliceStackText",
+    summary: "Stacks parallel color-graded ShapeGeometry contour slices along Z with wave shear.",
+    handle: "SliceStackTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "sliceCount / sliceGap",
+        type: "number / number",
+        defaultValue: "12 / 4.5",
+        description: "Number of parallel strata slices and Z spacing between layers.",
+      },
+      {
+        name: "waveShear / backColor",
+        type: "number / ColorRepresentation",
+        defaultValue: "14 / 0x22d3ee",
+        description: "Lateral wave offset and rear strata gradient color.",
+      },
+    ],
+  },
+  {
+    name: "BoidsFlockText",
+    summary:
+      "Drives instanced origami dart agents with arrival steering, turbulence, and pointer scatter.",
+    handle: "BoidsFlockTextHandle { play, pause, scatter, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "boidCount / boidSize",
+        type: "number / number",
+        defaultValue: "360 / 4.5",
+        description: "Number of flocking dart agents and individual mesh scale.",
+      },
+      {
+        name: "turbulence / repelRadius",
+        type: "number / number",
+        defaultValue: "18 / 110",
+        description: "Curl turbulence strength and pointer scatter radius.",
+      },
+    ],
+  },
+  {
+    name: "ClothBannerText",
+    summary:
+      "Simulates a pinned Verlet-physics cloth banner textured with crisp canvas typography.",
+    handle: "ClothBannerTextHandle { play, pause, gust, reset, setProgress }",
+    props: [
+      {
+        name: "text / color",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0xffdb33",
+        description: "Banner label text and foreground ink color.",
+      },
+      {
+        name: "windStrength / gravity",
+        type: "number / number",
+        defaultValue: "26 / 14",
+        description: "Gusting Z-axis wind pressure and downward cloth sag.",
+      },
+      {
+        name: "width / height",
+        type: "number / number",
+        defaultValue: "340 / 170",
+        description: "Banner plane dimensions in scene units.",
+      },
+    ],
+  },
+  {
+    name: "GravityDropText",
+    summary:
+      "Drops extruded letters with rigid-body gravity, floor bounce, collisions, and tap launch.",
+    handle: "GravityDropTextHandle { play, pause, drop, launch, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "gravity / restitution",
+        type: "number / number",
+        defaultValue: "420 / 0.58",
+        description: "Downward acceleration and floor bounce elasticity.",
+      },
+      {
+        name: "dropHeight / cycleDuration",
+        type: "number / number",
+        defaultValue: "180 / 5",
+        description: "Initial drop elevation and auto-relaunch interval in seconds.",
+      },
+    ],
+  },
+  {
+    name: "AsciiMatrixText",
+    summary:
+      "Renders an instanced monospace glyph atlas masked to font silhouettes with rain cascades.",
+    handle: "AsciiMatrixTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "cellSize / rainSpeed",
+        type: "number / number",
+        defaultValue: "8 / 2.2",
+        description: "Atlas cell grid spacing and vertical rain cascade speed.",
+      },
+      {
+        name: "charset",
+        type: "string",
+        defaultValue: '"0123456789ABCDEF"',
+        description: "Characters drawn into the horizontal texture atlas strip.",
+      },
+    ],
+  },
+  {
+    name: "ConstellationText",
+    summary:
+      "Links surface-sampled star nodes with additive LineSegments filaments in gentle 3D drift.",
+    handle: "ConstellationTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "nodeCount / linkDistance",
+        type: "number / number",
+        defaultValue: "280 / 26",
+        description: "Number of star vertices and maximum neighbor connection distance.",
+      },
+      {
+        name: "driftAmplitude / pointSize",
+        type: "number / number",
+        defaultValue: "5 / 4.5",
+        description: "Node breathing displacement and glowing star sprite size.",
       },
     ],
   },

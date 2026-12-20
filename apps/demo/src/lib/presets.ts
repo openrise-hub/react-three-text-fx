@@ -21,7 +21,15 @@ export type EffectKind =
   | "melting"
   | "hologram"
   | "trail"
-  | "flipdot";
+  | "flipdot"
+  | "neon"
+  | "balloon"
+  | "slice"
+  | "boids"
+  | "cloth"
+  | "gravity"
+  | "ascii"
+  | "constellation";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -85,6 +93,25 @@ export type PlaygroundState = {
   dotSpacing: number;
   flipSpeed: number;
   backColor: string;
+  tubeRadius: number;
+  glowIntensity: number;
+  inflation: number;
+  creaseStrength: number;
+  buoyancy: number;
+  sliceGap: number;
+  waveShear: number;
+  boidCount: number;
+  boidSize: number;
+  turbulence: number;
+  windStrength: number;
+  gravity: number;
+  restitution: number;
+  dropHeight: number;
+  cellSize: number;
+  rainSpeed: number;
+  nodeCount: number;
+  linkDistance: number;
+  driftAmplitude: number;
 };
 
 export type EffectPreset = {
@@ -112,6 +139,14 @@ export const EFFECT_META: { value: EffectKind; label: string; component: string 
   { value: "hologram", label: "Hologram", component: "HologramText" },
   { value: "trail", label: "Trail", component: "TrailEchoText" },
   { value: "flipdot", label: "FlipDot", component: "FlipDotText" },
+  { value: "neon", label: "Neon", component: "NeonTubeText" },
+  { value: "balloon", label: "Balloon", component: "BalloonInflateText" },
+  { value: "slice", label: "Slice", component: "SliceStackText" },
+  { value: "boids", label: "Boids", component: "BoidsFlockText" },
+  { value: "cloth", label: "Cloth", component: "ClothBannerText" },
+  { value: "gravity", label: "Gravity", component: "GravityDropText" },
+  { value: "ascii", label: "ASCII", component: "AsciiMatrixText" },
+  { value: "constellation", label: "Plexus", component: "ConstellationText" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -184,6 +219,25 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   dotSpacing: 8,
   flipSpeed: 1.2,
   backColor: "#1e2028",
+  tubeRadius: 2.2,
+  glowIntensity: 1.2,
+  inflation: 4.2,
+  creaseStrength: 0.28,
+  buoyancy: 10,
+  sliceGap: 4.5,
+  waveShear: 14,
+  boidCount: 360,
+  boidSize: 4.5,
+  turbulence: 18,
+  windStrength: 26,
+  gravity: 420,
+  restitution: 0.58,
+  dropHeight: 180,
+  cellSize: 8,
+  rainSpeed: 2.2,
+  nodeCount: 280,
+  linkDistance: 26,
+  driftAmplitude: 5,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -457,6 +511,131 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       flipSpeed: 1.2,
     },
   },
+  {
+    id: "neon-sign",
+    label: "Neon Sign",
+    effect: "neon",
+    summary: "Bent glass tubes with glowing additive halos and ballast flicker.",
+    values: {
+      effect: "neon",
+      text: "NEON FX",
+      color: "#ff4d8d",
+      fontSize: 86,
+      tubeRadius: 2.4,
+      glowIntensity: 1.25,
+      flicker: 0.35,
+    },
+  },
+  {
+    id: "foil-balloon",
+    label: "Foil Balloon",
+    effect: "balloon",
+    summary: "Smooth welded normals inflated into buoyant metallic foil lettering.",
+    values: {
+      effect: "balloon",
+      text: "PUFFY",
+      color: "#ff4d8d",
+      fontSize: 88,
+      depth: 22,
+      inflation: 4.2,
+      creaseStrength: 0.28,
+      buoyancy: 10,
+      chromeRoughness: 0.16,
+    },
+  },
+  {
+    id: "acrylic-stack",
+    label: "Acrylic Stack",
+    effect: "slice",
+    summary: "Parallel color-graded contour slices swaying in architectural strata.",
+    values: {
+      effect: "slice",
+      text: "SLICE",
+      color: "#ffdb33",
+      backColor: "#22d3ee",
+      fontSize: 88,
+      sliceCount: 12,
+      sliceGap: 4.5,
+      waveShear: 14,
+    },
+  },
+  {
+    id: "paper-flock",
+    label: "Paper Flock",
+    effect: "boids",
+    summary: "Velocity-banked origami darts swarming into crisp typography.",
+    values: {
+      effect: "boids",
+      text: "FLOCK",
+      color: "#ffdb33",
+      fontSize: 88,
+      depth: 14,
+      boidCount: 360,
+      boidSize: 4.5,
+      turbulence: 18,
+      repelRadius: 110,
+    },
+  },
+  {
+    id: "silk-banner",
+    label: "Silk Banner",
+    effect: "cloth",
+    summary: "Verlet physics cloth banner pinned along top anchors with wind gusts.",
+    values: {
+      effect: "cloth",
+      text: "CLOTH FX",
+      color: "#ffdb33",
+      windStrength: 26,
+      gravity: 14,
+    },
+  },
+  {
+    id: "gravity-drop",
+    label: "Gravity Drop",
+    effect: "gravity",
+    summary: "Rigid-body letters falling with bounce, friction, and glyph collisions.",
+    values: {
+      effect: "gravity",
+      text: "DROP FX",
+      color: "#ffdb33",
+      fontSize: 80,
+      depth: 18,
+      gravity: 420,
+      restitution: 0.58,
+      dropHeight: 180,
+    },
+  },
+  {
+    id: "matrix-rain",
+    label: "Matrix Rain",
+    effect: "ascii",
+    summary: "Instanced monospace atlas rain cascading across glyph silhouettes.",
+    values: {
+      effect: "ascii",
+      text: "MATRIX",
+      color: "#4ade80",
+      fontSize: 88,
+      cellSize: 8,
+      rainSpeed: 2.2,
+    },
+  },
+  {
+    id: "star-plexus",
+    label: "Star Plexus",
+    effect: "constellation",
+    summary: "Connected star nodes and additive filaments breathing across glyphs.",
+    values: {
+      effect: "constellation",
+      text: "PLEXUS",
+      color: "#60a5fa",
+      fontSize: 88,
+      depth: 14,
+      nodeCount: 280,
+      linkDistance: 26,
+      driftAmplitude: 5,
+      pointSize: 4.5,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -471,7 +650,7 @@ export function generateEffectSnippet(state: PlaygroundState): string {
   const componentName = meta.component;
 
   const commonProps =
-    state.effect === "kinetic"
+    state.effect === "kinetic" || state.effect === "cloth"
       ? [
           `text={${textExpr}}`,
           `color="${state.color}"`,
@@ -493,7 +672,11 @@ export function generateEffectSnippet(state: PlaygroundState): string {
     state.effect !== "stroke" &&
     state.effect !== "voxel" &&
     state.effect !== "kinetic" &&
-    state.effect !== "flipdot"
+    state.effect !== "flipdot" &&
+    state.effect !== "neon" &&
+    state.effect !== "slice" &&
+    state.effect !== "cloth" &&
+    state.effect !== "ascii"
   ) {
     commonProps.push(`depth={${state.depth}}`);
   }
@@ -615,6 +798,50 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `waveFrequency={${state.waveFrequency}}`,
       `flipSpeed={${state.flipSpeed}}`,
       `backColor="${state.backColor}"`,
+    );
+  } else if (state.effect === "neon") {
+    specificProps.push(
+      `tubeRadius={${state.tubeRadius}}`,
+      `glowIntensity={${state.glowIntensity}}`,
+      `flicker={${state.flicker}}`,
+    );
+  } else if (state.effect === "balloon") {
+    specificProps.push(
+      `inflation={${state.inflation}}`,
+      `creaseStrength={${state.creaseStrength}}`,
+      `buoyancy={${state.buoyancy}}`,
+      `roughness={${state.chromeRoughness}}`,
+    );
+  } else if (state.effect === "slice") {
+    specificProps.push(
+      `backColor="${state.backColor}"`,
+      `sliceCount={${state.sliceCount}}`,
+      `sliceGap={${state.sliceGap}}`,
+      `waveShear={${state.waveShear}}`,
+    );
+  } else if (state.effect === "boids") {
+    specificProps.push(
+      `boidCount={${state.boidCount}}`,
+      `boidSize={${state.boidSize}}`,
+      `turbulence={${state.turbulence}}`,
+      `repelRadius={${state.repelRadius}}`,
+    );
+  } else if (state.effect === "cloth") {
+    specificProps.push(`windStrength={${state.windStrength}}`, `gravity={${state.gravity}}`);
+  } else if (state.effect === "gravity") {
+    specificProps.push(
+      `gravity={${state.gravity}}`,
+      `restitution={${state.restitution}}`,
+      `dropHeight={${state.dropHeight}}`,
+    );
+  } else if (state.effect === "ascii") {
+    specificProps.push(`cellSize={${state.cellSize}}`, `rainSpeed={${state.rainSpeed}}`);
+  } else if (state.effect === "constellation") {
+    specificProps.push(
+      `nodeCount={${state.nodeCount}}`,
+      `linkDistance={${state.linkDistance}}`,
+      `driftAmplitude={${state.driftAmplitude}}`,
+      `pointSize={${state.pointSize}}`,
     );
   }
 
