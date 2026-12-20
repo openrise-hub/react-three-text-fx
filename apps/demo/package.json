@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@radix-ui/react-dialog": "^1.1.15",
-    "@radix-ui/react-visually-hidden": "^1.2.4",
     "@react-three/fiber": "^9.8.2",
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/react": "^0.1.0-beta.26",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "gsap": "^3.15.1",

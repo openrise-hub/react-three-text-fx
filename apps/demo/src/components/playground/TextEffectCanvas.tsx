@@ -1,0 +1,112 @@
+import { Canvas } from "@react-three/fiber";
+import { Suspense } from "react";
+import { ExplodingText, GlitchText, OrbitText } from "react-three-text-fx";
+import { WebGLErrorBoundary } from "@/components/playground/WebGLErrorBoundary";
+import type { PlaygroundState } from "@/lib/presets";
+
+export const LOCAL_FONT_PATH = `${import.meta.env.BASE_URL}fonts/helvetiker_bold.typeface.json`;
+
+export type TextEffectCanvasProps = {
+  state: PlaygroundState;
+  cameraZ?: number;
+  className?: string;
+  paused?: boolean;
+};
+
+export function TextEffectCanvas({
+  state,
+  cameraZ = 520,
+  className,
+  paused = false,
+}: TextEffectCanvasProps) {
+  if (paused) {
+    return (
+      <div className={className} data-paused="true" style={{ background: "var(--canvas-bg)" }}>
+        <div className="flex h-full w-full items-center justify-center p-6 text-center text-sm font-semibold uppercase tracking-wider text-[#b4b4bc]">
+          Paused while fullscreen preview is open
+        </div>
+      </div>
+    );
+  }
+
+  const displayText = state.text.trim() || "TEXT FX";
+  const progressProp = state.useManualProgress ? state.progress : undefined;
+
+  return (
+    <div className={className} style={{ background: "var(--canvas-bg)" }}>
+      <WebGLErrorBoundary>
+        <Suspense
+          fallback={
+            <div className="flex h-full w-full items-center justify-center text-xs font-semibold uppercase tracking-widest text-[#b4b4bc]">
+              Loading 3D font…
+            </div>
+          }
+        >
+          <Canvas
+            className="!h-full !w-full"
+            dpr={[1, 2]}
+            camera={{ position: [0, 0, cameraZ], fov: 55 }}
+          >
+            <color attach="background" args={["#0c0c0f"]} />
+            <ambientLight intensity={0.55} />
+            <directionalLight position={[1, 1, 2]} intensity={1.15} />
+            <directionalLight position={[-1, -0.5, -1]} intensity={0.45} color="#fae583" />
+
+            {state.effect === "exploding" ? (
+              <ExplodingText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                particleRadius={state.particleRadius}
+                animationDuration={state.animationDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                yoyo={state.yoyo}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "glitch" ? (
+              <GlitchText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                intensity={state.intensity}
+                sliceCount={state.sliceCount}
+                chromaticOffset={state.chromaticOffset}
+                scanlineDensity={state.scanlineDensity}
+                interval={state.interval}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "orbit" ? (
+              <OrbitText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                radius={state.radius}
+                tilt={state.tilt}
+                speed={state.speed}
+                direction={state.direction}
+                animationProgress={progressProp}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+          </Canvas>
+        </Suspense>
+      </WebGLErrorBoundary>
+    </div>
+  );
+}
