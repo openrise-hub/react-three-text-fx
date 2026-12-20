@@ -7,15 +7,27 @@ import {
 } from "../lib/presets";
 
 describe("playground presets and TSX snippet generator", () => {
-  it("provides presets for all sixteen exported effects", () => {
-    expect(EFFECT_META.length).toBe(16);
+  it("provides presets for all twenty-four exported effects", () => {
+    expect(EFFECT_META.length).toBe(24);
     const effects = new Set(EFFECT_PRESETS.map((preset) => preset.effect));
     for (const meta of EFFECT_META) {
       expect(effects.has(meta.value)).toBe(true);
     }
   });
 
-  it("generates valid TSX snippets for all sixteen effect components", () => {
+  it("generates valid TSX snippets for all twenty-four effect components", () => {
+    const noFontEffects = new Set(["kinetic", "cloth"]);
+    const noDepthEffects = new Set([
+      "kinetic",
+      "cloth",
+      "stroke",
+      "voxel",
+      "flipdot",
+      "neon",
+      "slice",
+      "ascii",
+    ]);
+
     for (const meta of EFFECT_META) {
       const snippet = generateEffectSnippet({
         ...DEFAULT_PLAYGROUND_STATE,
@@ -29,14 +41,13 @@ describe("playground presets and TSX snippet generator", () => {
       expect(snippet).toContain(`<${meta.component}`);
       expect(snippet).toContain('text={"HELLO"}');
       expect(snippet).toContain("animationProgress={0.42}");
-      if (meta.value === "kinetic") {
+      if (noFontEffects.has(meta.value)) {
         expect(snippet).not.toContain("fontPath=");
         expect(snippet).not.toContain("fontSize=");
-        expect(snippet).not.toContain("depth=");
       } else {
         expect(snippet).toContain("fontPath=");
       }
-      if (meta.value === "flipdot") {
+      if (noDepthEffects.has(meta.value)) {
         expect(snippet).not.toContain("depth=");
       }
     }

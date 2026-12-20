@@ -329,7 +329,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           </div>
 
           <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
-            {state.effect !== "kinetic" ? (
+            {state.effect !== "kinetic" && state.effect !== "cloth" ? (
               <SliderRow
                 label="Font size"
                 value={state.fontSize}
@@ -342,7 +342,11 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             {state.effect !== "stroke" &&
             state.effect !== "voxel" &&
             state.effect !== "kinetic" &&
-            state.effect !== "flipdot" ? (
+            state.effect !== "flipdot" &&
+            state.effect !== "neon" &&
+            state.effect !== "slice" &&
+            state.effect !== "cloth" &&
+            state.effect !== "ascii" ? (
               <SliderRow
                 label="Depth"
                 value={state.depth}
@@ -1010,6 +1014,246 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                 max={3.5}
                 step={0.1}
                 onChange={(value) => update("flipSpeed", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "neon" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Tube radius"
+                value={state.tubeRadius}
+                min={0.8}
+                max={5}
+                step={0.2}
+                onChange={(value) => update("tubeRadius", value)}
+              />
+              <SliderRow
+                label="Glow intensity"
+                value={state.glowIntensity}
+                min={0.4}
+                max={2.4}
+                step={0.1}
+                onChange={(value) => update("glowIntensity", value)}
+              />
+              <SliderRow
+                label="Flicker"
+                value={state.flicker}
+                min={0}
+                max={1}
+                step={0.05}
+                onChange={(value) => update("flicker", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "balloon" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Inflation"
+                value={state.inflation}
+                min={0}
+                max={10}
+                step={0.2}
+                onChange={(value) => update("inflation", value)}
+              />
+              <SliderRow
+                label="Crease strength"
+                value={state.creaseStrength}
+                min={0}
+                max={0.8}
+                step={0.04}
+                onChange={(value) => update("creaseStrength", value)}
+              />
+              <SliderRow
+                label="Buoyancy"
+                value={state.buoyancy}
+                min={0}
+                max={24}
+                step={1}
+                onChange={(value) => update("buoyancy", value)}
+              />
+              <SliderRow
+                label="Roughness"
+                value={state.chromeRoughness}
+                min={0.04}
+                max={0.5}
+                step={0.02}
+                onChange={(value) => update("chromeRoughness", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "slice" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Slice count"
+                value={state.sliceCount}
+                min={4}
+                max={22}
+                step={1}
+                onChange={(value) => update("sliceCount", value)}
+              />
+              <SliderRow
+                label="Slice gap"
+                value={state.sliceGap}
+                min={1.5}
+                max={10}
+                step={0.5}
+                onChange={(value) => update("sliceGap", value)}
+              />
+              <SliderRow
+                label="Wave shear"
+                value={state.waveShear}
+                min={0}
+                max={32}
+                step={1}
+                onChange={(value) => update("waveShear", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "boids" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Boid count"
+                value={state.boidCount}
+                min={100}
+                max={900}
+                step={20}
+                onChange={(value) => update("boidCount", value)}
+              />
+              <SliderRow
+                label="Boid size"
+                value={state.boidSize}
+                min={2}
+                max={9}
+                step={0.5}
+                onChange={(value) => update("boidSize", value)}
+              />
+              <SliderRow
+                label="Turbulence"
+                value={state.turbulence}
+                min={0}
+                max={50}
+                step={2}
+                onChange={(value) => update("turbulence", value)}
+              />
+              <SliderRow
+                label="Repel radius"
+                value={state.repelRadius}
+                min={40}
+                max={200}
+                step={5}
+                onChange={(value) => update("repelRadius", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "cloth" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Wind strength"
+                value={state.windStrength}
+                min={0}
+                max={60}
+                step={2}
+                onChange={(value) => update("windStrength", value)}
+              />
+              <SliderRow
+                label="Gravity"
+                value={state.gravity}
+                min={0}
+                max={40}
+                step={1}
+                onChange={(value) => update("gravity", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "gravity" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Gravity"
+                value={state.gravity}
+                min={120}
+                max={900}
+                step={20}
+                onChange={(value) => update("gravity", value)}
+              />
+              <SliderRow
+                label="Restitution"
+                value={state.restitution}
+                min={0.1}
+                max={0.9}
+                step={0.04}
+                onChange={(value) => update("restitution", value)}
+              />
+              <SliderRow
+                label="Drop height"
+                value={state.dropHeight}
+                min={60}
+                max={280}
+                step={10}
+                onChange={(value) => update("dropHeight", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "ascii" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Cell size"
+                value={state.cellSize}
+                min={5}
+                max={16}
+                step={1}
+                onChange={(value) => update("cellSize", value)}
+              />
+              <SliderRow
+                label="Rain speed"
+                value={state.rainSpeed}
+                min={0.4}
+                max={6}
+                step={0.2}
+                onChange={(value) => update("rainSpeed", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "constellation" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Node count"
+                value={state.nodeCount}
+                min={80}
+                max={600}
+                step={20}
+                onChange={(value) => update("nodeCount", value)}
+              />
+              <SliderRow
+                label="Link distance"
+                value={state.linkDistance}
+                min={10}
+                max={55}
+                step={2}
+                onChange={(value) => update("linkDistance", value)}
+              />
+              <SliderRow
+                label="Drift amplitude"
+                value={state.driftAmplitude}
+                min={0}
+                max={16}
+                step={1}
+                onChange={(value) => update("driftAmplitude", value)}
+              />
+              <SliderRow
+                label="Point size"
+                value={state.pointSize}
+                min={2}
+                max={9}
+                step={0.5}
+                onChange={(value) => update("pointSize", value)}
               />
             </div>
           ) : null}

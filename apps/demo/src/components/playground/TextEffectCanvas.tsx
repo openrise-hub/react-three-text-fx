@@ -1,17 +1,25 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import {
+  AsciiMatrixText,
+  BalloonInflateText,
   BezierText,
+  BoidsFlockText,
+  ClothBannerText,
+  ConstellationText,
   ExplodingText,
   FlipDotText,
   GlitchText,
+  GravityDropText,
   HologramText,
   KineticMarqueeText,
   LiquidChromeText,
   MagneticGlyphText,
   MeltingText,
+  NeonTubeText,
   OrbitText,
   ParticleMorphText,
+  SliceStackText,
   StrokeDrawText,
   TessellatedRippleText,
   TrailEchoText,
@@ -344,6 +352,138 @@ export function TextEffectCanvas({
                 dotSpacing={state.dotSpacing}
                 waveFrequency={state.waveFrequency}
                 flipSpeed={state.flipSpeed}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "neon" ? (
+              <NeonTubeText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                tubeRadius={state.tubeRadius}
+                glowIntensity={state.glowIntensity}
+                flicker={state.flicker}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "balloon" ? (
+              <BalloonInflateText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                inflation={state.inflation}
+                creaseStrength={state.creaseStrength}
+                buoyancy={state.buoyancy}
+                roughness={state.chromeRoughness}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "slice" ? (
+              <SliceStackText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                backColor={state.backColor}
+                fontSize={state.fontSize}
+                sliceCount={state.sliceCount}
+                sliceGap={state.sliceGap}
+                waveShear={state.waveShear}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "boids" ? (
+              <BoidsFlockText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                boidCount={state.boidCount}
+                boidSize={state.boidSize}
+                turbulence={state.turbulence}
+                repelRadius={state.repelRadius}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "cloth" ? (
+              <ClothBannerText
+                text={displayText}
+                color={state.color}
+                windStrength={state.windStrength}
+                gravity={state.gravity}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "gravity" ? (
+              <GravityDropText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                gravity={state.gravity}
+                restitution={state.restitution}
+                dropHeight={state.dropHeight}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "ascii" ? (
+              <AsciiMatrixText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                cellSize={state.cellSize}
+                rainSpeed={state.rainSpeed}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "constellation" ? (
+              <ConstellationText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                nodeCount={state.nodeCount}
+                linkDistance={state.linkDistance}
+                driftAmplitude={state.driftAmplitude}
+                pointSize={state.pointSize}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}
