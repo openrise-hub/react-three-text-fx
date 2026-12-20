@@ -7,7 +7,8 @@
       "vitest.config.ts",
       "package.json",
       "!!**/dist",
-      "!!**/node_modules"
+      "!!**/node_modules",
+      "!!**/public/fonts"
     ]
   },
   "formatter": {
