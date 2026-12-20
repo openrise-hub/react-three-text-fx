@@ -30,12 +30,12 @@ export function HeroSection() {
             Procedural 3D text effects for React Three Fiber
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-            Twenty-four procedural WebGL text effects built for React Three Fiber: shard explosions,
-            Bezier arcs, liquid ripples, particle morphing, vector strokes, twisted ribbons, kinetic
-            manifolds, liquid chrome and glass, magnetic glyphs, melting drips, holograms, motion
-            trails, neon tubes, foil balloons, slice stacks, boid swarms, Verlet cloth banners,
-            rigid-body drops, ASCII rain, constellations, glitch cuts, orbital rings, voxels, and
-            flip-dot matrices.
+            Forty-four procedural WebGL text effects built for React Three Fiber across optics,
+            physics, kinetic, organic, and retro styles: shard explosions, chromatic glass,
+            magnifying lenses, iridescent pearl, topographic contours, botanical blooms, crystal
+            geodes, origami folds, heightfield terrain, split-flap boards, odometer drums, Mobius
+            strips, stacked ribbons, pendulums, vortex funnels, shockwave rings, elastic bounce, CAD
+            blueprints, halftone dots, laser etching, Bayer pixel dissolves, and more.
           </p>
           <div className="flex flex-wrap gap-3">
             <a
