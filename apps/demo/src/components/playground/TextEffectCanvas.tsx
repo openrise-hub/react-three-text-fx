@@ -3,11 +3,18 @@ import { Suspense } from "react";
 import {
   BezierText,
   ExplodingText,
+  FlipDotText,
   GlitchText,
+  HologramText,
+  KineticMarqueeText,
+  LiquidChromeText,
+  MagneticGlyphText,
+  MeltingText,
   OrbitText,
   ParticleMorphText,
   StrokeDrawText,
   TessellatedRippleText,
+  TrailEchoText,
   TwistRibbonText,
   VoxelText,
 } from "react-three-text-fx";
@@ -213,6 +220,130 @@ export function TextEffectCanvas({
                 depthLayers={state.depthLayers}
                 waveAmplitude={state.waveAmplitude}
                 tumble={state.tumble}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "kinetic" ? (
+              <KineticMarqueeText
+                text={displayText}
+                shape={state.manifoldShape}
+                color={state.color}
+                rows={state.kineticRows}
+                scrollSpeed={state.scrollSpeed}
+                waveAmplitude={state.waveAmplitude}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "chrome" ? (
+              <LiquidChromeText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                finish={state.chromeFinish}
+                roughness={state.chromeRoughness}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                waveAmplitude={state.waveAmplitude}
+                waveFrequency={state.waveFrequency}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "magnetic" ? (
+              <MagneticGlyphText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                letterSpacing={state.letterSpacing}
+                repelRadius={state.repelRadius}
+                repelStrength={state.repelStrength}
+                springStiffness={state.springStiffness}
+                waveTilt={state.waveTilt}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "melting" ? (
+              <MeltingText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                meltAmount={state.meltAmount}
+                dripFrequency={state.dripFrequency}
+                viscosity={state.viscosity}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "hologram" ? (
+              <HologramText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                scanlineDensity={state.scanlineDensity}
+                fresnelPower={state.fresnelPower}
+                flicker={state.flicker}
+                revealDuration={state.revealDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "trail" ? (
+              <TrailEchoText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                trailCount={state.trailCount}
+                trailSpread={state.trailSpread}
+                motionRadius={state.motionRadius}
+                hueSpread={state.hueSpread}
+                pattern={state.trailPattern}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "flipdot" ? (
+              <FlipDotText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                backColor={state.backColor}
+                fontSize={state.fontSize}
+                dotSpacing={state.dotSpacing}
+                waveFrequency={state.waveFrequency}
+                flipSpeed={state.flipSpeed}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

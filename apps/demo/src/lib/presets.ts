@@ -1,4 +1,9 @@
-import type { OrbitDirection } from "react-three-text-fx";
+import type {
+  KineticManifoldShape,
+  LiquidChromeFinish,
+  OrbitDirection,
+  TrailPattern,
+} from "react-three-text-fx";
 
 export type EffectKind =
   | "exploding"
@@ -9,7 +14,14 @@ export type EffectKind =
   | "particles"
   | "stroke"
   | "twist"
-  | "voxel";
+  | "voxel"
+  | "kinetic"
+  | "chrome"
+  | "magnetic"
+  | "melting"
+  | "hologram"
+  | "trail"
+  | "flipdot";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -51,6 +63,28 @@ export type PlaygroundState = {
   voxelSize: number;
   depthLayers: number;
   tumble: number;
+  manifoldShape: KineticManifoldShape;
+  scrollSpeed: number;
+  kineticRows: number;
+  chromeFinish: LiquidChromeFinish;
+  chromeRoughness: number;
+  letterSpacing: number;
+  springStiffness: number;
+  waveTilt: number;
+  meltAmount: number;
+  dripFrequency: number;
+  viscosity: number;
+  fresnelPower: number;
+  flicker: number;
+  revealDuration: number;
+  trailCount: number;
+  trailSpread: number;
+  motionRadius: number;
+  hueSpread: number;
+  trailPattern: TrailPattern;
+  dotSpacing: number;
+  flipSpeed: number;
+  backColor: string;
 };
 
 export type EffectPreset = {
@@ -71,6 +105,13 @@ export const EFFECT_META: { value: EffectKind; label: string; component: string 
   { value: "stroke", label: "Stroke", component: "StrokeDrawText" },
   { value: "twist", label: "Twist", component: "TwistRibbonText" },
   { value: "voxel", label: "Voxel", component: "VoxelText" },
+  { value: "kinetic", label: "Kinetic", component: "KineticMarqueeText" },
+  { value: "chrome", label: "Chrome", component: "LiquidChromeText" },
+  { value: "magnetic", label: "Magnetic", component: "MagneticGlyphText" },
+  { value: "melting", label: "Melting", component: "MeltingText" },
+  { value: "hologram", label: "Hologram", component: "HologramText" },
+  { value: "trail", label: "Trail", component: "TrailEchoText" },
+  { value: "flipdot", label: "FlipDot", component: "FlipDotText" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -121,6 +162,28 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   voxelSize: 8,
   depthLayers: 2,
   tumble: 0.85,
+  manifoldShape: "torusKnot",
+  scrollSpeed: 0.45,
+  kineticRows: 4,
+  chromeFinish: "chrome",
+  chromeRoughness: 0.08,
+  letterSpacing: 6,
+  springStiffness: 120,
+  waveTilt: 0.35,
+  meltAmount: 48,
+  dripFrequency: 0.045,
+  viscosity: 0.65,
+  fresnelPower: 2.2,
+  flicker: 0.25,
+  revealDuration: 2.6,
+  trailCount: 8,
+  trailSpread: 0.14,
+  motionRadius: 36,
+  hueSpread: 0.28,
+  trailPattern: "lissajous",
+  dotSpacing: 8,
+  flipSpeed: 1.2,
+  backColor: "#1e2028",
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -276,6 +339,124 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       tumble: 0.85,
     },
   },
+  {
+    id: "kinetic-knot",
+    label: "Kinetic Knot",
+    effect: "kinetic",
+    summary: "Repeating CanvasTexture typography wrapped around a 3D torus knot.",
+    values: {
+      effect: "kinetic",
+      text: "KINETIC",
+      color: "#ffdb33",
+      manifoldShape: "torusKnot",
+      scrollSpeed: 0.45,
+      kineticRows: 4,
+      waveAmplitude: 6,
+    },
+  },
+  {
+    id: "mercury-chrome",
+    label: "Mercury Chrome",
+    effect: "chrome",
+    summary: "Physically based liquid chrome with procedural studio reflections.",
+    values: {
+      effect: "chrome",
+      text: "CHROME",
+      color: "#f5f5f5",
+      fontSize: 86,
+      depth: 20,
+      chromeFinish: "chrome",
+      chromeRoughness: 0.08,
+      waveAmplitude: 3.2,
+      waveFrequency: 0.035,
+    },
+  },
+  {
+    id: "magnetic-keys",
+    label: "Magnetic Keys",
+    effect: "magnetic",
+    summary: "Per-glyph 3D spring physics with pointer repulsion and domino waves.",
+    values: {
+      effect: "magnetic",
+      text: "MAGNET",
+      color: "#ffdb33",
+      fontSize: 84,
+      depth: 18,
+      letterSpacing: 8,
+      repelRadius: 120,
+      repelStrength: 42,
+      springStiffness: 120,
+      waveTilt: 0.35,
+    },
+  },
+  {
+    id: "molten-wax",
+    label: "Molten Wax",
+    effect: "melting",
+    summary: "Subdivided typography dripping downward onto a glossy floor plane.",
+    values: {
+      effect: "melting",
+      text: "MELT FX",
+      color: "#ff4d4f",
+      fontSize: 86,
+      depth: 18,
+      meltAmount: 48,
+      dripFrequency: 0.045,
+      viscosity: 0.65,
+      maxEdgeLength: 14,
+    },
+  },
+  {
+    id: "holo-scan",
+    label: "Holo Scan",
+    effect: "hologram",
+    summary: "Additive Fresnel scanline hologram paired with a wireframe edge pass.",
+    values: {
+      effect: "hologram",
+      text: "HOLO",
+      color: "#22d3ee",
+      fontSize: 88,
+      depth: 16,
+      scanlineDensity: 0.45,
+      fresnelPower: 2.2,
+      flicker: 0.25,
+      revealDuration: 2.6,
+    },
+  },
+  {
+    id: "chromatic-echo",
+    label: "Chromatic Echo",
+    effect: "trail",
+    summary: "Additive motion-echo afterimages trailing along a Lissajous path.",
+    values: {
+      effect: "trail",
+      text: "ECHO FX",
+      color: "#ffdb33",
+      fontSize: 82,
+      depth: 14,
+      trailCount: 8,
+      trailSpread: 0.14,
+      motionRadius: 36,
+      hueSpread: 0.28,
+      trailPattern: "lissajous",
+    },
+  },
+  {
+    id: "split-flap",
+    label: "Split Flap",
+    effect: "flipdot",
+    summary: "Instanced mechanical discs flipping across glyph silhouettes.",
+    values: {
+      effect: "flipdot",
+      text: "FLAP FX",
+      color: "#ffdb33",
+      backColor: "#1e2028",
+      fontSize: 88,
+      dotSpacing: 8,
+      waveFrequency: 2.6,
+      flipSpeed: 1.2,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -289,17 +470,31 @@ export function generateEffectSnippet(state: PlaygroundState): string {
   const meta = EFFECT_META.find((item) => item.value === state.effect) ?? EFFECT_META[0];
   const componentName = meta.component;
 
-  const commonProps = [
-    `text={${textExpr}}`,
-    `fontPath={${fontExpr}}`,
-    `color="${state.color}"`,
-    `fontSize={${state.fontSize}}`,
-    `speed={${state.speed}}`,
-    `autoplay={${state.autoplay}}`,
-    `respectReducedMotion={${state.respectReducedMotion}}`,
-  ];
+  const commonProps =
+    state.effect === "kinetic"
+      ? [
+          `text={${textExpr}}`,
+          `color="${state.color}"`,
+          `speed={${state.speed}}`,
+          `autoplay={${state.autoplay}}`,
+          `respectReducedMotion={${state.respectReducedMotion}}`,
+        ]
+      : [
+          `text={${textExpr}}`,
+          `fontPath={${fontExpr}}`,
+          `color="${state.color}"`,
+          `fontSize={${state.fontSize}}`,
+          `speed={${state.speed}}`,
+          `autoplay={${state.autoplay}}`,
+          `respectReducedMotion={${state.respectReducedMotion}}`,
+        ];
 
-  if (state.effect !== "stroke" && state.effect !== "voxel") {
+  if (
+    state.effect !== "stroke" &&
+    state.effect !== "voxel" &&
+    state.effect !== "kinetic" &&
+    state.effect !== "flipdot"
+  ) {
     commonProps.push(`depth={${state.depth}}`);
   }
 
@@ -369,6 +564,57 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `depthLayers={${state.depthLayers}}`,
       `waveAmplitude={${state.waveAmplitude}}`,
       `tumble={${state.tumble}}`,
+    );
+  } else if (state.effect === "kinetic") {
+    specificProps.push(
+      `shape="${state.manifoldShape}"`,
+      `scrollSpeed={${state.scrollSpeed}}`,
+      `rows={${state.kineticRows}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
+    );
+  } else if (state.effect === "chrome") {
+    specificProps.push(
+      `finish="${state.chromeFinish}"`,
+      `roughness={${state.chromeRoughness}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
+      `waveFrequency={${state.waveFrequency}}`,
+    );
+  } else if (state.effect === "magnetic") {
+    specificProps.push(
+      `letterSpacing={${state.letterSpacing}}`,
+      `repelRadius={${state.repelRadius}}`,
+      `repelStrength={${state.repelStrength}}`,
+      `springStiffness={${state.springStiffness}}`,
+      `waveTilt={${state.waveTilt}}`,
+    );
+  } else if (state.effect === "melting") {
+    specificProps.push(
+      `meltAmount={${state.meltAmount}}`,
+      `dripFrequency={${state.dripFrequency}}`,
+      `viscosity={${state.viscosity}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "hologram") {
+    specificProps.push(
+      `scanlineDensity={${state.scanlineDensity}}`,
+      `fresnelPower={${state.fresnelPower}}`,
+      `flicker={${state.flicker}}`,
+      `revealDuration={${state.revealDuration}}`,
+    );
+  } else if (state.effect === "trail") {
+    specificProps.push(
+      `trailCount={${state.trailCount}}`,
+      `trailSpread={${state.trailSpread}}`,
+      `motionRadius={${state.motionRadius}}`,
+      `hueSpread={${state.hueSpread}}`,
+      `pattern="${state.trailPattern}"`,
+    );
+  } else if (state.effect === "flipdot") {
+    specificProps.push(
+      `dotSpacing={${state.dotSpacing}}`,
+      `waveFrequency={${state.waveFrequency}}`,
+      `flipSpeed={${state.flipSpeed}}`,
+      `backColor="${state.backColor}"`,
     );
   }
 
