@@ -5,12 +5,18 @@ export type {
 export { BalloonInflateText } from "./components/BalloonInflateText";
 export type { BezierTextHandle, BezierTextProps } from "./components/BezierText";
 export { BezierText } from "./components/BezierText";
+export type { BoidsFlockTextHandle, BoidsFlockTextProps } from "./components/BoidsFlockText";
+export { BoidsFlockText } from "./components/BoidsFlockText";
+export type { ClothBannerTextHandle, ClothBannerTextProps } from "./components/ClothBannerText";
+export { ClothBannerText } from "./components/ClothBannerText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
 export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
 export { FlipDotText } from "./components/FlipDotText";
 export type { GlitchTextHandle, GlitchTextProps } from "./components/GlitchText";
 export { GlitchText } from "./components/GlitchText";
+export type { GravityDropTextHandle, GravityDropTextProps } from "./components/GravityDropText";
+export { GravityDropText } from "./components/GravityDropText";
 export type { HologramTextHandle, HologramTextProps } from "./components/HologramText";
 export { HologramText } from "./components/HologramText";
 export type {
