@@ -9,6 +9,11 @@ export type { BezierTextHandle, BezierTextProps } from "./components/BezierText"
 export { BezierText } from "./components/BezierText";
 export type { BoidsFlockTextHandle, BoidsFlockTextProps } from "./components/BoidsFlockText";
 export { BoidsFlockText } from "./components/BoidsFlockText";
+export type {
+  ChromaticGlassTextHandle,
+  ChromaticGlassTextProps,
+} from "./components/ChromaticGlassText";
+export { ChromaticGlassText } from "./components/ChromaticGlassText";
 export type { ClothBannerTextHandle, ClothBannerTextProps } from "./components/ClothBannerText";
 export { ClothBannerText } from "./components/ClothBannerText";
 export type {
@@ -31,6 +36,8 @@ export type {
   KineticMarqueeTextProps,
 } from "./components/KineticMarqueeText";
 export { KineticMarqueeText } from "./components/KineticMarqueeText";
+export type { LensRefractTextHandle, LensRefractTextProps } from "./components/LensRefractText";
+export { LensRefractText } from "./components/LensRefractText";
 export type { LiquidChromeTextHandle, LiquidChromeTextProps } from "./components/LiquidChromeText";
 export { LiquidChromeText } from "./components/LiquidChromeText";
 export type {
@@ -49,6 +56,8 @@ export type {
   ParticleMorphTextProps,
 } from "./components/ParticleMorphText";
 export { ParticleMorphText } from "./components/ParticleMorphText";
+export type { PearlAuraTextHandle, PearlAuraTextProps } from "./components/PearlAuraText";
+export { PearlAuraText } from "./components/PearlAuraText";
 export type { SliceStackTextHandle, SliceStackTextProps } from "./components/SliceStackText";
 export { SliceStackText } from "./components/SliceStackText";
 export type { StrokeDrawTextHandle, StrokeDrawTextProps } from "./components/StrokeDrawText";
@@ -58,6 +67,8 @@ export type {
   TessellatedRippleTextProps,
 } from "./components/TessellatedRippleText";
 export { TessellatedRippleText } from "./components/TessellatedRippleText";
+export type { TopoContourTextHandle, TopoContourTextProps } from "./components/TopoContourText";
+export { TopoContourText } from "./components/TopoContourText";
 export type { TrailEchoTextHandle, TrailEchoTextProps } from "./components/TrailEchoText";
 export { TrailEchoText } from "./components/TrailEchoText";
 export type { TwistRibbonTextHandle, TwistRibbonTextProps } from "./components/TwistRibbonText";
