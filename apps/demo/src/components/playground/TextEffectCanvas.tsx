@@ -1,6 +1,16 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
-import { ExplodingText, GlitchText, OrbitText } from "react-three-text-fx";
+import {
+  BezierText,
+  ExplodingText,
+  GlitchText,
+  OrbitText,
+  ParticleMorphText,
+  StrokeDrawText,
+  TessellatedRippleText,
+  TwistRibbonText,
+  VoxelText,
+} from "react-three-text-fx";
 import { WebGLErrorBoundary } from "@/components/playground/WebGLErrorBoundary";
 import type { PlaygroundState } from "@/lib/presets";
 
@@ -100,6 +110,111 @@ export function TextEffectCanvas({
                 speed={state.speed}
                 direction={state.direction}
                 animationProgress={progressProp}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "bezier" ? (
+              <BezierText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                spread={state.spread}
+                arcHeight={state.arcHeight}
+                maxEdgeLength={state.maxEdgeLength}
+                animationDuration={state.animationDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                yoyo={state.yoyo}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "ripple" ? (
+              <TessellatedRippleText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                amplitude={state.amplitude}
+                frequency={state.frequency}
+                explode={state.explode}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "particles" ? (
+              <ParticleMorphText
+                text={[displayText, "REACT FX"]}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                particleCount={state.particleCount}
+                pointSize={state.pointSize}
+                repelRadius={state.repelRadius}
+                repelStrength={state.repelStrength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "stroke" ? (
+              <StrokeDrawText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                waveAmplitude={state.waveAmplitude}
+                pulseWidth={state.pulseWidth}
+                drawDuration={state.drawDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "twist" ? (
+              <TwistRibbonText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                twist={state.twist}
+                waveAmplitude={state.waveAmplitude}
+                waveFrequency={state.waveFrequency}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "voxel" ? (
+              <VoxelText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                voxelSize={state.voxelSize}
+                depthLayers={state.depthLayers}
+                waveAmplitude={state.waveAmplitude}
+                tumble={state.tumble}
+                animationProgress={progressProp}
+                speed={state.speed}
                 autoplay={state.autoplay}
                 respectReducedMotion={state.respectReducedMotion}
               />

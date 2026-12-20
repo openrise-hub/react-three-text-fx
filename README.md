@@ -1,6 +1,16 @@
 # react-three-text-fx
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Includes `ExplodingText`, `GlitchText`, and `OrbitText` with clean GPU disposal, centroid-accurate shard lighting, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support.
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Nine components built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+
+- `ExplodingText`: Fibonacci sphere shard explosion with centroid-origin rotation and transformed Phong normals
+- `GlitchText`: horizontal slice displacement, chromatic RGB tint offset, and scanline flicker
+- `OrbitText`: tilted 3D orbital glyph ring with hover slowdown
+- `BezierText`: tessellated shards sweeping along cubic Bezier arcs (inspired by classic `THREE.BAS` text reveals)
+- `TessellatedRippleText`: subdivided faces breathing outward along face normals (inspired by `webgl_modifier_tessellation`)
+- `ParticleMorphText`: surface-sampled glowing particle cloud with multi-word morphing and pointer repulsion
+- `StrokeDrawText`: self-drawing vector font outlines and holes with a traveling neon highlight pulse
+- `TwistRibbonText`: helical X-axis kinetic twist and wave undulation with rotated Phong normals
+- `VoxelText`: single-draw-call `InstancedMesh` cube-lattice typography with wave tumble
 
 https://github.com/user-attachments/assets/43bda4d2-65b5-476e-99c7-2fdace0dcccf
 
@@ -14,10 +24,10 @@ npm install react-three-text-fx three @react-three/fiber
 
 | Package | Version |
 | --- | --- |
-| `react` | `>=19.0.0` |
-| `react-dom` | `>=19.0.0` |
-| `three` | `>=0.182.0` |
-| `@react-three/fiber` | `>=9.0.0` |
+| `react` | `^19.0.0` |
+| `react-dom` | `^19.0.0` |
+| `three` | `>=0.182.0 <0.200.0` |
+| `@react-three/fiber` | `^9.0.0` |
 
 ## Quick Start
 
@@ -58,94 +68,32 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All three components accept these common props:
+All nine components accept these common props:
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `text` | `string \| string[]` | required | Single line or stacked multi-line text content. |
+| `text` | `string \| string[]` | required | Single line, multi-line text, or word list (`ParticleMorphText`). |
 | `fontPath` | `string` | required | URL or public path to a Three.js typeface JSON file. |
-| `color` | `THREE.ColorRepresentation` | `0xffffff` | Base Phong material color. |
-| `specular` | `THREE.ColorRepresentation` | varies | Specular highlight color (`0xcccccc` for `ExplodingText`, `0xffdb33` for `GlitchText` and `OrbitText`). |
-| `shininess` | `number` | varies | Phong shininess (`4`, `18`, `24`). |
-| `fontSize` | `number` | `40` (`36` on `OrbitText`) | Extruded `TextGeometry` size. |
-| `depth` | `number` | `12` (`10` on `OrbitText`) | Extruded `TextGeometry` thickness. |
-| `curveSegments` | `number` | `24` (`16` on `GlitchText` / `OrbitText`) | Curve tessellation segments per glyph. |
-| `bevelSize` | `number` | `2` (`1.5` on `GlitchText` / `OrbitText`) | Bevel width on glyph edges. |
-| `bevelThickness` | `number` | `2` (`1.5` on `GlitchText` / `OrbitText`) | Bevel extrusion thickness. |
-| `speed` | `number` | `1` (`0.8` on `OrbitText`) | Playback speed multiplier. |
+| `color` | `THREE.ColorRepresentation` | varies | Primary material or shader color. |
+| `fontSize` | `number` | `36-68` | Typography scale in scene units. |
+| `speed` | `number` | `0.8-1` | Playback speed multiplier. |
 | `animationProgress` | `number` | `undefined` | Optional declarative `[0..1]` override for scroll or UI scrubbing. |
 | `autoplay` | `boolean` | `true` | Starts animation automatically when mounted. |
 | `respectReducedMotion` | `boolean` | `true` | Keeps geometry static when `prefers-reduced-motion: reduce` is enabled. |
 
-### `ExplodingText`
+### Effect-Specific Props & Imperative Handles
 
-Splits extruded geometry into non-indexed triangle shards, rotates each shard around its own centroid with transformed Phong normals, and translates shards toward a Fibonacci sphere distribution.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `particleRadius` | `number` | `200` | Radius of the Fibonacci sphere target distribution. |
-| `animationDuration` | `number` | `4` | Explosion cycle duration in seconds. |
-| `yoyo` | `boolean` | `true` | Reverses the cycle back into assembled typography. |
-| `repeatDelay` | `number` | `0.5` | Pause duration between repeated cycles in seconds. |
-| `onComplete` | `() => void` | `undefined` | Callback fired when an autoplay cycle repeats. |
-
-**Imperative handle (`ExplodingTextHandle`):** `play()`, `pause()`, `restart()`, `setProgress(progress)`.
-
-### `GlitchText`
-
-Applies horizontal slice displacement, chromatic RGB tint offset, and fragment scanline flicker on a shared `MeshPhongMaterial` without rebuilding `TextGeometry`.
-
-```tsx
-import { GlitchText } from "react-three-text-fx";
-
-<GlitchText
-  text="SIGNAL"
-  fontPath="/fonts/helvetiker_bold.typeface.json"
-  color="#ff4d4f"
-  intensity={0.85}
-  sliceCount={16}
-  chromaticOffset={0.45}
-  scanlineDensity={0.7}
-  interval={1.8}
-/>
-```
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `intensity` | `number` | `0.75` | Peak horizontal slice displacement strength. |
-| `sliceCount` | `number` | `12` | Vertical slice band frequency. |
-| `chromaticOffset` | `number` | `0.35` | RGB tint shift strength during active bursts. |
-| `scanlineDensity` | `number` | `0.65` | Fragment scanline modulation frequency. |
-| `interval` | `number` | `2.2` | Seconds between automatic glitch bursts. |
-
-**Imperative handle (`GlitchTextHandle`):** `play()`, `pause()`, `triggerBurst()`, `setProgress(progress)`.
-
-### `OrbitText`
-
-Positions individual extruded glyphs around a tilted 3D orbital ring with optional hover slowdown.
-
-```tsx
-import { OrbitText } from "react-three-text-fx";
-
-<OrbitText
-  text="ORBIT FX"
-  fontPath="/fonts/helvetiker_bold.typeface.json"
-  color="#ffdb33"
-  radius={175}
-  tilt={0.32}
-  direction="clockwise"
-  hoverSlowdown={0.3}
-/>
-```
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `radius` | `number` | `140` | Orbital ring radius in scene units. |
-| `tilt` | `number` | `0.28` | Ring inclination angle in radians. |
-| `direction` | `"clockwise" \| "counterclockwise"` | `"clockwise"` | Orbital rotation direction. |
-| `hoverSlowdown` | `number` | `0.3` | Speed multiplier applied while hovering the glyph ring. |
-
-**Imperative handle (`OrbitTextHandle`):** `play()`, `pause()`, `reset()`, `setProgress(progress)`.
+| Component | Key Props (defaults) | Imperative Handle |
+| --- | --- | --- |
+| `ExplodingText` | `particleRadius` (`200`), `animationDuration` (`4`), `yoyo` (`true`), `repeatDelay` (`0.5`), `onComplete` | `ExplodingTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
+| `GlitchText` | `intensity` (`0.75`), `sliceCount` (`12`), `chromaticOffset` (`0.35`), `scanlineDensity` (`0.65`), `interval` (`2.2`) | `GlitchTextHandle`: `play()`, `pause()`, `triggerBurst()`, `setProgress(p)` |
+| `OrbitText` | `radius` (`140`), `tilt` (`0.28`), `direction` (`"clockwise"`), `hoverSlowdown` (`0.3`) | `OrbitTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `BezierText` | `spread` (`180`), `arcHeight` (`140`), `maxEdgeLength` (`14`), `animationDuration` (`4.2`), `yoyo` (`true`), `repeatDelay` (`0.6`), `onComplete` | `BezierTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
+| `TessellatedRippleText` | `amplitude` (`6`), `frequency` (`0.05`), `explode` (`0.15`), `maxEdgeLength` (`14`) | `TessellatedRippleTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `ParticleMorphText` | `particleCount` (`3200`), `pointSize` (`3.2`), `repelRadius` (`85`), `repelStrength` (`48`), `morphDuration` (`1.6`), `holdDuration` (`1.6`) | `ParticleMorphTextHandle`: `play()`, `pause()`, `nextWord()`, `setProgress(p)` |
+| `StrokeDrawText` | `pulseColor` (`0xffffff`), `pulseWidth` (`0.14`), `waveAmplitude` (`4`), `drawDuration` (`2.6`) | `StrokeDrawTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
+| `TwistRibbonText` | `twist` (`0.008`), `waveAmplitude` (`10`), `waveFrequency` (`0.02`) | `TwistRibbonTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `VoxelText` | `voxelSize` (`7`), `depthLayers` (`2`), `waveAmplitude` (`14`), `tumble` (`0.85`) | `VoxelTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
