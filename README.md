@@ -1,5 +1,11 @@
 # react-three-text-fx
 
+[![npm version](https://img.shields.io/npm/v/react-three-text-fx?color=ffdb33&label=npm)](https://www.npmjs.com/package/react-three-text-fx)
+[![License: MIT](https://img.shields.io/badge/license-MIT-black)](./LICENSE)
+[![Live Playground](https://img.shields.io/badge/demo-fx.openrise.tech-22d3ee)](https://fx.openrise.tech)
+
+**Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
+
 Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-four components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (8)

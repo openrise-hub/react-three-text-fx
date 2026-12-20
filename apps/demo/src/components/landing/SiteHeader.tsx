@@ -29,21 +29,11 @@ export function SiteHeader({ isDark, onToggleTheme }: SiteHeaderProps) {
         Skip to content
       </a>
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
-        <a href="#top" className="flex items-center gap-3">
-          <span
-            className="inline-flex h-10 w-10 items-center justify-center border-2 border-[#000000] bg-[var(--primary)] font-[var(--font-head)] text-sm text-[var(--primary-foreground)] shadow-[var(--shadow-sm)]"
-            aria-hidden="true"
-          >
-            3D
+        <a href="#top" className="flex flex-col">
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+            openrise-hub
           </span>
-          <span className="flex flex-col">
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              openrise-hub
-            </span>
-            <span className="font-[var(--font-head)] text-lg leading-none">
-              react-three-text-fx
-            </span>
-          </span>
+          <span className="font-[var(--font-head)] text-lg leading-none">react-three-text-fx</span>
         </a>
 
         <nav className="hidden items-center gap-5 md:flex" aria-label="Primary navigation">
