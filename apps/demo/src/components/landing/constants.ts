@@ -1,20 +1,5 @@
 import type { EffectCategory } from "@/lib/presets";
 
-export const featureCards = [
-  {
-    title: "Per-face shard physics",
-    copy: "Non-indexed triangle shards rotate around their own centroids with transformed Phong normals.",
-  },
-  {
-    title: "60 FPS live uniforms",
-    copy: "Material color, timing speed, and shader controls update in place without rebuilding geometry.",
-  },
-  {
-    title: "StrictMode-safe disposal",
-    copy: "Every BufferGeometry, InstancedMesh, and Material disposes cleanly on dependency change and unmount.",
-  },
-];
-
 export type ApiPropDoc = {
   name: string;
   type: string;
