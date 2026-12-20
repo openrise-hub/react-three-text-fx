@@ -21,10 +21,14 @@ export type {
   ConstellationTextProps,
 } from "./components/ConstellationText";
 export { ConstellationText } from "./components/ConstellationText";
+export type { CrystalGeodeTextHandle, CrystalGeodeTextProps } from "./components/CrystalGeodeText";
+export { CrystalGeodeText } from "./components/CrystalGeodeText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
 export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
 export { FlipDotText } from "./components/FlipDotText";
+export type { FloraBloomTextHandle, FloraBloomTextProps } from "./components/FloraBloomText";
+export { FloraBloomText } from "./components/FloraBloomText";
 export type { GlitchTextHandle, GlitchTextProps } from "./components/GlitchText";
 export { GlitchText } from "./components/GlitchText";
 export type { GravityDropTextHandle, GravityDropTextProps } from "./components/GravityDropText";
@@ -51,6 +55,8 @@ export type { NeonTubeTextHandle, NeonTubeTextProps } from "./components/NeonTub
 export { NeonTubeText } from "./components/NeonTubeText";
 export type { OrbitTextHandle, OrbitTextProps } from "./components/OrbitText";
 export { OrbitText } from "./components/OrbitText";
+export type { OrigamiFoldTextHandle, OrigamiFoldTextProps } from "./components/OrigamiFoldText";
+export { OrigamiFoldText } from "./components/OrigamiFoldText";
 export type {
   ParticleMorphTextHandle,
   ParticleMorphTextProps,
@@ -62,6 +68,11 @@ export type { SliceStackTextHandle, SliceStackTextProps } from "./components/Sli
 export { SliceStackText } from "./components/SliceStackText";
 export type { StrokeDrawTextHandle, StrokeDrawTextProps } from "./components/StrokeDrawText";
 export { StrokeDrawText } from "./components/StrokeDrawText";
+export type {
+  TerrainReliefTextHandle,
+  TerrainReliefTextProps,
+} from "./components/TerrainReliefText";
+export { TerrainReliefText } from "./components/TerrainReliefText";
 export type {
   TessellatedRippleTextHandle,
   TessellatedRippleTextProps,
