@@ -25,6 +25,11 @@ export type { CrystalGeodeTextHandle, CrystalGeodeTextProps } from "./components
 export { CrystalGeodeText } from "./components/CrystalGeodeText";
 export type { CylinderDrumTextHandle, CylinderDrumTextProps } from "./components/CylinderDrumText";
 export { CylinderDrumText } from "./components/CylinderDrumText";
+export type {
+  ElasticStretchTextHandle,
+  ElasticStretchTextProps,
+} from "./components/ElasticStretchText";
+export { ElasticStretchText } from "./components/ElasticStretchText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
 export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
@@ -68,8 +73,18 @@ export type {
 export { ParticleMorphText } from "./components/ParticleMorphText";
 export type { PearlAuraTextHandle, PearlAuraTextProps } from "./components/PearlAuraText";
 export { PearlAuraText } from "./components/PearlAuraText";
+export type {
+  PendulumSwingTextHandle,
+  PendulumSwingTextProps,
+} from "./components/PendulumSwingText";
+export { PendulumSwingText } from "./components/PendulumSwingText";
 export type { RibbonWaveTextHandle, RibbonWaveTextProps } from "./components/RibbonWaveText";
 export { RibbonWaveText } from "./components/RibbonWaveText";
+export type {
+  ShockwaveRingTextHandle,
+  ShockwaveRingTextProps,
+} from "./components/ShockwaveRingText";
+export { ShockwaveRingText } from "./components/ShockwaveRingText";
 export type { SliceStackTextHandle, SliceStackTextProps } from "./components/SliceStackText";
 export { SliceStackText } from "./components/SliceStackText";
 export type { SplitFlapTextHandle, SplitFlapTextProps } from "./components/SplitFlapText";
@@ -92,6 +107,8 @@ export type { TrailEchoTextHandle, TrailEchoTextProps } from "./components/Trail
 export { TrailEchoText } from "./components/TrailEchoText";
 export type { TwistRibbonTextHandle, TwistRibbonTextProps } from "./components/TwistRibbonText";
 export { TwistRibbonText } from "./components/TwistRibbonText";
+export type { VortexSwirlTextHandle, VortexSwirlTextProps } from "./components/VortexSwirlText";
+export { VortexSwirlText } from "./components/VortexSwirlText";
 export type { VoxelTextHandle, VoxelTextProps } from "./components/VoxelText";
 export { VoxelText } from "./components/VoxelText";
 export type { KineticManifoldShape } from "./geometry/kinetic";
