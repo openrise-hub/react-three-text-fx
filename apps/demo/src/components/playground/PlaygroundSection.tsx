@@ -22,7 +22,12 @@ import { Tabs, TabsList, TabsTab } from "@ui-sdk/react/tabs";
 import { toast } from "@ui-sdk/react/toast";
 import { Check, ChevronDown, Copy, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { OrbitDirection } from "react-three-text-fx";
+import type {
+  KineticManifoldShape,
+  LiquidChromeFinish,
+  OrbitDirection,
+  TrailPattern,
+} from "react-three-text-fx";
 import { FullscreenPreviewDialog } from "@/components/playground/FullscreenPreviewDialog";
 import { TextEffectCanvas } from "@/components/playground/TextEffectCanvas";
 import { Button } from "@/components/retroui/Button";
@@ -101,6 +106,24 @@ export type PlaygroundSectionProps = {
 const DIRECTION_ITEMS = [
   { value: "clockwise", label: "Clockwise" },
   { value: "counterclockwise", label: "Counterclockwise" },
+];
+
+const MANIFOLD_ITEMS = [
+  { value: "torusKnot", label: "Torus Knot" },
+  { value: "cylinder", label: "Cylinder" },
+  { value: "torus", label: "Torus" },
+];
+
+const CHROME_FINISH_ITEMS = [
+  { value: "chrome", label: "Chrome" },
+  { value: "glass", label: "Glass" },
+  { value: "iridescent", label: "Iridescent" },
+];
+
+const TRAIL_PATTERN_ITEMS = [
+  { value: "lissajous", label: "Lissajous" },
+  { value: "orbit", label: "Orbit" },
+  { value: "wave", label: "Wave" },
 ];
 
 const VALID_EFFECTS = new Set<string>(EFFECT_META.map((item) => item.value));
@@ -306,15 +329,20 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           </div>
 
           <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
-            <SliderRow
-              label="Font size"
-              value={state.fontSize}
-              min={32}
-              max={120}
-              step={2}
-              onChange={(value) => update("fontSize", value)}
-            />
-            {state.effect !== "stroke" && state.effect !== "voxel" ? (
+            {state.effect !== "kinetic" ? (
+              <SliderRow
+                label="Font size"
+                value={state.fontSize}
+                min={32}
+                max={120}
+                step={2}
+                onChange={(value) => update("fontSize", value)}
+              />
+            ) : null}
+            {state.effect !== "stroke" &&
+            state.effect !== "voxel" &&
+            state.effect !== "kinetic" &&
+            state.effect !== "flipdot" ? (
               <SliderRow
                 label="Depth"
                 value={state.depth}
@@ -652,6 +680,336 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                 max={2}
                 step={0.05}
                 onChange={(value) => update("tumble", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "kinetic" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <Select
+                items={MANIFOLD_ITEMS}
+                value={state.manifoldShape}
+                onValueChange={(next) => {
+                  if (next === "torusKnot" || next === "cylinder" || next === "torus") {
+                    update("manifoldShape", next as KineticManifoldShape);
+                  }
+                }}
+              >
+                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
+                  Shape
+                </SelectLabel>
+                <SelectTrigger>
+                  <SelectValue />
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </SelectTrigger>
+                <SelectContent>
+                  {MANIFOLD_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                      <SelectItemIndicator>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      </SelectItemIndicator>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <SliderRow
+                label="Scroll speed"
+                value={state.scrollSpeed}
+                min={0}
+                max={1.5}
+                step={0.05}
+                onChange={(value) => update("scrollSpeed", value)}
+              />
+              <SliderRow
+                label="Rows"
+                value={state.kineticRows}
+                min={2}
+                max={8}
+                step={1}
+                onChange={(value) => update("kineticRows", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={18}
+                step={0.5}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "chrome" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <Select
+                items={CHROME_FINISH_ITEMS}
+                value={state.chromeFinish}
+                onValueChange={(next) => {
+                  if (next === "chrome" || next === "glass" || next === "iridescent") {
+                    const nextRoughness =
+                      next === "glass" ? 0.05 : next === "iridescent" ? 0.12 : 0.08;
+                    onStateChange({
+                      ...state,
+                      chromeFinish: next as LiquidChromeFinish,
+                      chromeRoughness: nextRoughness,
+                    });
+                  }
+                }}
+              >
+                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
+                  Finish
+                </SelectLabel>
+                <SelectTrigger>
+                  <SelectValue />
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </SelectTrigger>
+                <SelectContent>
+                  {CHROME_FINISH_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                      <SelectItemIndicator>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      </SelectItemIndicator>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <SliderRow
+                label="Roughness"
+                value={state.chromeRoughness}
+                min={0.01}
+                max={0.5}
+                step={0.01}
+                onChange={(value) => update("chromeRoughness", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={12}
+                step={0.2}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+              <SliderRow
+                label="Wave frequency"
+                value={state.waveFrequency}
+                min={0.01}
+                max={0.09}
+                step={0.005}
+                onChange={(value) => update("waveFrequency", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "magnetic" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Letter spacing"
+                value={state.letterSpacing}
+                min={0}
+                max={24}
+                step={1}
+                onChange={(value) => update("letterSpacing", value)}
+              />
+              <SliderRow
+                label="Repel radius"
+                value={state.repelRadius}
+                min={40}
+                max={220}
+                step={5}
+                onChange={(value) => update("repelRadius", value)}
+              />
+              <SliderRow
+                label="Repel strength"
+                value={state.repelStrength}
+                min={10}
+                max={100}
+                step={2}
+                onChange={(value) => update("repelStrength", value)}
+              />
+              <SliderRow
+                label="Spring stiffness"
+                value={state.springStiffness}
+                min={40}
+                max={260}
+                step={10}
+                onChange={(value) => update("springStiffness", value)}
+              />
+              <SliderRow
+                label="Wave tilt"
+                value={state.waveTilt}
+                min={0}
+                max={0.9}
+                step={0.05}
+                onChange={(value) => update("waveTilt", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "melting" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Melt amount"
+                value={state.meltAmount}
+                min={8}
+                max={96}
+                step={2}
+                onChange={(value) => update("meltAmount", value)}
+              />
+              <SliderRow
+                label="Drip frequency"
+                value={state.dripFrequency}
+                min={0.015}
+                max={0.12}
+                step={0.005}
+                onChange={(value) => update("dripFrequency", value)}
+              />
+              <SliderRow
+                label="Viscosity"
+                value={state.viscosity}
+                min={0.1}
+                max={1.5}
+                step={0.05}
+                onChange={(value) => update("viscosity", value)}
+              />
+              <SliderRow
+                label="Max edge length"
+                value={state.maxEdgeLength}
+                min={8}
+                max={32}
+                step={2}
+                onChange={(value) => update("maxEdgeLength", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "hologram" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Scanline density"
+                value={state.scanlineDensity}
+                min={0.1}
+                max={1.5}
+                step={0.05}
+                onChange={(value) => update("scanlineDensity", value)}
+              />
+              <SliderRow
+                label="Fresnel power"
+                value={state.fresnelPower}
+                min={0.6}
+                max={5}
+                step={0.1}
+                onChange={(value) => update("fresnelPower", value)}
+              />
+              <SliderRow
+                label="Flicker"
+                value={state.flicker}
+                min={0}
+                max={0.75}
+                step={0.05}
+                onChange={(value) => update("flicker", value)}
+              />
+              <SliderRow
+                label="Reveal duration"
+                value={state.revealDuration}
+                min={0.8}
+                max={6}
+                step={0.2}
+                onChange={(value) => update("revealDuration", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "trail" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <Select
+                items={TRAIL_PATTERN_ITEMS}
+                value={state.trailPattern}
+                onValueChange={(next) => {
+                  if (next === "lissajous" || next === "orbit" || next === "wave") {
+                    update("trailPattern", next as TrailPattern);
+                  }
+                }}
+              >
+                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
+                  Pattern
+                </SelectLabel>
+                <SelectTrigger>
+                  <SelectValue />
+                  <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                </SelectTrigger>
+                <SelectContent>
+                  {TRAIL_PATTERN_ITEMS.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                      <SelectItemIndicator>
+                        <Check className="h-4 w-4" aria-hidden="true" />
+                      </SelectItemIndicator>
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <SliderRow
+                label="Trail count"
+                value={state.trailCount}
+                min={3}
+                max={14}
+                step={1}
+                onChange={(value) => update("trailCount", value)}
+              />
+              <SliderRow
+                label="Trail spread"
+                value={state.trailSpread}
+                min={0.04}
+                max={0.35}
+                step={0.02}
+                onChange={(value) => update("trailSpread", value)}
+              />
+              <SliderRow
+                label="Motion radius"
+                value={state.motionRadius}
+                min={10}
+                max={90}
+                step={2}
+                onChange={(value) => update("motionRadius", value)}
+              />
+              <SliderRow
+                label="Hue spread"
+                value={state.hueSpread}
+                min={0}
+                max={0.8}
+                step={0.02}
+                onChange={(value) => update("hueSpread", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "flipdot" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Dot spacing"
+                value={state.dotSpacing}
+                min={5}
+                max={16}
+                step={1}
+                onChange={(value) => update("dotSpacing", value)}
+              />
+              <SliderRow
+                label="Wave frequency"
+                value={state.waveFrequency}
+                min={0.6}
+                max={6}
+                step={0.2}
+                onChange={(value) => update("waveFrequency", value)}
+              />
+              <SliderRow
+                label="Flip speed"
+                value={state.flipSpeed}
+                min={0.3}
+                max={3.5}
+                step={0.1}
+                onChange={(value) => update("flipSpeed", value)}
               />
             </div>
           ) : null}

@@ -30,7 +30,14 @@ export type ComponentApiDoc = {
     | "ParticleMorphText"
     | "StrokeDrawText"
     | "TwistRibbonText"
-    | "VoxelText";
+    | "VoxelText"
+    | "KineticMarqueeText"
+    | "LiquidChromeText"
+    | "MagneticGlyphText"
+    | "MeltingText"
+    | "HologramText"
+    | "TrailEchoText"
+    | "FlipDotText";
   summary: string;
   handle: string;
   props: ApiPropDoc[];
@@ -256,6 +263,156 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "14 / 0.85",
         description: "Wave Z displacement and rotational tumble intensity.",
+      },
+    ],
+  },
+  {
+    name: "KineticMarqueeText",
+    summary:
+      "Wraps repeating CanvasTexture typography onto torus knot, cylinder, or torus manifolds.",
+    handle: "KineticMarqueeTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / shape",
+        type: "string / KineticManifoldShape",
+        defaultValue: 'required / "torusKnot"',
+        description: "Repeated banner text and manifold geometry shape.",
+      },
+      {
+        name: "scrollSpeed / rows",
+        type: "number / number",
+        defaultValue: "0.45 / 4",
+        description: "Horizontal UV scroll velocity and repeating row density.",
+      },
+      {
+        name: "waveAmplitude / rotationSpeed",
+        type: "number / number",
+        defaultValue: "6 / 0.35",
+        description: "Normal wave displacement height and manifold spin speed.",
+      },
+    ],
+  },
+  {
+    name: "LiquidChromeText",
+    summary:
+      "Shades extruded text with physical chrome, glass, or iridescent reflections and liquid motion.",
+    handle: "LiquidChromeTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "finish",
+        type: '"chrome" | "glass" | "iridescent"',
+        defaultValue: '"chrome"',
+        description: "Physical material preset controlling metalness, transmission, and sheen.",
+      },
+      {
+        name: "waveAmplitude / waveFrequency",
+        type: "number / number",
+        defaultValue: "3.2 / 0.035",
+        description: "Liquid breathing surface height and spatial wave frequency.",
+      },
+    ],
+  },
+  {
+    name: "MagneticGlyphText",
+    summary:
+      "Animates individual glyphs with 3D spring physics, pointer repulsion, and domino waves.",
+    handle: "MagneticGlyphTextHandle { play, pause, reset, triggerWave, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "letterSpacing / waveTilt",
+        type: "number / number",
+        defaultValue: "6 / 0.35",
+        description: "Horizontal glyph gap and rotational tilt factor.",
+      },
+      {
+        name: "repelRadius / springStiffness",
+        type: "number / number",
+        defaultValue: "120 / 120",
+        description: "Pointer interaction radius and damped spring stiffness.",
+      },
+    ],
+  },
+  {
+    name: "MeltingText",
+    summary: "Pulls subdivided typography downward into viscous drips that pool on a floor plane.",
+    handle: "MeltingTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "meltAmount / dripFrequency",
+        type: "number / number",
+        defaultValue: "48 / 0.045",
+        description: "Vertical drip distance and horizontal drip streak frequency.",
+      },
+      {
+        name: "viscosity / maxEdgeLength",
+        type: "number / number",
+        defaultValue: "0.65 / 14",
+        description: "Floor pooling bulge strength and tessellation edge threshold.",
+      },
+    ],
+  },
+  {
+    name: "HologramText",
+    summary:
+      "Projects additive Fresnel scanlines and synchronized wireframe edges with a scan reveal.",
+    handle: "HologramTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "scanlineDensity / fresnelPower",
+        type: "number / number",
+        defaultValue: "0.45 / 2.2",
+        description: "Horizontal scanline spacing and edge glow falloff exponent.",
+      },
+      {
+        name: "flicker / revealDuration",
+        type: "number / number",
+        defaultValue: "0.25 / 2.6",
+        description: "Intensity flicker depth and vertical scan reveal duration.",
+      },
+    ],
+  },
+  {
+    name: "TrailEchoText",
+    summary: "Stacks additive chromatic motion-echo clones along Lissajous, orbit, or wave curves.",
+    handle: "TrailEchoTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "trailCount / trailSpread",
+        type: "number / number",
+        defaultValue: "8 / 0.14",
+        description: "Number of rendered layers and time delay between consecutive echoes.",
+      },
+      {
+        name: "pattern / hueSpread",
+        type: "TrailPattern / number",
+        defaultValue: '"lissajous" / 0.28',
+        description: "Parametric motion path and hue shift spread across trail layers.",
+      },
+    ],
+  },
+  {
+    name: "FlipDotText",
+    summary:
+      "Flips instanced mechanical discs 180 degrees across font silhouettes in a sweep wave.",
+    handle: "FlipDotTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "dotSpacing / backColor",
+        type: "number / ColorRepresentation",
+        defaultValue: "8 / 0x1e2028",
+        description: "2D grid spacing between discs and unlit matte face color.",
+      },
+      {
+        name: "waveFrequency / flipSpeed",
+        type: "number / number",
+        defaultValue: "2.6 / 1.2",
+        description: "Diagonal sweep frequency and disc flip velocity.",
       },
     ],
   },

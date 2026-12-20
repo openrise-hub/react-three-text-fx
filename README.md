@@ -1,6 +1,6 @@
 # react-three-text-fx
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Nine components built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Sixteen components built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 - `ExplodingText`: Fibonacci sphere shard explosion with centroid-origin rotation and transformed Phong normals
 - `GlitchText`: horizontal slice displacement, chromatic RGB tint offset, and scanline flicker
@@ -11,6 +11,13 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `StrokeDrawText`: self-drawing vector font outlines and holes with a traveling neon highlight pulse
 - `TwistRibbonText`: helical X-axis kinetic twist and wave undulation with rotated Phong normals
 - `VoxelText`: single-draw-call `InstancedMesh` cube-lattice typography with wave tumble
+- `KineticMarqueeText`: repeating `CanvasTexture` typography wrapped onto torus knot, cylinder, and torus manifolds (no typeface JSON required)
+- `LiquidChromeText`: physically based chrome, glass, and iridescent reflections with procedural studio lighting and liquid vertex breathing
+- `MagneticGlyphText`: per-glyph 3D spring physics, centered kerning layout, pointer repulsion, and staggered domino wave flips
+- `MeltingText`: tessellated typography dripping downward with smooth floor pooling and perturbed Phong normals
+- `HologramText`: additive Fresnel scanline shader paired with a synchronized `EdgesGeometry` wireframe pass and Y-axis scan reveal
+- `TrailEchoText`: additive chromatic motion-echo afterimages trailing along Lissajous, orbit, and wave curves
+- `FlipDotText`: single-draw-call instanced discs flipping 180 degrees across a 2D polygon-with-holes grid
 
 https://github.com/user-attachments/assets/43bda4d2-65b5-476e-99c7-2fdace0dcccf
 
@@ -68,7 +75,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All nine components accept these common props:
+All sixteen components accept these common playback and accessibility props (all except `KineticMarqueeText` also accept `fontPath` and `fontSize`):
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -94,6 +101,13 @@ All nine components accept these common props:
 | `StrokeDrawText` | `pulseColor` (`0xffffff`), `pulseWidth` (`0.14`), `waveAmplitude` (`4`), `drawDuration` (`2.6`) | `StrokeDrawTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
 | `TwistRibbonText` | `twist` (`0.008`), `waveAmplitude` (`10`), `waveFrequency` (`0.02`) | `TwistRibbonTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 | `VoxelText` | `voxelSize` (`7`), `depthLayers` (`2`), `waveAmplitude` (`14`), `tumble` (`0.85`) | `VoxelTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `KineticMarqueeText` | `shape` (`"torusKnot"`), `backgroundColor` (`0x111116`), `rows` (`4`), `scrollSpeed` (`0.45`), `waveAmplitude` (`6`), `rotationSpeed` (`0.35`) | `KineticMarqueeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `LiquidChromeText` | `finish` (`"chrome"`), `roughness`, `metalness`, `transmission`, `waveAmplitude` (`3.2`), `waveFrequency` (`0.035`) | `LiquidChromeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `MagneticGlyphText` | `letterSpacing` (`6`), `repelRadius` (`120`), `repelStrength` (`42`), `springStiffness` (`120`), `springDamping` (`14`), `waveTilt` (`0.35`) | `MagneticGlyphTextHandle`: `play()`, `pause()`, `reset()`, `triggerWave()`, `setProgress(p)` |
+| `MeltingText` | `meltAmount` (`48`), `dripFrequency` (`0.045`), `viscosity` (`0.65`), `maxEdgeLength` (`14`) | `MeltingTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `HologramText` | `wireColor` (`0x99f6ff`), `scanlineDensity` (`0.45`), `fresnelPower` (`2.2`), `flicker` (`0.25`), `revealDuration` (`2.6`) | `HologramTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
+| `TrailEchoText` | `trailCount` (`8`), `trailSpread` (`0.14`), `motionRadius` (`36`), `hueSpread` (`0.28`), `pattern` (`"lissajous"`) | `TrailEchoTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `FlipDotText` | `backColor` (`0x1e2028`), `dotSpacing` (`8`), `waveFrequency` (`2.6`), `flipSpeed` (`1.2`) | `FlipDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
