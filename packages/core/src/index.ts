@@ -11,6 +11,13 @@ export type {
 export { KineticMarqueeText } from "./components/KineticMarqueeText";
 export type { LiquidChromeTextHandle, LiquidChromeTextProps } from "./components/LiquidChromeText";
 export { LiquidChromeText } from "./components/LiquidChromeText";
+export type {
+  MagneticGlyphTextHandle,
+  MagneticGlyphTextProps,
+} from "./components/MagneticGlyphText";
+export { MagneticGlyphText } from "./components/MagneticGlyphText";
+export type { MeltingTextHandle, MeltingTextProps } from "./components/MeltingText";
+export { MeltingText } from "./components/MeltingText";
 export type { OrbitTextHandle, OrbitTextProps } from "./components/OrbitText";
 export { OrbitText } from "./components/OrbitText";
 export type {
