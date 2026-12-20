@@ -1,3 +1,5 @@
+export type { AsciiMatrixTextHandle, AsciiMatrixTextProps } from "./components/AsciiMatrixText";
+export { AsciiMatrixText } from "./components/AsciiMatrixText";
 export type {
   BalloonInflateTextHandle,
   BalloonInflateTextProps,
@@ -9,6 +11,11 @@ export type { BoidsFlockTextHandle, BoidsFlockTextProps } from "./components/Boi
 export { BoidsFlockText } from "./components/BoidsFlockText";
 export type { ClothBannerTextHandle, ClothBannerTextProps } from "./components/ClothBannerText";
 export { ClothBannerText } from "./components/ClothBannerText";
+export type {
+  ConstellationTextHandle,
+  ConstellationTextProps,
+} from "./components/ConstellationText";
+export { ConstellationText } from "./components/ConstellationText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
 export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
