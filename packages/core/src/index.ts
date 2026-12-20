@@ -1,3 +1,8 @@
+export type {
+  BalloonInflateTextHandle,
+  BalloonInflateTextProps,
+} from "./components/BalloonInflateText";
+export { BalloonInflateText } from "./components/BalloonInflateText";
 export type { BezierTextHandle, BezierTextProps } from "./components/BezierText";
 export { BezierText } from "./components/BezierText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
@@ -22,6 +27,8 @@ export type {
 export { MagneticGlyphText } from "./components/MagneticGlyphText";
 export type { MeltingTextHandle, MeltingTextProps } from "./components/MeltingText";
 export { MeltingText } from "./components/MeltingText";
+export type { NeonTubeTextHandle, NeonTubeTextProps } from "./components/NeonTubeText";
+export { NeonTubeText } from "./components/NeonTubeText";
 export type { OrbitTextHandle, OrbitTextProps } from "./components/OrbitText";
 export { OrbitText } from "./components/OrbitText";
 export type {
@@ -29,6 +36,8 @@ export type {
   ParticleMorphTextProps,
 } from "./components/ParticleMorphText";
 export { ParticleMorphText } from "./components/ParticleMorphText";
+export type { SliceStackTextHandle, SliceStackTextProps } from "./components/SliceStackText";
+export { SliceStackText } from "./components/SliceStackText";
 export type { StrokeDrawTextHandle, StrokeDrawTextProps } from "./components/StrokeDrawText";
 export { StrokeDrawText } from "./components/StrokeDrawText";
 export type {
