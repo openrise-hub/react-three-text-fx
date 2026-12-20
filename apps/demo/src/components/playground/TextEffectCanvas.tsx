@@ -4,26 +4,46 @@ import {
   AsciiMatrixText,
   BalloonInflateText,
   BezierText,
+  BlueprintDraftText,
   BoidsFlockText,
+  ChromaticGlassText,
   ClothBannerText,
   ConstellationText,
+  CrystalGeodeText,
+  CylinderDrumText,
+  ElasticStretchText,
   ExplodingText,
   FlipDotText,
+  FloraBloomText,
   GlitchText,
   GravityDropText,
+  HalftoneDotText,
   HologramText,
   KineticMarqueeText,
+  LaserEtchText,
+  LensRefractText,
   LiquidChromeText,
   MagneticGlyphText,
   MeltingText,
+  MobiusStripText,
   NeonTubeText,
   OrbitText,
+  OrigamiFoldText,
   ParticleMorphText,
+  PearlAuraText,
+  PendulumSwingText,
+  PixelDissolveText,
+  RibbonWaveText,
+  ShockwaveRingText,
   SliceStackText,
+  SplitFlapText,
   StrokeDrawText,
+  TerrainReliefText,
   TessellatedRippleText,
+  TopoContourText,
   TrailEchoText,
   TwistRibbonText,
+  VortexSwirlText,
   VoxelText,
 } from "react-three-text-fx";
 import { WebGLErrorBoundary } from "@/components/playground/WebGLErrorBoundary";
@@ -484,6 +504,333 @@ export function TextEffectCanvas({
                 linkDistance={state.linkDistance}
                 driftAmplitude={state.driftAmplitude}
                 pointSize={state.pointSize}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "topo" ? (
+              <TopoContourText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                lineColor={state.lineColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                contourScale={state.contourScale}
+                elevation={state.elevation}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "lens" ? (
+              <LensRefractText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                lensColor={state.lensColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                lensRadius={state.lensRadius}
+                ior={state.ior}
+                sweepRange={state.sweepRange}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "pearl" ? (
+              <PearlAuraText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                iridescence={state.iridescence}
+                waveAmplitude={state.waveAmplitude}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "prism" ? (
+              <ChromaticGlassText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                dispersion={state.dispersion}
+                fresnelPower={state.fresnelPower}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "flora" ? (
+              <FloraBloomText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                petalCount={state.petalCount}
+                petalSize={state.petalSize}
+                bloomAmount={state.bloomAmount}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "crystal" ? (
+              <CrystalGeodeText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                crystalCount={state.crystalCount}
+                crystalHeight={state.crystalHeight}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "origami" ? (
+              <OrigamiFoldText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                letterSpacing={state.letterSpacing}
+                foldStrength={state.foldStrength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "terrain" ? (
+              <TerrainReliefText
+                text={displayText}
+                color={state.color}
+                wireColor={state.wireColor}
+                elevation={state.elevation}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "splitflap" ? (
+              <SplitFlapText
+                text={displayText}
+                color={state.color}
+                plateColor={state.plateColor}
+                tileWidth={state.tileWidth}
+                tileHeight={state.tileHeight}
+                tileGap={state.tileGap}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "drum" ? (
+              <CylinderDrumText
+                text={displayText}
+                color={state.color}
+                drumColor={state.drumColor}
+                radius={state.radius}
+                drumWidth={state.drumWidth}
+                drumGap={state.drumGap}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "mobius" ? (
+              <MobiusStripText
+                text={displayText}
+                color={state.color}
+                backgroundColor={state.backgroundColor}
+                radius={state.radius}
+                stripWidth={state.stripWidth}
+                scrollSpeed={state.scrollSpeed}
+                waveAmplitude={state.waveAmplitude}
+                rotationSpeed={state.rotationSpeed}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "ribbon" ? (
+              <RibbonWaveText
+                text={displayText}
+                color={state.color}
+                backgroundColor={state.backgroundColor}
+                bandCount={state.bandCount}
+                bandWidth={state.bandWidth}
+                bandHeight={state.bandHeight}
+                scrollSpeed={state.scrollSpeed}
+                waveAmplitude={state.waveAmplitude}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "pendulum" ? (
+              <PendulumSwingText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                rodColor={state.rodColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                letterSpacing={state.letterSpacing}
+                rodLength={state.rodLength}
+                swingAmplitude={state.swingAmplitude}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "vortex" ? (
+              <VortexSwirlText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                swirl={state.swirl}
+                radius={state.radius}
+                maxEdgeLength={state.maxEdgeLength}
+                animationDuration={state.animationDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "shockwave" ? (
+              <ShockwaveRingText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                ringWidth={state.ringWidth}
+                strength={state.strength}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "elastic" ? (
+              <ElasticStretchText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                letterSpacing={state.letterSpacing}
+                elasticity={state.elasticity}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "blueprint" ? (
+              <BlueprintDraftText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                lineColor={state.lineColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                revealDuration={state.revealDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "halftone" ? (
+              <HalftoneDotText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                dotSpacing={state.dotSpacing}
+                waveFrequency={state.waveFrequency}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "laser" ? (
+              <LaserEtchText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                hotColor={state.hotColor}
+                fontSize={state.fontSize}
+                etchDuration={state.etchDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "dissolve" ? (
+              <PixelDissolveText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                emberColor={state.emberColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                pixelSize={state.pixelSize}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

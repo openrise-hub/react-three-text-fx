@@ -20,7 +20,7 @@ import {
 import { Switch, SwitchThumb } from "@ui-sdk/react/switch";
 import { Tabs, TabsList, TabsTab } from "@ui-sdk/react/tabs";
 import { toast } from "@ui-sdk/react/toast";
-import { Check, ChevronDown, Copy, RotateCcw } from "lucide-react";
+import { Check, ChevronDown, Copy, RotateCcw, Search, Shuffle, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import type {
   KineticManifoldShape,
@@ -34,10 +34,14 @@ import { Button } from "@/components/retroui/Button";
 import {
   COLOR_SWATCHES,
   DEFAULT_PLAYGROUND_STATE,
+  EFFECT_CATEGORIES,
   EFFECT_META,
   EFFECT_PRESETS,
+  type EffectCategory,
   type EffectKind,
   generateEffectSnippet,
+  NO_DEPTH_EFFECTS,
+  NO_FONT_EFFECTS,
   type PlaygroundState,
 } from "@/lib/presets";
 
@@ -98,6 +102,30 @@ function SwitchRow({ label, checked, onChange }: SwitchRowProps) {
   );
 }
 
+type ColorRowProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+};
+
+function ColorRow({ label, value, onChange }: ColorRowProps) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <span className="text-xs font-bold uppercase tracking-wider">{label}</span>
+      <label className="flex h-10 cursor-pointer items-center gap-2 border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-bold uppercase">
+        <input
+          type="color"
+          aria-label={label}
+          value={value}
+          onChange={(event) => onChange(event.currentTarget.value)}
+          className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0"
+        />
+        <span className="tabular-nums">{value}</span>
+      </label>
+    </div>
+  );
+}
+
 export type PlaygroundSectionProps = {
   state: PlaygroundState;
   onStateChange: (next: PlaygroundState) => void;
@@ -128,9 +156,22 @@ const TRAIL_PATTERN_ITEMS = [
 
 const VALID_EFFECTS = new Set<string>(EFFECT_META.map((item) => item.value));
 
+const CATEGORY_COUNTS: Record<EffectCategory, number> = EFFECT_CATEGORIES.reduce(
+  (acc, item) => {
+    acc[item.value] =
+      item.value === "all"
+        ? EFFECT_META.length
+        : EFFECT_META.filter((meta) => meta.category === item.value).length;
+    return acc;
+  },
+  {} as Record<EffectCategory, number>,
+);
+
 export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionProps) {
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [category, setCategory] = useState<EffectCategory>("all");
+  const [query, setQuery] = useState("");
 
   const snippet = useMemo(() => generateEffectSnippet(state), [state]);
   const presetsForEffect = useMemo(
@@ -138,8 +179,67 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
     [state.effect],
   );
 
+  const filteredEffects = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    return EFFECT_META.filter((item) => {
+      if (category !== "all" && item.category !== category) {
+        return false;
+      }
+      if (!normalized) {
+        return true;
+      }
+      return (
+        item.label.toLowerCase().includes(normalized) ||
+        item.component.toLowerCase().includes(normalized) ||
+        item.category.toLowerCase().includes(normalized)
+      );
+    });
+  }, [category, query]);
+
   const update = <K extends keyof PlaygroundState>(key: K, value: PlaygroundState[K]) => {
     onStateChange({ ...state, [key]: value });
+  };
+
+  const applyEffect = (effect: EffectKind) => {
+    const preset = EFFECT_PRESETS.find((item) => item.effect === effect);
+    if (preset) {
+      onStateChange({
+        ...DEFAULT_PLAYGROUND_STATE,
+        ...preset.values,
+        effect,
+      });
+    } else {
+      update("effect", effect);
+    }
+  };
+
+  const handleCategoryChange = (nextCategory: EffectCategory) => {
+    setCategory(nextCategory);
+    if (nextCategory === "all") {
+      return;
+    }
+    const activeInCategory = EFFECT_META.some(
+      (item) => item.value === state.effect && item.category === nextCategory,
+    );
+    if (!activeInCategory) {
+      const firstMatch = EFFECT_META.find((item) => item.category === nextCategory);
+      if (firstMatch) {
+        applyEffect(firstMatch.value);
+      }
+    }
+  };
+
+  const handleSurpriseMe = () => {
+    const pool = filteredEffects.length > 1 ? filteredEffects : EFFECT_META;
+    const candidates = pool.filter((item) => item.value !== state.effect);
+    const pickPool = candidates.length > 0 ? candidates : pool;
+    const picked = pickPool[Math.floor(Math.random() * pickPool.length)];
+    if (picked) {
+      applyEffect(picked.value);
+      toast.info(`Loaded ${picked.label}`, {
+        description: picked.component,
+      });
+    }
   };
 
   const handleCopySnippet = async () => {
@@ -166,6 +266,9 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
   };
 
   const activeMeta = EFFECT_META.find((item) => item.value === state.effect) ?? EFFECT_META[0];
+  const activeTabValue = filteredEffects.some((item) => item.value === state.effect)
+    ? state.effect
+    : "";
 
   return (
     <section
@@ -173,41 +276,105 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
       className="mx-auto w-full max-w-6xl scroll-mt-6 px-4 py-12 sm:px-6 lg:py-16"
     >
       <div className="mb-6 flex flex-col gap-4">
-        <div className="flex flex-col gap-1">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-            Interactive Studio
-          </p>
-          <h2 className="font-[var(--font-head)] text-3xl uppercase tracking-tight sm:text-4xl">
-            Live 3D Playground
-          </h2>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-1">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
+              Interactive Studio
+            </p>
+            <h2 className="font-[var(--font-head)] text-3xl uppercase tracking-tight sm:text-4xl">
+              Live 3D Playground
+            </h2>
+          </div>
+          <Button variant="outline" onClick={handleSurpriseMe} className="w-fit">
+            <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
+            Surprise Me
+          </Button>
         </div>
 
-        <Tabs
-          value={state.effect}
-          onValueChange={(next) => {
-            if (typeof next === "string" && VALID_EFFECTS.has(next)) {
-              const effect = next as EffectKind;
-              const preset = EFFECT_PRESETS.find((item) => item.effect === effect);
-              if (preset) {
-                onStateChange({
-                  ...DEFAULT_PLAYGROUND_STATE,
-                  ...preset.values,
-                  effect,
-                });
-              } else {
-                update("effect", effect);
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <fieldset
+            aria-label="Filter effects by category"
+            className="m-0 flex min-w-0 flex-wrap gap-1.5 border-0 p-0"
+          >
+            {EFFECT_CATEGORIES.map((item) => {
+              const active = category === item.value;
+              return (
+                <button
+                  key={item.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => handleCategoryChange(item.value)}
+                  className={`brutal-press min-h-[38px] cursor-pointer border-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${
+                    active
+                      ? "border-[#000000] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-sm)]"
+                      : "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--surface)]"
+                  }`}
+                >
+                  {item.label}{" "}
+                  <span className="tabular-nums opacity-75">({CATEGORY_COUNTS[item.value]})</span>
+                </button>
+              );
+            })}
+          </fieldset>
+
+          <div className="relative w-full min-w-0 md:max-w-[260px]">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]"
+              aria-hidden="true"
+            />
+            <Input
+              type="search"
+              name="playground-effect-search"
+              aria-label="Filter effects"
+              value={query}
+              placeholder="Filter 44 effects..."
+              onChange={(event) => setQuery(event.currentTarget.value)}
+              className="min-h-[40px] w-full border-2 border-[var(--border)] bg-[var(--card)] pl-9 pr-9 text-xs font-bold uppercase tracking-wider text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
+            />
+            {query ? (
+              <button
+                type="button"
+                aria-label="Clear effect search"
+                onClick={() => setQuery("")}
+                className="absolute right-2 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+              >
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {filteredEffects.length > 0 ? (
+          <Tabs
+            value={activeTabValue}
+            onValueChange={(next) => {
+              if (typeof next === "string" && VALID_EFFECTS.has(next)) {
+                applyEffect(next as EffectKind);
               }
-            }
-          }}
-        >
-          <TabsList aria-label="Choose 3D text effect" className="flex flex-wrap gap-1.5">
-            {EFFECT_META.map((item) => (
-              <TabsTab key={item.value} value={item.value}>
-                {item.label}
-              </TabsTab>
-            ))}
-          </TabsList>
-        </Tabs>
+            }}
+          >
+            <TabsList aria-label="Choose 3D text effect" className="flex flex-wrap gap-1.5">
+              {filteredEffects.map((item) => (
+                <TabsTab key={item.value} value={item.value}>
+                  {item.label}
+                </TabsTab>
+              ))}
+            </TabsList>
+          </Tabs>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--card)] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+            <span>No effects match &ldquo;{query.trim()}&rdquo;</span>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setQuery("");
+                setCategory("all");
+              }}
+            >
+              Clear Filter
+            </Button>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
@@ -288,7 +455,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
               autoComplete="off"
               spellCheck={false}
               maxLength={24}
-              placeholder="TEXT FX…"
+              placeholder="TEXT FX..."
               onChange={(event) => update("text", event.currentTarget.value)}
               className="min-h-[44px] w-full border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-bold uppercase text-[var(--foreground)]"
             />
@@ -329,7 +496,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           </div>
 
           <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
-            {state.effect !== "kinetic" && state.effect !== "cloth" ? (
+            {!NO_FONT_EFFECTS.has(state.effect) ? (
               <SliderRow
                 label="Font size"
                 value={state.fontSize}
@@ -339,14 +506,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                 onChange={(value) => update("fontSize", value)}
               />
             ) : null}
-            {state.effect !== "stroke" &&
-            state.effect !== "voxel" &&
-            state.effect !== "kinetic" &&
-            state.effect !== "flipdot" &&
-            state.effect !== "neon" &&
-            state.effect !== "slice" &&
-            state.effect !== "cloth" &&
-            state.effect !== "ascii" ? (
+            {!NO_DEPTH_EFFECTS.has(state.effect) ? (
               <SliderRow
                 label="Depth"
                 value={state.depth}
@@ -1254,6 +1414,579 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                 max={9}
                 step={0.5}
                 onChange={(value) => update("pointSize", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "topo" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Line color"
+                value={state.lineColor}
+                onChange={(value) => update("lineColor", value)}
+              />
+              <SliderRow
+                label="Contour scale"
+                value={state.contourScale}
+                min={0.04}
+                max={0.4}
+                step={0.02}
+                onChange={(value) => update("contourScale", value)}
+              />
+              <SliderRow
+                label="Elevation"
+                value={state.elevation}
+                min={0}
+                max={28}
+                step={1}
+                onChange={(value) => update("elevation", value)}
+              />
+              <SliderRow
+                label="Max edge length"
+                value={state.maxEdgeLength}
+                min={8}
+                max={32}
+                step={2}
+                onChange={(value) => update("maxEdgeLength", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "lens" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Lens tint"
+                value={state.lensColor}
+                onChange={(value) => update("lensColor", value)}
+              />
+              <SliderRow
+                label="Lens radius"
+                value={state.lensRadius}
+                min={24}
+                max={90}
+                step={2}
+                onChange={(value) => update("lensRadius", value)}
+              />
+              <SliderRow
+                label="IOR"
+                value={state.ior}
+                min={1.05}
+                max={2.4}
+                step={0.05}
+                onChange={(value) => update("ior", value)}
+              />
+              <SliderRow
+                label="Sweep range"
+                value={state.sweepRange}
+                min={40}
+                max={260}
+                step={10}
+                onChange={(value) => update("sweepRange", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "pearl" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Iridescence"
+                value={state.iridescence}
+                min={0}
+                max={1.5}
+                step={0.05}
+                onChange={(value) => update("iridescence", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={10}
+                step={0.2}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "prism" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Dispersion"
+                value={state.dispersion}
+                min={0.05}
+                max={1.5}
+                step={0.05}
+                onChange={(value) => update("dispersion", value)}
+              />
+              <SliderRow
+                label="Fresnel power"
+                value={state.fresnelPower}
+                min={0.6}
+                max={5}
+                step={0.1}
+                onChange={(value) => update("fresnelPower", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "flora" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Petal count"
+                value={state.petalCount}
+                min={120}
+                max={900}
+                step={20}
+                onChange={(value) => update("petalCount", value)}
+              />
+              <SliderRow
+                label="Petal size"
+                value={state.petalSize}
+                min={2}
+                max={9}
+                step={0.2}
+                onChange={(value) => update("petalSize", value)}
+              />
+              <SliderRow
+                label="Bloom amount"
+                value={state.bloomAmount}
+                min={0}
+                max={1.8}
+                step={0.05}
+                onChange={(value) => update("bloomAmount", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "crystal" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Crystal count"
+                value={state.crystalCount}
+                min={100}
+                max={800}
+                step={20}
+                onChange={(value) => update("crystalCount", value)}
+              />
+              <SliderRow
+                label="Crystal height"
+                value={state.crystalHeight}
+                min={4}
+                max={32}
+                step={1}
+                onChange={(value) => update("crystalHeight", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "origami" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Letter spacing"
+                value={state.letterSpacing}
+                min={0}
+                max={24}
+                step={1}
+                onChange={(value) => update("letterSpacing", value)}
+              />
+              <SliderRow
+                label="Fold strength"
+                value={state.foldStrength}
+                min={0.1}
+                max={1.6}
+                step={0.05}
+                onChange={(value) => update("foldStrength", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "terrain" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Wire color"
+                value={state.wireColor}
+                onChange={(value) => update("wireColor", value)}
+              />
+              <SliderRow
+                label="Elevation"
+                value={state.elevation}
+                min={8}
+                max={96}
+                step={2}
+                onChange={(value) => update("elevation", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "splitflap" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Plate color"
+                value={state.plateColor}
+                onChange={(value) => update("plateColor", value)}
+              />
+              <SliderRow
+                label="Tile width"
+                value={state.tileWidth}
+                min={24}
+                max={56}
+                step={2}
+                onChange={(value) => update("tileWidth", value)}
+              />
+              <SliderRow
+                label="Tile height"
+                value={state.tileHeight}
+                min={36}
+                max={80}
+                step={2}
+                onChange={(value) => update("tileHeight", value)}
+              />
+              <SliderRow
+                label="Tile gap"
+                value={state.tileGap}
+                min={2}
+                max={14}
+                step={1}
+                onChange={(value) => update("tileGap", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "drum" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Drum color"
+                value={state.drumColor}
+                onChange={(value) => update("drumColor", value)}
+              />
+              <SliderRow
+                label="Radius"
+                value={state.radius}
+                min={36}
+                max={90}
+                step={2}
+                onChange={(value) => update("radius", value)}
+              />
+              <SliderRow
+                label="Drum width"
+                value={state.drumWidth}
+                min={20}
+                max={52}
+                step={2}
+                onChange={(value) => update("drumWidth", value)}
+              />
+              <SliderRow
+                label="Drum gap"
+                value={state.drumGap}
+                min={2}
+                max={14}
+                step={1}
+                onChange={(value) => update("drumGap", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "mobius" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Strip background"
+                value={state.backgroundColor}
+                onChange={(value) => update("backgroundColor", value)}
+              />
+              <SliderRow
+                label="Radius"
+                value={state.radius}
+                min={60}
+                max={160}
+                step={5}
+                onChange={(value) => update("radius", value)}
+              />
+              <SliderRow
+                label="Strip width"
+                value={state.stripWidth}
+                min={20}
+                max={80}
+                step={2}
+                onChange={(value) => update("stripWidth", value)}
+              />
+              <SliderRow
+                label="Scroll speed"
+                value={state.scrollSpeed}
+                min={0}
+                max={1.4}
+                step={0.05}
+                onChange={(value) => update("scrollSpeed", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={16}
+                step={0.5}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+              <SliderRow
+                label="Rotation speed"
+                value={state.rotationSpeed}
+                min={0}
+                max={1.2}
+                step={0.05}
+                onChange={(value) => update("rotationSpeed", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "ribbon" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Band background"
+                value={state.backgroundColor}
+                onChange={(value) => update("backgroundColor", value)}
+              />
+              <SliderRow
+                label="Band count"
+                value={state.bandCount}
+                min={2}
+                max={9}
+                step={1}
+                onChange={(value) => update("bandCount", value)}
+              />
+              <SliderRow
+                label="Band width"
+                value={state.bandWidth}
+                min={240}
+                max={560}
+                step={20}
+                onChange={(value) => update("bandWidth", value)}
+              />
+              <SliderRow
+                label="Band height"
+                value={state.bandHeight}
+                min={16}
+                max={48}
+                step={2}
+                onChange={(value) => update("bandHeight", value)}
+              />
+              <SliderRow
+                label="Scroll speed"
+                value={state.scrollSpeed}
+                min={0}
+                max={1.4}
+                step={0.05}
+                onChange={(value) => update("scrollSpeed", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={60}
+                step={2}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "pendulum" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Rod color"
+                value={state.rodColor}
+                onChange={(value) => update("rodColor", value)}
+              />
+              <SliderRow
+                label="Letter spacing"
+                value={state.letterSpacing}
+                min={0}
+                max={24}
+                step={1}
+                onChange={(value) => update("letterSpacing", value)}
+              />
+              <SliderRow
+                label="Rod length"
+                value={state.rodLength}
+                min={36}
+                max={150}
+                step={4}
+                onChange={(value) => update("rodLength", value)}
+              />
+              <SliderRow
+                label="Swing amplitude"
+                value={state.swingAmplitude}
+                min={0.05}
+                max={0.85}
+                step={0.02}
+                onChange={(value) => update("swingAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "vortex" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Swirl"
+                value={state.swirl}
+                min={0.5}
+                max={10}
+                step={0.5}
+                onChange={(value) => update("swirl", value)}
+              />
+              <SliderRow
+                label="Radius"
+                value={state.radius}
+                min={80}
+                max={300}
+                step={10}
+                onChange={(value) => update("radius", value)}
+              />
+              <SliderRow
+                label="Max edge length"
+                value={state.maxEdgeLength}
+                min={8}
+                max={32}
+                step={2}
+                onChange={(value) => update("maxEdgeLength", value)}
+              />
+              <SliderRow
+                label="Animation duration"
+                value={state.animationDuration}
+                min={1}
+                max={8}
+                step={0.2}
+                onChange={(value) => update("animationDuration", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "shockwave" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Ring width"
+                value={state.ringWidth}
+                min={10}
+                max={90}
+                step={2}
+                onChange={(value) => update("ringWidth", value)}
+              />
+              <SliderRow
+                label="Strength"
+                value={state.strength}
+                min={4}
+                max={64}
+                step={2}
+                onChange={(value) => update("strength", value)}
+              />
+              <SliderRow
+                label="Max edge length"
+                value={state.maxEdgeLength}
+                min={8}
+                max={32}
+                step={2}
+                onChange={(value) => update("maxEdgeLength", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "elastic" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Letter spacing"
+                value={state.letterSpacing}
+                min={0}
+                max={24}
+                step={1}
+                onChange={(value) => update("letterSpacing", value)}
+              />
+              <SliderRow
+                label="Elasticity"
+                value={state.elasticity}
+                min={0.05}
+                max={0.75}
+                step={0.02}
+                onChange={(value) => update("elasticity", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "blueprint" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Line color"
+                value={state.lineColor}
+                onChange={(value) => update("lineColor", value)}
+              />
+              <SliderRow
+                label="Reveal duration"
+                value={state.revealDuration}
+                min={0.8}
+                max={6}
+                step={0.2}
+                onChange={(value) => update("revealDuration", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "halftone" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Dot spacing"
+                value={state.dotSpacing}
+                min={5}
+                max={16}
+                step={1}
+                onChange={(value) => update("dotSpacing", value)}
+              />
+              <SliderRow
+                label="Wave frequency"
+                value={state.waveFrequency}
+                min={0.8}
+                max={7}
+                step={0.2}
+                onChange={(value) => update("waveFrequency", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "laser" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Hot color"
+                value={state.hotColor}
+                onChange={(value) => update("hotColor", value)}
+              />
+              <SliderRow
+                label="Etch duration"
+                value={state.etchDuration}
+                min={0.8}
+                max={7}
+                step={0.2}
+                onChange={(value) => update("etchDuration", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "dissolve" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <ColorRow
+                label="Ember color"
+                value={state.emberColor}
+                onChange={(value) => update("emberColor", value)}
+              />
+              <SliderRow
+                label="Pixel size"
+                value={state.pixelSize}
+                min={2}
+                max={14}
+                step={1}
+                onChange={(value) => update("pixelSize", value)}
               />
             </div>
           ) : null}

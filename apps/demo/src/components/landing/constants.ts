@@ -1,3 +1,5 @@
+import type { EffectCategory } from "@/lib/presets";
+
 export const featureCards = [
   {
     title: "Per-face shard physics",
@@ -45,7 +47,28 @@ export type ComponentApiDoc = {
     | "ClothBannerText"
     | "GravityDropText"
     | "AsciiMatrixText"
-    | "ConstellationText";
+    | "ConstellationText"
+    | "TopoContourText"
+    | "LensRefractText"
+    | "PearlAuraText"
+    | "ChromaticGlassText"
+    | "FloraBloomText"
+    | "CrystalGeodeText"
+    | "OrigamiFoldText"
+    | "TerrainReliefText"
+    | "SplitFlapText"
+    | "CylinderDrumText"
+    | "MobiusStripText"
+    | "RibbonWaveText"
+    | "PendulumSwingText"
+    | "VortexSwirlText"
+    | "ShockwaveRingText"
+    | "ElasticStretchText"
+    | "BlueprintDraftText"
+    | "HalftoneDotText"
+    | "LaserEtchText"
+    | "PixelDissolveText";
+  category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
   props: ApiPropDoc[];
@@ -73,7 +96,7 @@ const sharedProps: ApiPropDoc[] = [
   {
     name: "fontSize",
     type: "number",
-    defaultValue: "40-68",
+    defaultValue: "40-72",
     description: "Typography scale in scene units.",
   },
   {
@@ -93,6 +116,7 @@ const sharedProps: ApiPropDoc[] = [
 export const apiDocs: ComponentApiDoc[] = [
   {
     name: "ExplodingText",
+    category: "physics",
     summary:
       "Explodes extruded 3D text shards onto a Fibonacci sphere with dynamic Phong lighting.",
     handle: "ExplodingTextHandle { play, pause, restart, setProgress }",
@@ -114,6 +138,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "GlitchText",
+    category: "retro",
     summary: "Applies horizontal slice displacement, chromatic RGB offset, and scanline flicker.",
     handle: "GlitchTextHandle { play, pause, triggerBurst, setProgress }",
     props: [
@@ -134,6 +159,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "OrbitText",
+    category: "kinetic",
     summary: "Arranges extruded glyphs around a tilted 3D orbital ring with hover slowdown.",
     handle: "OrbitTextHandle { play, pause, reset, setProgress }",
     props: [
@@ -154,6 +180,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "BezierText",
+    category: "physics",
     summary: "Sweeps tessellated triangle shards along per-face cubic Bezier arcs.",
     handle: "BezierTextHandle { play, pause, restart, setProgress }",
     props: [
@@ -174,6 +201,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "TessellatedRippleText",
+    category: "kinetic",
     summary: "Displaces subdivided faces along their face normals with liquid wave motion.",
     handle: "TessellatedRippleTextHandle { play, pause, reset, setProgress }",
     props: [
@@ -194,6 +222,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "ParticleMorphText",
+    category: "physics",
     summary:
       "Samples triangle surfaces into a glowing particle cloud with morphing and pointer repulsion.",
     handle: "ParticleMorphTextHandle { play, pause, nextWord, setProgress }",
@@ -215,6 +244,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "StrokeDrawText",
+    category: "retro",
     summary: "Draws font vector contours and holes live with a traveling neon highlight pulse.",
     handle: "StrokeDrawTextHandle { play, pause, restart, setProgress }",
     props: [
@@ -235,6 +265,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "TwistRibbonText",
+    category: "kinetic",
     summary: "Twists extruded typography helically around the X axis with rotated Phong normals.",
     handle: "TwistRibbonTextHandle { play, pause, reset, setProgress }",
     props: [
@@ -255,6 +286,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "VoxelText",
+    category: "retro",
     summary:
       "Renders glyph silhouettes as a single-draw-call instanced cube lattice with wave tumble.",
     handle: "VoxelTextHandle { play, pause, reset, setProgress }",
@@ -276,6 +308,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "KineticMarqueeText",
+    category: "kinetic",
     summary:
       "Wraps repeating CanvasTexture typography onto torus knot, cylinder, or torus manifolds.",
     handle: "KineticMarqueeTextHandle { play, pause, reset, setProgress }",
@@ -302,6 +335,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "LiquidChromeText",
+    category: "optics",
     summary:
       "Shades extruded text with physical chrome, glass, or iridescent reflections and liquid motion.",
     handle: "LiquidChromeTextHandle { play, pause, reset, setProgress }",
@@ -323,6 +357,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "MagneticGlyphText",
+    category: "physics",
     summary:
       "Animates individual glyphs with 3D spring physics, pointer repulsion, and domino waves.",
     handle: "MagneticGlyphTextHandle { play, pause, reset, triggerWave, setProgress }",
@@ -344,6 +379,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "MeltingText",
+    category: "organic",
     summary: "Pulls subdivided typography downward into viscous drips that pool on a floor plane.",
     handle: "MeltingTextHandle { play, pause, reset, setProgress }",
     props: [
@@ -364,6 +400,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "HologramText",
+    category: "optics",
     summary:
       "Projects additive Fresnel scanlines and synchronized wireframe edges with a scan reveal.",
     handle: "HologramTextHandle { play, pause, restart, setProgress }",
@@ -385,6 +422,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "TrailEchoText",
+    category: "optics",
     summary: "Stacks additive chromatic motion-echo clones along Lissajous, orbit, or wave curves.",
     handle: "TrailEchoTextHandle { play, pause, reset, setProgress }",
     props: [
@@ -405,6 +443,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "FlipDotText",
+    category: "kinetic",
     summary:
       "Flips instanced mechanical discs 180 degrees across font silhouettes in a sweep wave.",
     handle: "FlipDotTextHandle { play, pause, reset, setProgress }",
@@ -426,6 +465,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "NeonTubeText",
+    category: "optics",
     summary:
       "Extrudes font contours into volumetric glass neon tubes with additive halo glow and flicker.",
     handle: "NeonTubeTextHandle { play, pause, reset, triggerFlicker, setProgress }",
@@ -447,6 +487,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "BalloonInflateText",
+    category: "organic",
     summary:
       "Inflates tessellated typography along welded smooth normals into glossy floating foil balloons.",
     handle: "BalloonInflateTextHandle { play, pause, reset, setProgress }",
@@ -468,6 +509,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "SliceStackText",
+    category: "retro",
     summary: "Stacks parallel color-graded ShapeGeometry contour slices along Z with wave shear.",
     handle: "SliceStackTextHandle { play, pause, reset, setProgress }",
     props: [
@@ -488,6 +530,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "BoidsFlockText",
+    category: "physics",
     summary:
       "Drives instanced origami dart agents with arrival steering, turbulence, and pointer scatter.",
     handle: "BoidsFlockTextHandle { play, pause, scatter, reset, setProgress }",
@@ -509,6 +552,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "ClothBannerText",
+    category: "physics",
     summary:
       "Simulates a pinned Verlet-physics cloth banner textured with crisp canvas typography.",
     handle: "ClothBannerTextHandle { play, pause, gust, reset, setProgress }",
@@ -535,6 +579,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "GravityDropText",
+    category: "physics",
     summary:
       "Drops extruded letters with rigid-body gravity, floor bounce, collisions, and tap launch.",
     handle: "GravityDropTextHandle { play, pause, drop, launch, setProgress }",
@@ -556,6 +601,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "AsciiMatrixText",
+    category: "retro",
     summary:
       "Renders an instanced monospace glyph atlas masked to font silhouettes with rain cascades.",
     handle: "AsciiMatrixTextHandle { play, pause, reset, setProgress }",
@@ -577,6 +623,7 @@ export const apiDocs: ComponentApiDoc[] = [
   },
   {
     name: "ConstellationText",
+    category: "organic",
     summary:
       "Links surface-sampled star nodes with additive LineSegments filaments in gentle 3D drift.",
     handle: "ConstellationTextHandle { play, pause, reset, setProgress }",
@@ -593,6 +640,422 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "5 / 4.5",
         description: "Node breathing displacement and glowing star sprite size.",
+      },
+    ],
+  },
+  {
+    name: "TopoContourText",
+    category: "optics",
+    summary:
+      "Renders screen-space derivative-antialiased topographic isolines across displaced glyphs.",
+    handle: "TopoContourTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "lineColor / contourScale",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x22d3ee / 0.14",
+        description: "Isoline stroke color and elevation ring spatial frequency.",
+      },
+      {
+        name: "elevation / maxEdgeLength",
+        type: "number / number",
+        defaultValue: "10 / 14",
+        description: "Vertical relief height and tessellation edge subdivision threshold.",
+      },
+    ],
+  },
+  {
+    name: "LensRefractText",
+    category: "optics",
+    summary:
+      "Sweeps a transmissive MeshPhysicalMaterial magnifying loupe across crisp 3D lettering.",
+    handle: "LensRefractTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "lensColor / lensRadius",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xe0f2fe / 46",
+        description: "Transmissive glass tint and magnifying sphere radius.",
+      },
+      {
+        name: "ior / sweepRange",
+        type: "number / number",
+        defaultValue: "1.5 / 150",
+        description: "Physical index of refraction and horizontal sweep distance.",
+      },
+    ],
+  },
+  {
+    name: "PearlAuraText",
+    category: "optics",
+    summary:
+      "Coats smoothly beveled glyphs in a thin-film iridescent shader with gentle wave breathing.",
+    handle: "PearlAuraTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "iridescence / waveAmplitude",
+        type: "number / number",
+        defaultValue: "0.85 / 2.4",
+        description: "Thin-film spectral shift strength and surface breathing amplitude.",
+      },
+    ],
+  },
+  {
+    name: "ChromaticGlassText",
+    category: "optics",
+    summary:
+      "Splits glass rim reflections into RGB dispersion bands controlled by Fresnel falloff.",
+    handle: "ChromaticGlassTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "dispersion / fresnelPower",
+        type: "number / number",
+        defaultValue: "0.55 / 2.2",
+        description: "RGB channel separation intensity and Fresnel rim exponent.",
+      },
+    ],
+  },
+  {
+    name: "FloraBloomText",
+    category: "organic",
+    summary:
+      "Populates glyph surfaces with instanced petals that bloom outward in gentle seasonal waves.",
+    handle: "FloraBloomTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / petalCount",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xffdb33 / 520",
+        description: "Secondary blossom gradient tint and number of instanced petals.",
+      },
+      {
+        name: "petalSize / bloomAmount",
+        type: "number / number",
+        defaultValue: "4.2 / 0.85",
+        description: "Petal geometry scale and outward radial opening multiplier.",
+      },
+    ],
+  },
+  {
+    name: "CrystalGeodeText",
+    category: "organic",
+    summary:
+      "Grows faceted instanced mineral crystals along extruded glyph normals with dual tints.",
+    handle: "CrystalGeodeTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / crystalCount",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x22d3ee / 420",
+        description: "Secondary crystal prism tint and total instanced shard count.",
+      },
+      {
+        name: "crystalHeight",
+        type: "number",
+        defaultValue: "14",
+        description: "Peak length of extruded crystal spires along surface normals.",
+      },
+    ],
+  },
+  {
+    name: "OrigamiFoldText",
+    category: "organic",
+    summary:
+      "Folds individual beveled letters sequentially in crisp staggered architectural hinges.",
+    handle: "OrigamiFoldTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "letterSpacing / foldStrength",
+        type: "number / number",
+        defaultValue: "6 / 1",
+        description: "Horizontal gap between glyphs and hinge fold angle multiplier.",
+      },
+    ],
+  },
+  {
+    name: "TerrainReliefText",
+    category: "organic",
+    summary:
+      "Extrudes a canvas-sampled heightfield terrain mesh paired with an aligned wireframe pass.",
+    handle: "TerrainReliefTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / color",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0x161822",
+        description: "Relief word label and shaded terrain surface color.",
+      },
+      {
+        name: "wireColor / elevation",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x22d3ee / 46",
+        description: "Wireframe overlay color and peak heightfield displacement.",
+      },
+      {
+        name: "width / height",
+        type: "number / number",
+        defaultValue: "360 / 180",
+        description: "Terrain plane dimensions in scene units.",
+      },
+    ],
+  },
+  {
+    name: "SplitFlapText",
+    category: "kinetic",
+    summary:
+      "Cycles mechanical split-flap departure board plates through character sets into the target word.",
+    handle: "SplitFlapTextHandle { play, pause, flip, reset, setProgress }",
+    props: [
+      {
+        name: "text / color",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0xffdb33",
+        description: "Target phrase and foreground glyph ink color.",
+      },
+      {
+        name: "plateColor / tileGap",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x16171d / 6",
+        description: "Flap plate background color and gap between adjacent tiles.",
+      },
+      {
+        name: "tileWidth / tileHeight",
+        type: "number / number",
+        defaultValue: "38 / 56",
+        description: "Individual split-flap plate dimensions in scene units.",
+      },
+    ],
+  },
+  {
+    name: "CylinderDrumText",
+    category: "kinetic",
+    summary:
+      "Rotates cylindrical odometer drums textured with character strips to lock onto the target text.",
+    handle: "CylinderDrumTextHandle { play, pause, spin, reset, setProgress }",
+    props: [
+      {
+        name: "text / color",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0xffdb33",
+        description: "Target string and ink color printed around each drum.",
+      },
+      {
+        name: "drumColor / radius",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x16171f / 58",
+        description: "Cylinder surface color and odometer wheel radius.",
+      },
+      {
+        name: "drumWidth / drumGap",
+        type: "number / number",
+        defaultValue: "34 / 5",
+        description: "Width of each wheel and horizontal spacing between drums.",
+      },
+    ],
+  },
+  {
+    name: "MobiusStripText",
+    category: "kinetic",
+    summary:
+      "Maps repeating marquee CanvasTexture typography onto a half-twisted continuous Mobius loop.",
+    handle: "MobiusStripTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / backgroundColor",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0x111116",
+        description: "Scrolling banner text and loop surface background color.",
+      },
+      {
+        name: "radius / stripWidth",
+        type: "number / number",
+        defaultValue: "105 / 44",
+        description: "Mobius ring radius and ribbon cross-section width.",
+      },
+      {
+        name: "scrollSpeed / rotationSpeed",
+        type: "number / number",
+        defaultValue: "0.4 / 0.35",
+        description: "Texture UV scroll speed and whole-loop spin velocity.",
+      },
+    ],
+  },
+  {
+    name: "RibbonWaveText",
+    category: "kinetic",
+    summary:
+      "Stacks multiple undulating marquee bands scrolling in alternating horizontal directions.",
+    handle: "RibbonWaveTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / backgroundColor",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0x111116",
+        description: "Repeated band text and ribbon canvas background color.",
+      },
+      {
+        name: "bandCount / bandWidth",
+        type: "number / number",
+        defaultValue: "5 / 420",
+        description: "Number of stacked marquee strips and span width.",
+      },
+      {
+        name: "scrollSpeed / waveAmplitude",
+        type: "number / number",
+        defaultValue: "0.35 / 28",
+        description: "Texture scroll velocity and vertical wave crest height.",
+      },
+    ],
+  },
+  {
+    name: "PendulumSwingText",
+    category: "physics",
+    summary: "Suspends extruded letters from overhead pivot rods swinging with harmonic phase lag.",
+    handle: "PendulumSwingTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "rodColor / rodLength",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x71717a / 88",
+        description: "Suspension rod color and vertical pivot arm length.",
+      },
+      {
+        name: "letterSpacing / swingAmplitude",
+        type: "number / number",
+        defaultValue: "8 / 0.34",
+        description: "Horizontal glyph gap and peak pendulum swing angle in radians.",
+      },
+    ],
+  },
+  {
+    name: "VortexSwirlText",
+    category: "physics",
+    summary:
+      "Spirals tessellated shards into a funnel vortex around the Z axis before reassembling.",
+    handle: "VortexSwirlTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "swirl / radius",
+        type: "number / number",
+        defaultValue: "4.5 / 175",
+        description: "Total spiral twist radians and vortex radial pull distance.",
+      },
+      {
+        name: "maxEdgeLength / animationDuration",
+        type: "number / number",
+        defaultValue: "16 / 4",
+        description: "Tessellation edge limit and full vortex loop duration.",
+      },
+    ],
+  },
+  {
+    name: "ShockwaveRingText",
+    category: "physics",
+    summary:
+      "Propagates radial shockwave rings outward across subdivided geometry with normal lift.",
+    handle: "ShockwaveRingTextHandle { play, pause, pulse, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "ringWidth / strength",
+        type: "number / number",
+        defaultValue: "36 / 28",
+        description: "Radial pulse band width and peak vertex push strength.",
+      },
+      {
+        name: "maxEdgeLength",
+        type: "number",
+        defaultValue: "14",
+        description: "Subdivision edge limit before building shockwave attributes.",
+      },
+    ],
+  },
+  {
+    name: "ElasticStretchText",
+    category: "physics",
+    summary:
+      "Applies volume-preserving squash-and-stretch elastic bounces staggered across each glyph.",
+    handle: "ElasticStretchTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "letterSpacing / elasticity",
+        type: "number / number",
+        defaultValue: "8 / 0.36",
+        description: "Horizontal glyph spacing and peak squash-and-stretch deformation.",
+      },
+    ],
+  },
+  {
+    name: "BlueprintDraftText",
+    category: "retro",
+    summary:
+      "Drafts architectural edge wireframes progressively over a clipped technical blueprint solid.",
+    handle: "BlueprintDraftTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "lineColor / revealDuration",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x93c5fd / 2.6",
+        description: "Drafting stroke color and progressive reveal duration in seconds.",
+      },
+    ],
+  },
+  {
+    name: "HalftoneDotText",
+    category: "retro",
+    summary:
+      "Fills vector font silhouettes with instanced print halftone discs pulsing in diagonal waves.",
+    handle: "HalftoneDotTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "dotSpacing / waveFrequency",
+        type: "number / number",
+        defaultValue: "8 / 3.2",
+        description: "Grid spacing between halftone dots and sweep wave frequency.",
+      },
+    ],
+  },
+  {
+    name: "LaserEtchText",
+    category: "retro",
+    summary:
+      "Traces font vector contours sequentially with an incandescent moving laser etching head.",
+    handle: "LaserEtchTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "hotColor / etchDuration",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xfff7ed / 3.2",
+        description: "Incandescent burn-front color and full etch cycle duration.",
+      },
+    ],
+  },
+  {
+    name: "PixelDissolveText",
+    category: "retro",
+    summary:
+      "Dissolves extruded text using ordered 4x4 Bayer dithering with glowing pixel ember edges.",
+    handle: "PixelDissolveTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "emberColor / pixelSize",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xff4d4f / 5",
+        description: "Edge burn glow color and screen-space Bayer dither block size.",
       },
     ],
   },

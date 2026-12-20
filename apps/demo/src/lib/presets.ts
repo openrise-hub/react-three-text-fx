@@ -5,6 +5,8 @@ import type {
   TrailPattern,
 } from "react-three-text-fx";
 
+export type EffectCategory = "all" | "optics" | "physics" | "kinetic" | "organic" | "retro";
+
 export type EffectKind =
   | "exploding"
   | "glitch"
@@ -29,7 +31,27 @@ export type EffectKind =
   | "cloth"
   | "gravity"
   | "ascii"
-  | "constellation";
+  | "constellation"
+  | "topo"
+  | "lens"
+  | "pearl"
+  | "prism"
+  | "flora"
+  | "crystal"
+  | "origami"
+  | "terrain"
+  | "splitflap"
+  | "drum"
+  | "mobius"
+  | "ribbon"
+  | "pendulum"
+  | "vortex"
+  | "shockwave"
+  | "elastic"
+  | "blueprint"
+  | "halftone"
+  | "laser"
+  | "dissolve";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -112,6 +134,47 @@ export type PlaygroundState = {
   nodeCount: number;
   linkDistance: number;
   driftAmplitude: number;
+  lineColor: string;
+  contourScale: number;
+  elevation: number;
+  lensColor: string;
+  lensRadius: number;
+  ior: number;
+  sweepRange: number;
+  iridescence: number;
+  dispersion: number;
+  accentColor: string;
+  petalCount: number;
+  petalSize: number;
+  bloomAmount: number;
+  crystalCount: number;
+  crystalHeight: number;
+  foldStrength: number;
+  wireColor: string;
+  plateColor: string;
+  tileWidth: number;
+  tileHeight: number;
+  tileGap: number;
+  drumColor: string;
+  drumWidth: number;
+  drumGap: number;
+  backgroundColor: string;
+  stripWidth: number;
+  rotationSpeed: number;
+  bandCount: number;
+  bandWidth: number;
+  bandHeight: number;
+  rodColor: string;
+  rodLength: number;
+  swingAmplitude: number;
+  swirl: number;
+  ringWidth: number;
+  strength: number;
+  elasticity: number;
+  hotColor: string;
+  etchDuration: number;
+  emberColor: string;
+  pixelSize: number;
 };
 
 export type EffectPreset = {
@@ -122,31 +185,100 @@ export type EffectPreset = {
   values: Partial<PlaygroundState>;
 };
 
-export const EFFECT_META: { value: EffectKind; label: string; component: string }[] = [
-  { value: "exploding", label: "Exploding", component: "ExplodingText" },
-  { value: "glitch", label: "Glitch", component: "GlitchText" },
-  { value: "orbit", label: "Orbit", component: "OrbitText" },
-  { value: "bezier", label: "Bezier", component: "BezierText" },
-  { value: "ripple", label: "Ripple", component: "TessellatedRippleText" },
-  { value: "particles", label: "Particles", component: "ParticleMorphText" },
-  { value: "stroke", label: "Stroke", component: "StrokeDrawText" },
-  { value: "twist", label: "Twist", component: "TwistRibbonText" },
-  { value: "voxel", label: "Voxel", component: "VoxelText" },
-  { value: "kinetic", label: "Kinetic", component: "KineticMarqueeText" },
-  { value: "chrome", label: "Chrome", component: "LiquidChromeText" },
-  { value: "magnetic", label: "Magnetic", component: "MagneticGlyphText" },
-  { value: "melting", label: "Melting", component: "MeltingText" },
-  { value: "hologram", label: "Hologram", component: "HologramText" },
-  { value: "trail", label: "Trail", component: "TrailEchoText" },
-  { value: "flipdot", label: "FlipDot", component: "FlipDotText" },
-  { value: "neon", label: "Neon", component: "NeonTubeText" },
-  { value: "balloon", label: "Balloon", component: "BalloonInflateText" },
-  { value: "slice", label: "Slice", component: "SliceStackText" },
-  { value: "boids", label: "Boids", component: "BoidsFlockText" },
-  { value: "cloth", label: "Cloth", component: "ClothBannerText" },
-  { value: "gravity", label: "Gravity", component: "GravityDropText" },
-  { value: "ascii", label: "ASCII", component: "AsciiMatrixText" },
-  { value: "constellation", label: "Plexus", component: "ConstellationText" },
+export type EffectMeta = {
+  value: EffectKind;
+  label: string;
+  component: string;
+  category: Exclude<EffectCategory, "all">;
+};
+
+export const EFFECT_CATEGORIES: { value: EffectCategory; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "optics", label: "Optics" },
+  { value: "physics", label: "Physics" },
+  { value: "kinetic", label: "Kinetic" },
+  { value: "organic", label: "Organic" },
+  { value: "retro", label: "Retro" },
+];
+
+export const NO_FONT_EFFECTS = new Set<EffectKind>([
+  "kinetic",
+  "cloth",
+  "terrain",
+  "splitflap",
+  "drum",
+  "mobius",
+  "ribbon",
+]);
+
+export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
+  "kinetic",
+  "cloth",
+  "terrain",
+  "splitflap",
+  "drum",
+  "mobius",
+  "ribbon",
+  "stroke",
+  "voxel",
+  "flipdot",
+  "neon",
+  "slice",
+  "ascii",
+  "halftone",
+  "laser",
+]);
+
+export const EFFECT_META: EffectMeta[] = [
+  { value: "exploding", label: "Exploding", component: "ExplodingText", category: "physics" },
+  { value: "glitch", label: "Glitch", component: "GlitchText", category: "retro" },
+  { value: "orbit", label: "Orbit", component: "OrbitText", category: "kinetic" },
+  { value: "bezier", label: "Bezier", component: "BezierText", category: "physics" },
+  { value: "ripple", label: "Ripple", component: "TessellatedRippleText", category: "kinetic" },
+  { value: "particles", label: "Particles", component: "ParticleMorphText", category: "physics" },
+  { value: "stroke", label: "Stroke", component: "StrokeDrawText", category: "retro" },
+  { value: "twist", label: "Twist", component: "TwistRibbonText", category: "kinetic" },
+  { value: "voxel", label: "Voxel", component: "VoxelText", category: "retro" },
+  { value: "kinetic", label: "Kinetic", component: "KineticMarqueeText", category: "kinetic" },
+  { value: "chrome", label: "Chrome", component: "LiquidChromeText", category: "optics" },
+  { value: "magnetic", label: "Magnetic", component: "MagneticGlyphText", category: "physics" },
+  { value: "melting", label: "Melting", component: "MeltingText", category: "organic" },
+  { value: "hologram", label: "Hologram", component: "HologramText", category: "optics" },
+  { value: "trail", label: "Trail", component: "TrailEchoText", category: "optics" },
+  { value: "flipdot", label: "FlipDot", component: "FlipDotText", category: "kinetic" },
+  { value: "neon", label: "Neon", component: "NeonTubeText", category: "optics" },
+  { value: "balloon", label: "Balloon", component: "BalloonInflateText", category: "organic" },
+  { value: "slice", label: "Slice", component: "SliceStackText", category: "retro" },
+  { value: "boids", label: "Boids", component: "BoidsFlockText", category: "physics" },
+  { value: "cloth", label: "Cloth", component: "ClothBannerText", category: "physics" },
+  { value: "gravity", label: "Gravity", component: "GravityDropText", category: "physics" },
+  { value: "ascii", label: "ASCII", component: "AsciiMatrixText", category: "retro" },
+  {
+    value: "constellation",
+    label: "Plexus",
+    component: "ConstellationText",
+    category: "organic",
+  },
+  { value: "topo", label: "Topo", component: "TopoContourText", category: "optics" },
+  { value: "lens", label: "Lens", component: "LensRefractText", category: "optics" },
+  { value: "pearl", label: "Pearl", component: "PearlAuraText", category: "optics" },
+  { value: "prism", label: "Prism", component: "ChromaticGlassText", category: "optics" },
+  { value: "flora", label: "Flora", component: "FloraBloomText", category: "organic" },
+  { value: "crystal", label: "Crystal", component: "CrystalGeodeText", category: "organic" },
+  { value: "origami", label: "Origami", component: "OrigamiFoldText", category: "organic" },
+  { value: "terrain", label: "Terrain", component: "TerrainReliefText", category: "organic" },
+  { value: "splitflap", label: "SplitFlap", component: "SplitFlapText", category: "kinetic" },
+  { value: "drum", label: "Drum", component: "CylinderDrumText", category: "kinetic" },
+  { value: "mobius", label: "Mobius", component: "MobiusStripText", category: "kinetic" },
+  { value: "ribbon", label: "Ribbon", component: "RibbonWaveText", category: "kinetic" },
+  { value: "pendulum", label: "Pendulum", component: "PendulumSwingText", category: "physics" },
+  { value: "vortex", label: "Vortex", component: "VortexSwirlText", category: "physics" },
+  { value: "shockwave", label: "Shockwave", component: "ShockwaveRingText", category: "physics" },
+  { value: "elastic", label: "Elastic", component: "ElasticStretchText", category: "physics" },
+  { value: "blueprint", label: "Blueprint", component: "BlueprintDraftText", category: "retro" },
+  { value: "halftone", label: "Halftone", component: "HalftoneDotText", category: "retro" },
+  { value: "laser", label: "Laser", component: "LaserEtchText", category: "retro" },
+  { value: "dissolve", label: "Dissolve", component: "PixelDissolveText", category: "retro" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -238,6 +370,47 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   nodeCount: 280,
   linkDistance: 26,
   driftAmplitude: 5,
+  lineColor: "#22d3ee",
+  contourScale: 0.14,
+  elevation: 10,
+  lensColor: "#e0f2fe",
+  lensRadius: 46,
+  ior: 1.5,
+  sweepRange: 150,
+  iridescence: 0.85,
+  dispersion: 0.55,
+  accentColor: "#ffdb33",
+  petalCount: 520,
+  petalSize: 4.2,
+  bloomAmount: 0.85,
+  crystalCount: 420,
+  crystalHeight: 14,
+  foldStrength: 1,
+  wireColor: "#22d3ee",
+  plateColor: "#16171d",
+  tileWidth: 38,
+  tileHeight: 56,
+  tileGap: 6,
+  drumColor: "#16171f",
+  drumWidth: 34,
+  drumGap: 5,
+  backgroundColor: "#111116",
+  stripWidth: 44,
+  rotationSpeed: 0.35,
+  bandCount: 5,
+  bandWidth: 420,
+  bandHeight: 28,
+  rodColor: "#71717a",
+  rodLength: 88,
+  swingAmplitude: 0.34,
+  swirl: 4.5,
+  ringWidth: 36,
+  strength: 28,
+  elasticity: 0.36,
+  hotColor: "#fff7ed",
+  etchDuration: 3.2,
+  emberColor: "#ff4d4f",
+  pixelSize: 5,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -496,8 +669,8 @@ export const EFFECT_PRESETS: EffectPreset[] = [
     },
   },
   {
-    id: "split-flap",
-    label: "Split Flap",
+    id: "flip-board",
+    label: "Flip Board",
     effect: "flipdot",
     summary: "Instanced mechanical discs flipping across glyph silhouettes.",
     values: {
@@ -636,6 +809,318 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       pointSize: 4.5,
     },
   },
+  {
+    id: "topo-survey",
+    label: "Topo Survey",
+    effect: "topo",
+    summary: "Derivative-antialiased elevation isolines sweeping across tessellated glyphs.",
+    values: {
+      effect: "topo",
+      text: "TOPO FX",
+      color: "#161822",
+      lineColor: "#22d3ee",
+      fontSize: 84,
+      depth: 18,
+      contourScale: 0.14,
+      elevation: 10,
+      maxEdgeLength: 14,
+    },
+  },
+  {
+    id: "studio-loupe",
+    label: "Studio Loupe",
+    effect: "lens",
+    summary: "Transmissive glass magnifying lens sweeping across crisp 3D lettering.",
+    values: {
+      effect: "lens",
+      text: "OPTICS",
+      color: "#f5f5f5",
+      lensColor: "#e0f2fe",
+      fontSize: 86,
+      depth: 14,
+      lensRadius: 46,
+      ior: 1.5,
+      sweepRange: 150,
+    },
+  },
+  {
+    id: "mother-of-pearl",
+    label: "Mother of Pearl",
+    effect: "pearl",
+    summary: "Thin-film iridescent sheen flowing across soft studio-lit geometry.",
+    values: {
+      effect: "pearl",
+      text: "PEARL",
+      color: "#f4ede6",
+      fontSize: 86,
+      depth: 18,
+      iridescence: 0.85,
+      waveAmplitude: 2.4,
+    },
+  },
+  {
+    id: "prism-refract",
+    label: "Prism Refract",
+    effect: "prism",
+    summary: "Chromatic dispersion glass shader splitting rims into RGB spectrum bands.",
+    values: {
+      effect: "prism",
+      text: "PRISM",
+      color: "#e2e8f0",
+      fontSize: 86,
+      depth: 18,
+      dispersion: 0.55,
+      fresnelPower: 2.2,
+    },
+  },
+  {
+    id: "botanical-bloom",
+    label: "Botanical Bloom",
+    effect: "flora",
+    summary: "Instanced petals blossoming outward from surface-sampled glyph anchors.",
+    values: {
+      effect: "flora",
+      text: "BLOOM",
+      color: "#ff6b9d",
+      accentColor: "#ffdb33",
+      fontSize: 86,
+      depth: 14,
+      petalCount: 520,
+      petalSize: 4.2,
+      bloomAmount: 0.85,
+    },
+  },
+  {
+    id: "amethyst-geode",
+    label: "Amethyst Geode",
+    effect: "crystal",
+    summary: "Faceted crystal spikes erupting along letter surface normals.",
+    values: {
+      effect: "crystal",
+      text: "GEODE",
+      color: "#8b5cf6",
+      accentColor: "#22d3ee",
+      fontSize: 86,
+      depth: 16,
+      crystalCount: 420,
+      crystalHeight: 14,
+    },
+  },
+  {
+    id: "paper-crane",
+    label: "Paper Crane",
+    effect: "origami",
+    summary: "Sequenced hinged glyphs folding in crisp staggered geometric arcs.",
+    values: {
+      effect: "origami",
+      text: "FOLD",
+      color: "#f4f4f0",
+      fontSize: 82,
+      depth: 10,
+      letterSpacing: 6,
+      foldStrength: 1,
+    },
+  },
+  {
+    id: "wire-relief",
+    label: "Wire Relief",
+    effect: "terrain",
+    summary: "Canvas-heightfield terrain relief mesh extruded with neon wireframe.",
+    values: {
+      effect: "terrain",
+      text: "RELIEF",
+      color: "#161822",
+      wireColor: "#22d3ee",
+      elevation: 46,
+    },
+  },
+  {
+    id: "terminal-flap",
+    label: "Terminal Flap",
+    effect: "splitflap",
+    summary: "Split-flap departure board tiles flipping through character sequences.",
+    values: {
+      effect: "splitflap",
+      text: "DEPART",
+      color: "#ffdb33",
+      plateColor: "#16171d",
+      tileWidth: 38,
+      tileHeight: 56,
+      tileGap: 6,
+    },
+  },
+  {
+    id: "slot-drum",
+    label: "Slot Drum",
+    effect: "drum",
+    summary: "Cylindrical mechanical odometer drums spinning cleanly into place.",
+    values: {
+      effect: "drum",
+      text: "ROLLER",
+      color: "#ffdb33",
+      drumColor: "#16171f",
+      radius: 58,
+      drumWidth: 34,
+      drumGap: 5,
+    },
+  },
+  {
+    id: "twisted-mobius",
+    label: "Twisted Mobius",
+    effect: "mobius",
+    summary: "Continuous half-twist Mobius loop scrolled with crisp marquee type.",
+    values: {
+      effect: "mobius",
+      text: "MOBIUS FX",
+      color: "#ffdb33",
+      backgroundColor: "#111116",
+      radius: 105,
+      stripWidth: 44,
+      scrollSpeed: 0.4,
+      waveAmplitude: 3.5,
+      rotationSpeed: 0.35,
+    },
+  },
+  {
+    id: "silk-ribbons",
+    label: "Silk Ribbons",
+    effect: "ribbon",
+    summary: "Stacked wave-undulating marquee bands scrolling in opposite directions.",
+    values: {
+      effect: "ribbon",
+      text: "RIBBON FX",
+      color: "#ffdb33",
+      backgroundColor: "#111116",
+      bandCount: 5,
+      bandWidth: 420,
+      bandHeight: 28,
+      scrollSpeed: 0.35,
+      waveAmplitude: 28,
+    },
+  },
+  {
+    id: "gallery-pendulum",
+    label: "Gallery Pendulum",
+    effect: "pendulum",
+    summary: "Suspended glyphs swinging on overhead rods in harmonic phase shifts.",
+    values: {
+      effect: "pendulum",
+      text: "SWING",
+      color: "#ffdb33",
+      rodColor: "#71717a",
+      fontSize: 76,
+      depth: 16,
+      letterSpacing: 8,
+      rodLength: 88,
+      swingAmplitude: 0.34,
+    },
+  },
+  {
+    id: "cyber-vortex",
+    label: "Cyber Vortex",
+    effect: "vortex",
+    summary: "Swirling shard funnel pulling tessellated fragments into a spiral core.",
+    values: {
+      effect: "vortex",
+      text: "VORTEX",
+      color: "#a855f7",
+      fontSize: 82,
+      depth: 16,
+      swirl: 4.5,
+      radius: 175,
+      maxEdgeLength: 16,
+      animationDuration: 4,
+    },
+  },
+  {
+    id: "sonic-ring",
+    label: "Sonic Ring",
+    effect: "shockwave",
+    summary: "Expanding radial shockwave rippling normals across subdivided letters.",
+    values: {
+      effect: "shockwave",
+      text: "PULSE",
+      color: "#22d3ee",
+      fontSize: 84,
+      depth: 16,
+      ringWidth: 36,
+      strength: 28,
+      maxEdgeLength: 14,
+    },
+  },
+  {
+    id: "rubber-bounce",
+    label: "Rubber Bounce",
+    effect: "elastic",
+    summary: "Volume-preserving squash-and-stretch glyphs bouncing with elastic timing.",
+    values: {
+      effect: "elastic",
+      text: "BOUNCE",
+      color: "#a3e635",
+      fontSize: 82,
+      depth: 16,
+      letterSpacing: 8,
+      elasticity: 0.36,
+    },
+  },
+  {
+    id: "cad-draft",
+    label: "CAD Draft",
+    effect: "blueprint",
+    summary: "Architectural wireframe edges drafting in over a clipped blueprint solid.",
+    values: {
+      effect: "blueprint",
+      text: "DRAFT",
+      color: "#1d4ed8",
+      lineColor: "#93c5fd",
+      fontSize: 84,
+      depth: 16,
+      revealDuration: 2.6,
+    },
+  },
+  {
+    id: "newsprint-dots",
+    label: "Newsprint Dots",
+    effect: "halftone",
+    summary: "Instanced print halftone spheres pulsing in sweeping diagonal waves.",
+    values: {
+      effect: "halftone",
+      text: "PRINT",
+      color: "#ffdb33",
+      fontSize: 88,
+      dotSpacing: 8,
+      waveFrequency: 3.2,
+    },
+  },
+  {
+    id: "cnc-laser",
+    label: "CNC Laser",
+    effect: "laser",
+    summary: "Vector contours burning in sequentially with an incandescent moving head.",
+    values: {
+      effect: "laser",
+      text: "LASER",
+      color: "#fb7185",
+      hotColor: "#fff7ed",
+      fontSize: 84,
+      etchDuration: 3.2,
+    },
+  },
+  {
+    id: "bayer-dissolve",
+    label: "Bayer Dissolve",
+    effect: "dissolve",
+    summary: "Ordered 4x4 Bayer dithering dissolving solids along glowing ember edges.",
+    values: {
+      effect: "dissolve",
+      text: "PIXEL",
+      color: "#ffdb33",
+      emberColor: "#ff4d4f",
+      fontSize: 86,
+      depth: 16,
+      pixelSize: 5,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -649,35 +1134,25 @@ export function generateEffectSnippet(state: PlaygroundState): string {
   const meta = EFFECT_META.find((item) => item.value === state.effect) ?? EFFECT_META[0];
   const componentName = meta.component;
 
-  const commonProps =
-    state.effect === "kinetic" || state.effect === "cloth"
-      ? [
-          `text={${textExpr}}`,
-          `color="${state.color}"`,
-          `speed={${state.speed}}`,
-          `autoplay={${state.autoplay}}`,
-          `respectReducedMotion={${state.respectReducedMotion}}`,
-        ]
-      : [
-          `text={${textExpr}}`,
-          `fontPath={${fontExpr}}`,
-          `color="${state.color}"`,
-          `fontSize={${state.fontSize}}`,
-          `speed={${state.speed}}`,
-          `autoplay={${state.autoplay}}`,
-          `respectReducedMotion={${state.respectReducedMotion}}`,
-        ];
+  const commonProps = NO_FONT_EFFECTS.has(state.effect)
+    ? [
+        `text={${textExpr}}`,
+        `color="${state.color}"`,
+        `speed={${state.speed}}`,
+        `autoplay={${state.autoplay}}`,
+        `respectReducedMotion={${state.respectReducedMotion}}`,
+      ]
+    : [
+        `text={${textExpr}}`,
+        `fontPath={${fontExpr}}`,
+        `color="${state.color}"`,
+        `fontSize={${state.fontSize}}`,
+        `speed={${state.speed}}`,
+        `autoplay={${state.autoplay}}`,
+        `respectReducedMotion={${state.respectReducedMotion}}`,
+      ];
 
-  if (
-    state.effect !== "stroke" &&
-    state.effect !== "voxel" &&
-    state.effect !== "kinetic" &&
-    state.effect !== "flipdot" &&
-    state.effect !== "neon" &&
-    state.effect !== "slice" &&
-    state.effect !== "cloth" &&
-    state.effect !== "ascii"
-  ) {
+  if (!NO_DEPTH_EFFECTS.has(state.effect)) {
     commonProps.push(`depth={${state.depth}}`);
   }
 
@@ -843,6 +1318,118 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `driftAmplitude={${state.driftAmplitude}}`,
       `pointSize={${state.pointSize}}`,
     );
+  } else if (state.effect === "topo") {
+    specificProps.push(
+      `lineColor="${state.lineColor}"`,
+      `contourScale={${state.contourScale}}`,
+      `elevation={${state.elevation}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "lens") {
+    specificProps.push(
+      `lensColor="${state.lensColor}"`,
+      `lensRadius={${state.lensRadius}}`,
+      `ior={${state.ior}}`,
+      `sweepRange={${state.sweepRange}}`,
+    );
+  } else if (state.effect === "pearl") {
+    specificProps.push(
+      `iridescence={${state.iridescence}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
+    );
+  } else if (state.effect === "prism") {
+    specificProps.push(`dispersion={${state.dispersion}}`, `fresnelPower={${state.fresnelPower}}`);
+  } else if (state.effect === "flora") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `petalCount={${state.petalCount}}`,
+      `petalSize={${state.petalSize}}`,
+      `bloomAmount={${state.bloomAmount}}`,
+    );
+  } else if (state.effect === "crystal") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `crystalCount={${state.crystalCount}}`,
+      `crystalHeight={${state.crystalHeight}}`,
+    );
+  } else if (state.effect === "origami") {
+    specificProps.push(
+      `letterSpacing={${state.letterSpacing}}`,
+      `foldStrength={${state.foldStrength}}`,
+    );
+  } else if (state.effect === "terrain") {
+    specificProps.push(`wireColor="${state.wireColor}"`, `elevation={${state.elevation}}`);
+  } else if (state.effect === "splitflap") {
+    specificProps.push(
+      `plateColor="${state.plateColor}"`,
+      `tileWidth={${state.tileWidth}}`,
+      `tileHeight={${state.tileHeight}}`,
+      `tileGap={${state.tileGap}}`,
+    );
+  } else if (state.effect === "drum") {
+    specificProps.push(
+      `drumColor="${state.drumColor}"`,
+      `radius={${state.radius}}`,
+      `drumWidth={${state.drumWidth}}`,
+      `drumGap={${state.drumGap}}`,
+    );
+  } else if (state.effect === "mobius") {
+    specificProps.push(
+      `backgroundColor="${state.backgroundColor}"`,
+      `radius={${state.radius}}`,
+      `stripWidth={${state.stripWidth}}`,
+      `scrollSpeed={${state.scrollSpeed}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
+      `rotationSpeed={${state.rotationSpeed}}`,
+    );
+  } else if (state.effect === "ribbon") {
+    specificProps.push(
+      `backgroundColor="${state.backgroundColor}"`,
+      `bandCount={${state.bandCount}}`,
+      `bandWidth={${state.bandWidth}}`,
+      `bandHeight={${state.bandHeight}}`,
+      `scrollSpeed={${state.scrollSpeed}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
+    );
+  } else if (state.effect === "pendulum") {
+    specificProps.push(
+      `rodColor="${state.rodColor}"`,
+      `letterSpacing={${state.letterSpacing}}`,
+      `rodLength={${state.rodLength}}`,
+      `swingAmplitude={${state.swingAmplitude}}`,
+    );
+  } else if (state.effect === "vortex") {
+    specificProps.push(
+      `swirl={${state.swirl}}`,
+      `radius={${state.radius}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+      `animationDuration={${state.animationDuration}}`,
+    );
+  } else if (state.effect === "shockwave") {
+    specificProps.push(
+      `ringWidth={${state.ringWidth}}`,
+      `strength={${state.strength}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "elastic") {
+    specificProps.push(
+      `letterSpacing={${state.letterSpacing}}`,
+      `elasticity={${state.elasticity}}`,
+    );
+  } else if (state.effect === "blueprint") {
+    specificProps.push(
+      `lineColor="${state.lineColor}"`,
+      `revealDuration={${state.revealDuration}}`,
+    );
+  } else if (state.effect === "halftone") {
+    specificProps.push(
+      `dotSpacing={${state.dotSpacing}}`,
+      `waveFrequency={${state.waveFrequency}}`,
+    );
+  } else if (state.effect === "laser") {
+    specificProps.push(`hotColor="${state.hotColor}"`, `etchDuration={${state.etchDuration}}`);
+  } else if (state.effect === "dissolve") {
+    specificProps.push(`emberColor="${state.emberColor}"`, `pixelSize={${state.pixelSize}}`);
   }
 
   const allProps = [...commonProps, ...specificProps].map((line) => `          ${line}`).join("\n");
