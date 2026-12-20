@@ -59,31 +59,31 @@ export function ComponentsSection() {
     <section id="docs" className="mx-auto w-full max-w-6xl scroll-mt-6 px-4 py-14 sm:px-6 lg:py-16">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-            API Reference
-          </p>
-          <h2 className="mt-1 font-[var(--font-head)] text-3xl uppercase sm:text-4xl">
-            Component Props & Handles
+          <h2 className="font-[var(--font-head)] text-3xl sm:text-4xl">
+            Component props & handles
           </h2>
+          <p className="mt-1.5 text-sm text-[var(--muted-foreground)]">
+            Shared playback props, effect uniforms, and imperative ref handles.
+          </p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button onClick={handleCopyInstall}>
             <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-            Copy Install
+            Copy install
           </Button>
           <a
             href="https://www.npmjs.com/package/react-three-text-fx"
             target="_blank"
             rel="noreferrer"
-            className="brutal-press inline-flex min-h-[44px] items-center gap-2 border-2 border-[var(--border)] bg-[var(--secondary)] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[var(--secondary-foreground)] shadow-[var(--shadow-sm)]"
+            className="brutal-press inline-flex min-h-[40px] items-center gap-2 border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--primary)]"
           >
-            npm Package
+            npm package
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      <div className="mt-8 min-w-0 border-2 border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-md)]">
+      <div className="mt-8 min-w-0 border border-[var(--border)] bg-[var(--card)] p-5">
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <fieldset
             aria-label="Filter API docs by category"
@@ -106,10 +106,10 @@ export function ComponentsSection() {
                       setActiveDoc(nextDoc.name);
                     }
                   }}
-                  className={`brutal-press min-h-[36px] cursor-pointer border-2 px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+                  className={`brutal-press min-h-[36px] cursor-pointer border px-3 py-1 text-xs font-semibold ${
                     active
-                      ? "border-[#000000] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-sm)]"
-                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:bg-[var(--card)]"
+                      ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--primary)]"
                   }`}
                 >
                   {item.label}{" "}
@@ -133,7 +133,7 @@ export function ComponentsSection() {
               value={query}
               placeholder="Search components..."
               onChange={(event) => setQuery(event.currentTarget.value)}
-              className="min-h-[38px] w-full border-2 border-[var(--border)] bg-[var(--surface)] pl-9 pr-9 text-xs font-bold uppercase tracking-wider text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
+              className="min-h-[38px] w-full border border-[var(--border)] bg-[var(--surface)] pl-9 pr-9 text-xs font-medium text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
             />
             {query ? (
               <button
@@ -169,19 +169,19 @@ export function ComponentsSection() {
               <TabsPanel key={doc.name} value={doc.name} className="mt-5">
                 <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
                   <p className="text-sm text-[var(--muted-foreground)]">{doc.summary}</p>
-                  <span className="w-fit border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs font-semibold">
+                  <span className="w-fit border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-xs font-medium">
                     Ref: {doc.handle}
                   </span>
                 </div>
 
-                <div className="mt-4 overflow-x-auto border-2 border-[var(--border)]">
+                <div className="mt-4 overflow-x-auto border border-[var(--border)]">
                   <table className="w-full min-w-[600px] border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b-2 border-[var(--border)] bg-[var(--surface)] text-xs uppercase tracking-wider">
-                        <th className="px-4 py-3 font-bold">Prop</th>
-                        <th className="px-4 py-3 font-bold">Type</th>
-                        <th className="px-4 py-3 font-bold">Default</th>
-                        <th className="px-4 py-3 font-bold">Description</th>
+                      <tr className="border-b border-[var(--border)] bg-[var(--surface)] text-xs font-semibold text-[var(--muted-foreground)]">
+                        <th className="px-4 py-3 font-semibold">Prop</th>
+                        <th className="px-4 py-3 font-semibold">Type</th>
+                        <th className="px-4 py-3 font-semibold">Default</th>
+                        <th className="px-4 py-3 font-semibold">Description</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -190,7 +190,7 @@ export function ComponentsSection() {
                           key={prop.name}
                           className="border-b border-[var(--border)] last:border-b-0"
                         >
-                          <td className="px-4 py-3 font-mono text-xs font-bold">{prop.name}</td>
+                          <td className="px-4 py-3 font-mono text-xs font-semibold">{prop.name}</td>
                           <td className="px-4 py-3 font-mono text-xs text-[var(--muted-foreground)]">
                             {prop.type}
                           </td>
@@ -209,7 +209,7 @@ export function ComponentsSection() {
             ))}
           </Tabs>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-xs font-medium text-[var(--muted-foreground)]">
             <span>No components match &ldquo;{query.trim()}&rdquo;</span>
             <Button
               variant="outline"
@@ -218,7 +218,7 @@ export function ComponentsSection() {
                 setCategory("all");
               }}
             >
-              Clear Filter
+              Clear filter
             </Button>
           </div>
         )}

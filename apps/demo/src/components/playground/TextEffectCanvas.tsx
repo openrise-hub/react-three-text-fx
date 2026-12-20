@@ -67,7 +67,7 @@ export function TextEffectCanvas({
   if (paused) {
     return (
       <div className={className} data-paused="true" style={{ background: "var(--canvas-bg)" }}>
-        <div className="flex h-full w-full items-center justify-center p-6 text-center text-sm font-semibold uppercase tracking-wider text-[#b4b4bc]">
+        <div className="flex h-full w-full items-center justify-center p-6 text-center text-xs font-medium text-[#a4a4b0]">
           Paused while fullscreen preview is open
         </div>
       </div>
@@ -82,8 +82,8 @@ export function TextEffectCanvas({
       <WebGLErrorBoundary>
         <Suspense
           fallback={
-            <div className="flex h-full w-full items-center justify-center text-xs font-semibold uppercase tracking-widest text-[#b4b4bc]">
-              Loading 3D font…
+            <div className="flex h-full w-full items-center justify-center text-xs font-medium text-[#a4a4b0]">
+              Loading 3D font...
             </div>
           }
         >

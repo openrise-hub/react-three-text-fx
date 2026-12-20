@@ -69,10 +69,10 @@ function SliderRow({ label, value, min, max, step, onChange }: SliderRowProps) {
         }}
       >
         <div className="flex items-center justify-between gap-3">
-          <FieldLabel className="text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+          <FieldLabel className="text-xs font-semibold text-[var(--foreground)]">
             {label}
           </FieldLabel>
-          <SliderValue className="tabular-nums text-xs font-bold text-[var(--muted-foreground)]" />
+          <SliderValue className="tabular-nums text-xs font-semibold text-[var(--muted-foreground)]" />
         </div>
         <SliderControl>
           <SliderTrack>
@@ -93,7 +93,7 @@ type SwitchRowProps = {
 
 function SwitchRow({ label, checked, onChange }: SwitchRowProps) {
   return (
-    <Field className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-bold uppercase tracking-wider">
+    <Field className="flex min-h-[42px] cursor-pointer items-center justify-between gap-3 border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-xs font-semibold">
       <FieldLabel className="cursor-pointer">{label}</FieldLabel>
       <Switch checked={checked} onCheckedChange={(next) => onChange(next)}>
         <SwitchThumb />
@@ -111,8 +111,8 @@ type ColorRowProps = {
 function ColorRow({ label, value, onChange }: ColorRowProps) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-xs font-bold uppercase tracking-wider">{label}</span>
-      <label className="flex h-10 cursor-pointer items-center gap-2 border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-bold uppercase">
+      <span className="text-xs font-semibold">{label}</span>
+      <label className="flex h-9 cursor-pointer items-center gap-2 border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium">
         <input
           type="color"
           aria-label={label}
@@ -277,17 +277,15 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
     >
       <div className="mb-6 flex flex-col gap-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div className="flex flex-col gap-1">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
-              Interactive Studio
+          <div>
+            <h2 className="font-[var(--font-head)] text-3xl sm:text-4xl">Live 3D playground</h2>
+            <p className="mt-1 text-sm text-[var(--muted-foreground)]">
+              Filter by category, tweak uniforms live, and copy the TSX.
             </p>
-            <h2 className="font-[var(--font-head)] text-3xl uppercase tracking-tight sm:text-4xl">
-              Live 3D Playground
-            </h2>
           </div>
           <Button variant="outline" onClick={handleSurpriseMe} className="w-fit">
             <Shuffle className="h-3.5 w-3.5" aria-hidden="true" />
-            Surprise Me
+            Surprise me
           </Button>
         </div>
 
@@ -304,10 +302,10 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleCategoryChange(item.value)}
-                  className={`brutal-press min-h-[38px] cursor-pointer border-2 px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${
+                  className={`brutal-press min-h-[36px] cursor-pointer border px-3 py-1 text-xs font-semibold ${
                     active
-                      ? "border-[#000000] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[var(--shadow-sm)]"
-                      : "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--surface)]"
+                      ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      : "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--primary)]"
                   }`}
                 >
                   {item.label}{" "}
@@ -329,7 +327,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
               value={query}
               placeholder="Filter 44 effects..."
               onChange={(event) => setQuery(event.currentTarget.value)}
-              className="min-h-[40px] w-full border-2 border-[var(--border)] bg-[var(--card)] pl-9 pr-9 text-xs font-bold uppercase tracking-wider text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
+              className="min-h-[38px] w-full border border-[var(--border)] bg-[var(--surface)] pl-9 pr-9 text-xs font-medium text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]"
             />
             {query ? (
               <button
@@ -353,7 +351,10 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
               }
             }}
           >
-            <TabsList aria-label="Choose 3D text effect" className="flex flex-wrap gap-1.5">
+            <TabsList
+              aria-label="Choose 3D text effect"
+              className="flex w-full flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            >
               {filteredEffects.map((item) => (
                 <TabsTab key={item.value} value={item.value}>
                   {item.label}
@@ -362,7 +363,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </TabsList>
           </Tabs>
         ) : (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-2 border-[var(--border)] bg-[var(--card)] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-xs font-medium text-[var(--muted-foreground)]">
             <span>No effects match &ldquo;{query.trim()}&rdquo;</span>
             <Button
               variant="outline"
@@ -371,7 +372,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                 setCategory("all");
               }}
             >
-              Clear Filter
+              Clear filter
             </Button>
           </div>
         )}
@@ -379,15 +380,11 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(320px,0.75fr)]">
         <div className="flex min-w-0 flex-col gap-6">
-          <div className="min-w-0 overflow-hidden border-2 border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-md)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3">
+          <div className="min-w-0 overflow-hidden border border-[var(--border)] bg-[var(--card)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-2.5">
               <div className="flex items-center gap-2">
-                <span
-                  className="inline-block h-2.5 w-2.5 border border-[#000000] bg-[var(--primary)]"
-                  aria-hidden="true"
-                />
-                <span className="text-xs font-bold uppercase tracking-wider">
-                  {activeMeta.component} · WebGL
+                <span className="font-mono text-xs font-medium text-[var(--foreground)]">
+                  {activeMeta.component}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -412,13 +409,13 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
               />
             </div>
 
-            <div className="flex flex-wrap gap-2 border-t-2 border-[var(--border)] bg-[var(--surface)] p-3">
+            <div className="flex flex-wrap gap-2 border-t border-[var(--border)] bg-[var(--surface)] p-3">
               {presetsForEffect.map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
                   onClick={() => onStateChange({ ...state, ...preset.values })}
-                  className="brutal-press min-h-[38px] cursor-pointer border-2 border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--foreground)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]"
+                  className="brutal-press min-h-[36px] cursor-pointer border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-semibold text-[var(--foreground)] hover:border-[#000000] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)]"
                 >
                   {preset.label}
                 </button>
@@ -426,9 +423,9 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           </div>
 
-          <div className="min-w-0 overflow-hidden border-2 border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-md)]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[var(--border)] bg-[var(--surface)] px-4 py-3">
-              <p className="text-xs font-bold uppercase tracking-wider">Generated TSX</p>
+          <div className="min-w-0 overflow-hidden border border-[var(--border)] bg-[var(--card)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--surface)] px-4 py-2.5">
+              <p className="text-xs font-semibold">Generated TSX</p>
               <Button onClick={handleCopySnippet}>
                 {copied ? (
                   <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -438,31 +435,36 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                 {copied ? "Copied" : "Copy TSX"}
               </Button>
             </div>
-            <pre className="w-full max-w-full overflow-x-auto bg-[#0f0f12] p-4 text-xs leading-relaxed text-[#f4f4f0]">
+            <pre className="w-full max-w-full overflow-x-auto bg-[#0c0c0f] p-4 text-xs leading-relaxed text-[#f4f4f0]">
               <code>{snippet}</code>
             </pre>
           </div>
         </div>
 
-        <aside className="flex min-w-0 flex-col gap-5 border-2 border-[var(--border)] bg-[var(--card)] p-5 shadow-[var(--shadow-md)]">
+        <aside className="flex min-w-0 flex-col gap-5 border border-[var(--border)] bg-[var(--card)] p-5">
           <Field>
-            <FieldLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
+            <FieldLabel
+              htmlFor="playground-text"
+              className="mb-1.5 block text-xs font-semibold text-[var(--foreground)]"
+            >
               Text content
             </FieldLabel>
             <Input
+              id="playground-text"
               name="playground-text"
+              aria-label="Text content"
               value={state.text}
               autoComplete="off"
               spellCheck={false}
               maxLength={24}
-              placeholder="TEXT FX..."
+              placeholder="TEXT FX"
               onChange={(event) => update("text", event.currentTarget.value)}
-              className="min-h-[44px] w-full border-2 border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-bold uppercase text-[var(--foreground)]"
+              className="min-h-[42px] w-full border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-sm font-semibold text-[var(--foreground)]"
             />
           </Field>
 
           <div className="flex flex-col gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider">Material color</span>
+            <span className="text-xs font-semibold">Material color</span>
             <div className="flex flex-wrap items-center gap-2">
               {COLOR_SWATCHES.map((swatch) => {
                 const active = state.color.toLowerCase() === swatch.value.toLowerCase();
@@ -473,7 +475,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                     aria-label={swatch.label}
                     aria-pressed={active}
                     onClick={() => update("color", swatch.value)}
-                    className={`brutal-press h-10 w-10 cursor-pointer border-2 ${
+                    className={`brutal-press h-9 w-9 cursor-pointer border ${
                       active
                         ? "border-[#000000] ring-2 ring-[var(--primary)]"
                         : "border-[var(--border)]"
@@ -482,7 +484,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   />
                 );
               })}
-              <label className="flex h-10 cursor-pointer items-center gap-2 border-2 border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-bold uppercase">
+              <label className="flex h-9 cursor-pointer items-center gap-2 border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-medium">
                 <input
                   type="color"
                   aria-label="Custom color picker"
@@ -495,7 +497,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+          <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
             {!NO_FONT_EFFECTS.has(state.effect) ? (
               <SliderRow
                 label="Font size"
@@ -527,7 +529,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           </div>
 
           {state.effect === "exploding" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Particle radius"
                 value={state.particleRadius}
@@ -553,7 +555,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "glitch" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Intensity"
                 value={state.intensity}
@@ -598,7 +600,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "orbit" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Orbit radius"
                 value={state.radius}
@@ -624,9 +626,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   }
                 }}
               >
-                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
-                  Direction
-                </SelectLabel>
+                <SelectLabel className="mb-1.5 block text-xs font-semibold">Direction</SelectLabel>
                 <SelectTrigger>
                   <SelectValue />
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -646,7 +646,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "bezier" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Spread"
                 value={state.spread}
@@ -680,7 +680,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "ripple" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Amplitude"
                 value={state.amplitude}
@@ -717,7 +717,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "particles" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Particle count"
                 value={state.particleCount}
@@ -754,7 +754,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "stroke" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Wave amplitude"
                 value={state.waveAmplitude}
@@ -783,7 +783,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "twist" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Twist"
                 value={state.twist}
@@ -812,7 +812,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "voxel" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Voxel size"
                 value={state.voxelSize}
@@ -849,7 +849,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "kinetic" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <Select
                 items={MANIFOLD_ITEMS}
                 value={state.manifoldShape}
@@ -859,9 +859,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   }
                 }}
               >
-                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
-                  Shape
-                </SelectLabel>
+                <SelectLabel className="mb-1.5 block text-xs font-semibold">Shape</SelectLabel>
                 <SelectTrigger>
                   <SelectValue />
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -905,7 +903,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "chrome" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <Select
                 items={CHROME_FINISH_ITEMS}
                 value={state.chromeFinish}
@@ -921,9 +919,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   }
                 }}
               >
-                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
-                  Finish
-                </SelectLabel>
+                <SelectLabel className="mb-1.5 block text-xs font-semibold">Finish</SelectLabel>
                 <SelectTrigger>
                   <SelectValue />
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -967,7 +963,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "magnetic" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Letter spacing"
                 value={state.letterSpacing}
@@ -1012,7 +1008,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "melting" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Melt amount"
                 value={state.meltAmount}
@@ -1049,7 +1045,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "hologram" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Scanline density"
                 value={state.scanlineDensity}
@@ -1086,7 +1082,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "trail" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <Select
                 items={TRAIL_PATTERN_ITEMS}
                 value={state.trailPattern}
@@ -1096,9 +1092,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   }
                 }}
               >
-                <SelectLabel className="mb-1.5 block text-xs font-bold uppercase tracking-wider">
-                  Pattern
-                </SelectLabel>
+                <SelectLabel className="mb-1.5 block text-xs font-semibold">Pattern</SelectLabel>
                 <SelectTrigger>
                   <SelectValue />
                   <ChevronDown className="h-4 w-4" aria-hidden="true" />
@@ -1150,7 +1144,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "flipdot" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Dot spacing"
                 value={state.dotSpacing}
@@ -1179,7 +1173,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "neon" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Tube radius"
                 value={state.tubeRadius}
@@ -1208,7 +1202,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "balloon" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Inflation"
                 value={state.inflation}
@@ -1245,7 +1239,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "slice" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Slice count"
                 value={state.sliceCount}
@@ -1274,7 +1268,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "boids" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Boid count"
                 value={state.boidCount}
@@ -1311,7 +1305,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "cloth" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Wind strength"
                 value={state.windStrength}
@@ -1332,7 +1326,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "gravity" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Gravity"
                 value={state.gravity}
@@ -1361,7 +1355,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "ascii" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Cell size"
                 value={state.cellSize}
@@ -1382,7 +1376,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "constellation" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Node count"
                 value={state.nodeCount}
@@ -1419,7 +1413,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "topo" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Line color"
                 value={state.lineColor}
@@ -1453,7 +1447,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "lens" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Lens tint"
                 value={state.lensColor}
@@ -1487,7 +1481,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "pearl" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Iridescence"
                 value={state.iridescence}
@@ -1508,7 +1502,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "prism" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Dispersion"
                 value={state.dispersion}
@@ -1529,7 +1523,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "flora" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Accent color"
                 value={state.accentColor}
@@ -1563,7 +1557,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "crystal" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Accent color"
                 value={state.accentColor}
@@ -1589,7 +1583,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "origami" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Letter spacing"
                 value={state.letterSpacing}
@@ -1610,7 +1604,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "terrain" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Wire color"
                 value={state.wireColor}
@@ -1628,7 +1622,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "splitflap" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Plate color"
                 value={state.plateColor}
@@ -1662,7 +1656,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "drum" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Drum color"
                 value={state.drumColor}
@@ -1696,7 +1690,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "mobius" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Strip background"
                 value={state.backgroundColor}
@@ -1746,7 +1740,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "ribbon" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Band background"
                 value={state.backgroundColor}
@@ -1796,7 +1790,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "pendulum" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Rod color"
                 value={state.rodColor}
@@ -1830,7 +1824,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "vortex" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Swirl"
                 value={state.swirl}
@@ -1867,7 +1861,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "shockwave" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Ring width"
                 value={state.ringWidth}
@@ -1896,7 +1890,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "elastic" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Letter spacing"
                 value={state.letterSpacing}
@@ -1917,7 +1911,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "blueprint" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Line color"
                 value={state.lineColor}
@@ -1935,7 +1929,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "halftone" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <SliderRow
                 label="Dot spacing"
                 value={state.dotSpacing}
@@ -1956,7 +1950,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "laser" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Hot color"
                 value={state.hotColor}
@@ -1974,7 +1968,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
           ) : null}
 
           {state.effect === "dissolve" ? (
-            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
               <ColorRow
                 label="Ember color"
                 value={state.emberColor}
@@ -1991,7 +1985,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
-          <div className="flex flex-col gap-3 border-t-2 border-[var(--border)] pt-4">
+          <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"
               checked={state.autoplay}
