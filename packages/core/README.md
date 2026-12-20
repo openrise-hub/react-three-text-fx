@@ -77,12 +77,12 @@ npm install react-three-text-fx three @react-three/fiber
 
 ### Peer Dependencies
 
-| Package | Version |
-| --- | --- |
-| `react` | `^19.0.0` |
-| `react-dom` | `^19.0.0` |
-| `three` | `>=0.182.0 <0.200.0` |
-| `@react-three/fiber` | `^9.0.0` |
+| Package              | Version              |
+| -------------------- | -------------------- |
+| `react`              | `^19.0.0`            |
+| `react-dom`          | `^19.0.0`            |
+| `three`              | `>=0.182.0 <0.200.0` |
+| `@react-three/fiber` | `^9.0.0`             |
 
 ## Quick Start
 
@@ -125,65 +125,65 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 All forty-four components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, and `RibbonWaveText`) omit `fontPath` and `fontSize`.
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `text` | `string \| string[]` | required | Single line, multi-line text, or word list (`ParticleMorphText`). |
-| `fontPath` | `string` | required | URL or public path to a Three.js typeface JSON file. |
-| `color` | `THREE.ColorRepresentation` | varies | Primary material or shader color. |
-| `fontSize` | `number` | `36-72` | Typography scale in scene units. |
-| `speed` | `number` | `0.8-1` | Playback speed multiplier. |
-| `animationProgress` | `number` | `undefined` | Optional declarative `[0..1]` override for scroll or UI scrubbing. |
-| `autoplay` | `boolean` | `true` | Starts animation automatically when mounted. |
-| `respectReducedMotion` | `boolean` | `true` | Keeps geometry static when `prefers-reduced-motion: reduce` is enabled. |
+| Prop                   | Type                        | Default     | Description                                                             |
+| ---------------------- | --------------------------- | ----------- | ----------------------------------------------------------------------- |
+| `text`                 | `string \| string[]`        | required    | Single line, multi-line text, or word list (`ParticleMorphText`).       |
+| `fontPath`             | `string`                    | required    | URL or public path to a Three.js typeface JSON file.                    |
+| `color`                | `THREE.ColorRepresentation` | varies      | Primary material or shader color.                                       |
+| `fontSize`             | `number`                    | `36-72`     | Typography scale in scene units.                                        |
+| `speed`                | `number`                    | `0.8-1`     | Playback speed multiplier.                                              |
+| `animationProgress`    | `number`                    | `undefined` | Optional declarative `[0..1]` override for scroll or UI scrubbing.      |
+| `autoplay`             | `boolean`                   | `true`      | Starts animation automatically when mounted.                            |
+| `respectReducedMotion` | `boolean`                   | `true`      | Keeps geometry static when `prefers-reduced-motion: reduce` is enabled. |
 
 ### Effect-Specific Props & Imperative Handles
 
-| Component | Key Props (defaults) | Imperative Handle |
-| --- | --- | --- |
-| `ExplodingText` | `particleRadius` (`200`), `animationDuration` (`4`), `yoyo` (`true`), `repeatDelay` (`0.5`), `onComplete` | `ExplodingTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `GlitchText` | `intensity` (`0.75`), `sliceCount` (`12`), `chromaticOffset` (`0.35`), `scanlineDensity` (`0.65`), `interval` (`2.2`) | `GlitchTextHandle`: `play()`, `pause()`, `triggerBurst()`, `setProgress(p)` |
-| `OrbitText` | `radius` (`140`), `tilt` (`0.28`), `direction` (`"clockwise"`), `hoverSlowdown` (`0.3`) | `OrbitTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `BezierText` | `spread` (`180`), `arcHeight` (`140`), `maxEdgeLength` (`14`), `animationDuration` (`4.2`), `yoyo` (`true`), `repeatDelay` (`0.6`), `onComplete` | `BezierTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `TessellatedRippleText` | `amplitude` (`6`), `frequency` (`0.05`), `explode` (`0.15`), `maxEdgeLength` (`14`) | `TessellatedRippleTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `ParticleMorphText` | `particleCount` (`3200`), `pointSize` (`3.2`), `repelRadius` (`85`), `repelStrength` (`48`), `morphDuration` (`1.6`), `holdDuration` (`1.6`) | `ParticleMorphTextHandle`: `play()`, `pause()`, `nextWord()`, `setProgress(p)` |
-| `StrokeDrawText` | `pulseColor` (`0xffffff`), `pulseWidth` (`0.14`), `waveAmplitude` (`4`), `drawDuration` (`2.6`) | `StrokeDrawTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `TwistRibbonText` | `twist` (`0.008`), `waveAmplitude` (`10`), `waveFrequency` (`0.02`) | `TwistRibbonTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `VoxelText` | `voxelSize` (`7`), `depthLayers` (`2`), `waveAmplitude` (`14`), `tumble` (`0.85`) | `VoxelTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `KineticMarqueeText` | `shape` (`"torusKnot"`), `backgroundColor` (`0x111116`), `rows` (`4`), `scrollSpeed` (`0.45`), `waveAmplitude` (`6`), `rotationSpeed` (`0.35`) | `KineticMarqueeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `LiquidChromeText` | `finish` (`"chrome"`), `roughness`, `metalness`, `transmission`, `waveAmplitude` (`3.2`), `waveFrequency` (`0.035`) | `LiquidChromeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `MagneticGlyphText` | `letterSpacing` (`6`), `repelRadius` (`120`), `repelStrength` (`42`), `springStiffness` (`120`), `springDamping` (`14`), `waveTilt` (`0.35`) | `MagneticGlyphTextHandle`: `play()`, `pause()`, `reset()`, `triggerWave()`, `setProgress(p)` |
-| `MeltingText` | `meltAmount` (`48`), `dripFrequency` (`0.045`), `viscosity` (`0.65`), `maxEdgeLength` (`14`) | `MeltingTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `HologramText` | `wireColor` (`0x99f6ff`), `scanlineDensity` (`0.45`), `fresnelPower` (`2.2`), `flicker` (`0.25`), `revealDuration` (`2.6`) | `HologramTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `TrailEchoText` | `trailCount` (`8`), `trailSpread` (`0.14`), `motionRadius` (`36`), `hueSpread` (`0.28`), `pattern` (`"lissajous"`) | `TrailEchoTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `FlipDotText` | `backColor` (`0x1e2028`), `dotSpacing` (`8`), `waveFrequency` (`2.6`), `flipSpeed` (`1.2`) | `FlipDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `NeonTubeText` | `coreColor` (`0xffffff`), `tubeRadius` (`2.2`), `glowIntensity` (`1.2`), `flicker` (`0.35`) | `NeonTubeTextHandle`: `play()`, `pause()`, `reset()`, `triggerFlicker()`, `setProgress(p)` |
-| `BalloonInflateText` | `inflation` (`4.2`), `creaseStrength` (`0.28`), `buoyancy` (`10`), `roughness` (`0.16`), `metalness` (`0.65`) | `BalloonInflateTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `SliceStackText` | `backColor` (`0x22d3ee`), `sliceCount` (`12`), `sliceGap` (`4.5`), `waveShear` (`14`) | `SliceStackTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `BoidsFlockText` | `boidCount` (`360`), `boidSize` (`4.5`), `turbulence` (`18`), `repelRadius` (`110`) | `BoidsFlockTextHandle`: `play()`, `pause()`, `scatter()`, `reset()`, `setProgress(p)` |
-| `ClothBannerText` | `backgroundColor` (`0x14151c`), `width` (`340`), `height` (`170`), `windStrength` (`26`), `gravity` (`14`) | `ClothBannerTextHandle`: `play()`, `pause()`, `gust()`, `reset()`, `setProgress(p)` |
-| `GravityDropText` | `gravity` (`420`), `restitution` (`0.58`), `dropHeight` (`180`), `cycleDuration` (`5`) | `GravityDropTextHandle`: `play()`, `pause()`, `drop()`, `launch()`, `setProgress(p)` |
-| `AsciiMatrixText` | `cellSize` (`8`), `rainSpeed` (`2.2`), `charset` (`"0123456789ABCDEF"`) | `AsciiMatrixTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `ConstellationText` | `nodeColor` (`0xffffff`), `nodeCount` (`280`), `linkDistance` (`26`), `driftAmplitude` (`5`), `pointSize` (`4.5`) | `ConstellationTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `TopoContourText` | `lineColor` (`0x22d3ee`), `contourScale` (`0.14`), `elevation` (`10`), `maxEdgeLength` (`14`) | `TopoContourTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `LensRefractText` | `lensColor` (`0xe0f2fe`), `lensRadius` (`46`), `ior` (`1.5`), `sweepRange` (`150`) | `LensRefractTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `PearlAuraText` | `iridescence` (`0.85`), `waveAmplitude` (`2.4`) | `PearlAuraTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `ChromaticGlassText` | `dispersion` (`0.55`), `fresnelPower` (`2.2`) | `ChromaticGlassTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `FloraBloomText` | `accentColor` (`0xffdb33`), `petalCount` (`520`), `petalSize` (`4.2`), `bloomAmount` (`0.85`) | `FloraBloomTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `CrystalGeodeText` | `accentColor` (`0x22d3ee`), `crystalCount` (`420`), `crystalHeight` (`14`) | `CrystalGeodeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `OrigamiFoldText` | `letterSpacing` (`6`), `foldStrength` (`1`) | `OrigamiFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `TerrainReliefText` | `wireColor` (`0x22d3ee`), `width` (`360`), `height` (`180`), `elevation` (`46`) | `TerrainReliefTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `SplitFlapText` | `plateColor` (`0x16171d`), `tileWidth` (`38`), `tileHeight` (`56`), `tileGap` (`6`) | `SplitFlapTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)` |
-| `CylinderDrumText` | `drumColor` (`0x16171f`), `radius` (`58`), `drumWidth` (`34`), `drumGap` (`5`) | `CylinderDrumTextHandle`: `play()`, `pause()`, `spin()`, `reset()`, `setProgress(p)` |
-| `MobiusStripText` | `backgroundColor` (`0x111116`), `radius` (`105`), `stripWidth` (`44`), `scrollSpeed` (`0.4`), `waveAmplitude` (`3.5`), `rotationSpeed` (`0.35`) | `MobiusStripTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `RibbonWaveText` | `backgroundColor` (`0x111116`), `bandCount` (`5`), `bandWidth` (`420`), `bandHeight` (`28`), `scrollSpeed` (`0.35`), `waveAmplitude` (`28`) | `RibbonWaveTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `PendulumSwingText` | `rodColor` (`0x71717a`), `letterSpacing` (`8`), `rodLength` (`88`), `swingAmplitude` (`0.34`) | `PendulumSwingTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `VortexSwirlText` | `swirl` (`4.5`), `radius` (`175`), `maxEdgeLength` (`16`), `animationDuration` (`4`) | `VortexSwirlTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `ShockwaveRingText` | `ringWidth` (`36`), `strength` (`28`), `maxEdgeLength` (`14`) | `ShockwaveRingTextHandle`: `play()`, `pause()`, `pulse()`, `reset()`, `setProgress(p)` |
-| `ElasticStretchText` | `letterSpacing` (`8`), `elasticity` (`0.36`) | `ElasticStretchTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `BlueprintDraftText` | `lineColor` (`0x93c5fd`), `revealDuration` (`2.6`) | `BlueprintDraftTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `HalftoneDotText` | `dotSpacing` (`8`), `waveFrequency` (`3.2`) | `HalftoneDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
-| `LaserEtchText` | `hotColor` (`0xfff7ed`), `etchDuration` (`3.2`) | `LaserEtchTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
-| `PixelDissolveText` | `emberColor` (`0xff4d4f`), `pixelSize` (`5`) | `PixelDissolveTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
+| Component               | Key Props (defaults)                                                                                                                             | Imperative Handle                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `ExplodingText`         | `particleRadius` (`200`), `animationDuration` (`4`), `yoyo` (`true`), `repeatDelay` (`0.5`), `onComplete`                                        | `ExplodingTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                    |
+| `GlitchText`            | `intensity` (`0.75`), `sliceCount` (`12`), `chromaticOffset` (`0.35`), `scanlineDensity` (`0.65`), `interval` (`2.2`)                            | `GlitchTextHandle`: `play()`, `pause()`, `triggerBurst()`, `setProgress(p)`                  |
+| `OrbitText`             | `radius` (`140`), `tilt` (`0.28`), `direction` (`"clockwise"`), `hoverSlowdown` (`0.3`)                                                          | `OrbitTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                          |
+| `BezierText`            | `spread` (`180`), `arcHeight` (`140`), `maxEdgeLength` (`14`), `animationDuration` (`4.2`), `yoyo` (`true`), `repeatDelay` (`0.6`), `onComplete` | `BezierTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                       |
+| `TessellatedRippleText` | `amplitude` (`6`), `frequency` (`0.05`), `explode` (`0.15`), `maxEdgeLength` (`14`)                                                              | `TessellatedRippleTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`              |
+| `ParticleMorphText`     | `particleCount` (`3200`), `pointSize` (`3.2`), `repelRadius` (`85`), `repelStrength` (`48`), `morphDuration` (`1.6`), `holdDuration` (`1.6`)     | `ParticleMorphTextHandle`: `play()`, `pause()`, `nextWord()`, `setProgress(p)`               |
+| `StrokeDrawText`        | `pulseColor` (`0xffffff`), `pulseWidth` (`0.14`), `waveAmplitude` (`4`), `drawDuration` (`2.6`)                                                  | `StrokeDrawTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                   |
+| `TwistRibbonText`       | `twist` (`0.008`), `waveAmplitude` (`10`), `waveFrequency` (`0.02`)                                                                              | `TwistRibbonTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `VoxelText`             | `voxelSize` (`7`), `depthLayers` (`2`), `waveAmplitude` (`14`), `tumble` (`0.85`)                                                                | `VoxelTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                          |
+| `KineticMarqueeText`    | `shape` (`"torusKnot"`), `backgroundColor` (`0x111116`), `rows` (`4`), `scrollSpeed` (`0.45`), `waveAmplitude` (`6`), `rotationSpeed` (`0.35`)   | `KineticMarqueeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                 |
+| `LiquidChromeText`      | `finish` (`"chrome"`), `roughness`, `metalness`, `transmission`, `waveAmplitude` (`3.2`), `waveFrequency` (`0.035`)                              | `LiquidChromeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                   |
+| `MagneticGlyphText`     | `letterSpacing` (`6`), `repelRadius` (`120`), `repelStrength` (`42`), `springStiffness` (`120`), `springDamping` (`14`), `waveTilt` (`0.35`)     | `MagneticGlyphTextHandle`: `play()`, `pause()`, `reset()`, `triggerWave()`, `setProgress(p)` |
+| `MeltingText`           | `meltAmount` (`48`), `dripFrequency` (`0.045`), `viscosity` (`0.65`), `maxEdgeLength` (`14`)                                                     | `MeltingTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                        |
+| `HologramText`          | `wireColor` (`0x99f6ff`), `scanlineDensity` (`0.45`), `fresnelPower` (`2.2`), `flicker` (`0.25`), `revealDuration` (`2.6`)                       | `HologramTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                     |
+| `TrailEchoText`         | `trailCount` (`8`), `trailSpread` (`0.14`), `motionRadius` (`36`), `hueSpread` (`0.28`), `pattern` (`"lissajous"`)                               | `TrailEchoTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                      |
+| `FlipDotText`           | `backColor` (`0x1e2028`), `dotSpacing` (`8`), `waveFrequency` (`2.6`), `flipSpeed` (`1.2`)                                                       | `FlipDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                        |
+| `NeonTubeText`          | `coreColor` (`0xffffff`), `tubeRadius` (`2.2`), `glowIntensity` (`1.2`), `flicker` (`0.35`)                                                      | `NeonTubeTextHandle`: `play()`, `pause()`, `reset()`, `triggerFlicker()`, `setProgress(p)`   |
+| `BalloonInflateText`    | `inflation` (`4.2`), `creaseStrength` (`0.28`), `buoyancy` (`10`), `roughness` (`0.16`), `metalness` (`0.65`)                                    | `BalloonInflateTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                 |
+| `SliceStackText`        | `backColor` (`0x22d3ee`), `sliceCount` (`12`), `sliceGap` (`4.5`), `waveShear` (`14`)                                                            | `SliceStackTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                     |
+| `BoidsFlockText`        | `boidCount` (`360`), `boidSize` (`4.5`), `turbulence` (`18`), `repelRadius` (`110`)                                                              | `BoidsFlockTextHandle`: `play()`, `pause()`, `scatter()`, `reset()`, `setProgress(p)`        |
+| `ClothBannerText`       | `backgroundColor` (`0x14151c`), `width` (`340`), `height` (`170`), `windStrength` (`26`), `gravity` (`14`)                                       | `ClothBannerTextHandle`: `play()`, `pause()`, `gust()`, `reset()`, `setProgress(p)`          |
+| `GravityDropText`       | `gravity` (`420`), `restitution` (`0.58`), `dropHeight` (`180`), `cycleDuration` (`5`)                                                           | `GravityDropTextHandle`: `play()`, `pause()`, `drop()`, `launch()`, `setProgress(p)`         |
+| `AsciiMatrixText`       | `cellSize` (`8`), `rainSpeed` (`2.2`), `charset` (`"0123456789ABCDEF"`)                                                                          | `AsciiMatrixTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `ConstellationText`     | `nodeColor` (`0xffffff`), `nodeCount` (`280`), `linkDistance` (`26`), `driftAmplitude` (`5`), `pointSize` (`4.5`)                                | `ConstellationTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                  |
+| `TopoContourText`       | `lineColor` (`0x22d3ee`), `contourScale` (`0.14`), `elevation` (`10`), `maxEdgeLength` (`14`)                                                    | `TopoContourTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `LensRefractText`       | `lensColor` (`0xe0f2fe`), `lensRadius` (`46`), `ior` (`1.5`), `sweepRange` (`150`)                                                               | `LensRefractTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `PearlAuraText`         | `iridescence` (`0.85`), `waveAmplitude` (`2.4`)                                                                                                  | `PearlAuraTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                      |
+| `ChromaticGlassText`    | `dispersion` (`0.55`), `fresnelPower` (`2.2`)                                                                                                    | `ChromaticGlassTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                 |
+| `FloraBloomText`        | `accentColor` (`0xffdb33`), `petalCount` (`520`), `petalSize` (`4.2`), `bloomAmount` (`0.85`)                                                    | `FloraBloomTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                     |
+| `CrystalGeodeText`      | `accentColor` (`0x22d3ee`), `crystalCount` (`420`), `crystalHeight` (`14`)                                                                       | `CrystalGeodeTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                   |
+| `OrigamiFoldText`       | `letterSpacing` (`6`), `foldStrength` (`1`)                                                                                                      | `OrigamiFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `TerrainReliefText`     | `wireColor` (`0x22d3ee`), `width` (`360`), `height` (`180`), `elevation` (`46`)                                                                  | `TerrainReliefTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                  |
+| `SplitFlapText`         | `plateColor` (`0x16171d`), `tileWidth` (`38`), `tileHeight` (`56`), `tileGap` (`6`)                                                              | `SplitFlapTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)`            |
+| `CylinderDrumText`      | `drumColor` (`0x16171f`), `radius` (`58`), `drumWidth` (`34`), `drumGap` (`5`)                                                                   | `CylinderDrumTextHandle`: `play()`, `pause()`, `spin()`, `reset()`, `setProgress(p)`         |
+| `MobiusStripText`       | `backgroundColor` (`0x111116`), `radius` (`105`), `stripWidth` (`44`), `scrollSpeed` (`0.4`), `waveAmplitude` (`3.5`), `rotationSpeed` (`0.35`)  | `MobiusStripTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `RibbonWaveText`        | `backgroundColor` (`0x111116`), `bandCount` (`5`), `bandWidth` (`420`), `bandHeight` (`28`), `scrollSpeed` (`0.35`), `waveAmplitude` (`28`)      | `RibbonWaveTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                     |
+| `PendulumSwingText`     | `rodColor` (`0x71717a`), `letterSpacing` (`8`), `rodLength` (`88`), `swingAmplitude` (`0.34`)                                                    | `PendulumSwingTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                  |
+| `VortexSwirlText`       | `swirl` (`4.5`), `radius` (`175`), `maxEdgeLength` (`16`), `animationDuration` (`4`)                                                             | `VortexSwirlTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                  |
+| `ShockwaveRingText`     | `ringWidth` (`36`), `strength` (`28`), `maxEdgeLength` (`14`)                                                                                    | `ShockwaveRingTextHandle`: `play()`, `pause()`, `pulse()`, `reset()`, `setProgress(p)`       |
+| `ElasticStretchText`    | `letterSpacing` (`8`), `elasticity` (`0.36`)                                                                                                     | `ElasticStretchTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                 |
+| `BlueprintDraftText`    | `lineColor` (`0x93c5fd`), `revealDuration` (`2.6`)                                                                                               | `BlueprintDraftTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`               |
+| `HalftoneDotText`       | `dotSpacing` (`8`), `waveFrequency` (`3.2`)                                                                                                      | `HalftoneDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
+| `LaserEtchText`         | `hotColor` (`0xfff7ed`), `etchDuration` (`3.2`)                                                                                                  | `LaserEtchTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                    |
+| `PixelDissolveText`     | `emberColor` (`0xff4d4f`), `pixelSize` (`5`)                                                                                                     | `PixelDissolveTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                |
 
 ## Reduced Motion
 
