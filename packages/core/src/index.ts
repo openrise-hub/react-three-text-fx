@@ -7,6 +7,11 @@ export type {
 export { BalloonInflateText } from "./components/BalloonInflateText";
 export type { BezierTextHandle, BezierTextProps } from "./components/BezierText";
 export { BezierText } from "./components/BezierText";
+export type {
+  BlueprintDraftTextHandle,
+  BlueprintDraftTextProps,
+} from "./components/BlueprintDraftText";
+export { BlueprintDraftText } from "./components/BlueprintDraftText";
 export type { BoidsFlockTextHandle, BoidsFlockTextProps } from "./components/BoidsFlockText";
 export { BoidsFlockText } from "./components/BoidsFlockText";
 export type {
@@ -40,6 +45,8 @@ export type { GlitchTextHandle, GlitchTextProps } from "./components/GlitchText"
 export { GlitchText } from "./components/GlitchText";
 export type { GravityDropTextHandle, GravityDropTextProps } from "./components/GravityDropText";
 export { GravityDropText } from "./components/GravityDropText";
+export type { HalftoneDotTextHandle, HalftoneDotTextProps } from "./components/HalftoneDotText";
+export { HalftoneDotText } from "./components/HalftoneDotText";
 export type { HologramTextHandle, HologramTextProps } from "./components/HologramText";
 export { HologramText } from "./components/HologramText";
 export type {
@@ -47,6 +54,8 @@ export type {
   KineticMarqueeTextProps,
 } from "./components/KineticMarqueeText";
 export { KineticMarqueeText } from "./components/KineticMarqueeText";
+export type { LaserEtchTextHandle, LaserEtchTextProps } from "./components/LaserEtchText";
+export { LaserEtchText } from "./components/LaserEtchText";
 export type { LensRefractTextHandle, LensRefractTextProps } from "./components/LensRefractText";
 export { LensRefractText } from "./components/LensRefractText";
 export type { LiquidChromeTextHandle, LiquidChromeTextProps } from "./components/LiquidChromeText";
@@ -78,6 +87,11 @@ export type {
   PendulumSwingTextProps,
 } from "./components/PendulumSwingText";
 export { PendulumSwingText } from "./components/PendulumSwingText";
+export type {
+  PixelDissolveTextHandle,
+  PixelDissolveTextProps,
+} from "./components/PixelDissolveText";
+export { PixelDissolveText } from "./components/PixelDissolveText";
 export type { RibbonWaveTextHandle, RibbonWaveTextProps } from "./components/RibbonWaveText";
 export { RibbonWaveText } from "./components/RibbonWaveText";
 export type {
