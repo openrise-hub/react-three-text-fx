@@ -30,8 +30,9 @@ export function HeroSection() {
             Procedural 3D text effects for React Three Fiber
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-            Drop shard explosions, slice glitches, and orbital glyph rings into any Canvas. Clean
-            GPU disposal, centroid-accurate lighting, and reduced-motion support out of the box.
+            Nine classic and procedural WebGL text animations rebuilt for React Three Fiber: shard
+            explosions, Bezier arcs, liquid ripples, particle morphing, vector strokes, twisted
+            ribbons, glitch cuts, orbital rings, and instanced voxels.
           </p>
           <div className="flex flex-wrap gap-3">
             <a

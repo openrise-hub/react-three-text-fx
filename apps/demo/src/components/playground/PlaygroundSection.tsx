@@ -29,6 +29,7 @@ import { Button } from "@/components/retroui/Button";
 import {
   COLOR_SWATCHES,
   DEFAULT_PLAYGROUND_STATE,
+  EFFECT_META,
   EFFECT_PRESETS,
   type EffectKind,
   generateEffectSnippet,
@@ -102,6 +103,8 @@ const DIRECTION_ITEMS = [
   { value: "counterclockwise", label: "Counterclockwise" },
 ];
 
+const VALID_EFFECTS = new Set<string>(EFFECT_META.map((item) => item.value));
+
 export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionProps) {
   const [fullscreenOpen, setFullscreenOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -139,17 +142,19 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
     toast.info("Controls reset");
   };
 
+  const activeMeta = EFFECT_META.find((item) => item.value === state.effect) ?? EFFECT_META[0];
+
   return (
     <section
       id="playground"
       className="mx-auto w-full max-w-6xl scroll-mt-6 px-4 py-12 sm:px-6 lg:py-16"
     >
-      <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <div>
+      <div className="mb-6 flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--muted-foreground)]">
             Interactive Studio
           </p>
-          <h2 className="mt-1 font-[var(--font-head)] text-3xl uppercase tracking-tight sm:text-4xl">
+          <h2 className="font-[var(--font-head)] text-3xl uppercase tracking-tight sm:text-4xl">
             Live 3D Playground
           </h2>
         </div>
@@ -157,24 +162,27 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
         <Tabs
           value={state.effect}
           onValueChange={(next) => {
-            if (next === "exploding" || next === "glitch" || next === "orbit") {
-              const preset = EFFECT_PRESETS.find((item) => item.effect === next);
+            if (typeof next === "string" && VALID_EFFECTS.has(next)) {
+              const effect = next as EffectKind;
+              const preset = EFFECT_PRESETS.find((item) => item.effect === effect);
               if (preset) {
                 onStateChange({
                   ...DEFAULT_PLAYGROUND_STATE,
                   ...preset.values,
-                  effect: next as EffectKind,
+                  effect,
                 });
               } else {
-                update("effect", next as EffectKind);
+                update("effect", effect);
               }
             }
           }}
         >
-          <TabsList aria-label="Choose 3D text effect">
-            <TabsTab value="exploding">ExplodingText</TabsTab>
-            <TabsTab value="glitch">GlitchText</TabsTab>
-            <TabsTab value="orbit">OrbitText</TabsTab>
+          <TabsList aria-label="Choose 3D text effect" className="flex flex-wrap gap-1.5">
+            {EFFECT_META.map((item) => (
+              <TabsTab key={item.value} value={item.value}>
+                {item.label}
+              </TabsTab>
+            ))}
           </TabsList>
         </Tabs>
       </div>
@@ -189,7 +197,7 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   aria-hidden="true"
                 />
                 <span className="text-xs font-bold uppercase tracking-wider">
-                  Local Font · WebGL
+                  {activeMeta.component} · WebGL
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -306,14 +314,16 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
               step={2}
               onChange={(value) => update("fontSize", value)}
             />
-            <SliderRow
-              label="Depth"
-              value={state.depth}
-              min={4}
-              max={36}
-              step={1}
-              onChange={(value) => update("depth", value)}
-            />
+            {state.effect !== "stroke" && state.effect !== "voxel" ? (
+              <SliderRow
+                label="Depth"
+                value={state.depth}
+                min={4}
+                max={36}
+                step={1}
+                onChange={(value) => update("depth", value)}
+              />
+            ) : null}
             <SliderRow
               label="Speed"
               value={state.speed}
@@ -440,6 +450,209 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
                   ))}
                 </SelectContent>
               </Select>
+            </div>
+          ) : null}
+
+          {state.effect === "bezier" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Spread"
+                value={state.spread}
+                min={60}
+                max={340}
+                step={10}
+                onChange={(value) => update("spread", value)}
+              />
+              <SliderRow
+                label="Arc height"
+                value={state.arcHeight}
+                min={40}
+                max={280}
+                step={10}
+                onChange={(value) => update("arcHeight", value)}
+              />
+              <SliderRow
+                label="Max edge length"
+                value={state.maxEdgeLength}
+                min={8}
+                max={32}
+                step={2}
+                onChange={(value) => update("maxEdgeLength", value)}
+              />
+              <SwitchRow
+                label="Yoyo loop"
+                checked={state.yoyo}
+                onChange={(checked) => update("yoyo", checked)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "ripple" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Amplitude"
+                value={state.amplitude}
+                min={1}
+                max={20}
+                step={0.5}
+                onChange={(value) => update("amplitude", value)}
+              />
+              <SliderRow
+                label="Frequency"
+                value={state.frequency}
+                min={0.01}
+                max={0.14}
+                step={0.005}
+                onChange={(value) => update("frequency", value)}
+              />
+              <SliderRow
+                label="Explode"
+                value={state.explode}
+                min={0}
+                max={0.8}
+                step={0.02}
+                onChange={(value) => update("explode", value)}
+              />
+              <SliderRow
+                label="Max edge length"
+                value={state.maxEdgeLength}
+                min={8}
+                max={32}
+                step={2}
+                onChange={(value) => update("maxEdgeLength", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "particles" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Particle count"
+                value={state.particleCount}
+                min={600}
+                max={6000}
+                step={200}
+                onChange={(value) => update("particleCount", value)}
+              />
+              <SliderRow
+                label="Point size"
+                value={state.pointSize}
+                min={1.5}
+                max={8}
+                step={0.2}
+                onChange={(value) => update("pointSize", value)}
+              />
+              <SliderRow
+                label="Repel radius"
+                value={state.repelRadius}
+                min={30}
+                max={180}
+                step={5}
+                onChange={(value) => update("repelRadius", value)}
+              />
+              <SliderRow
+                label="Repel strength"
+                value={state.repelStrength}
+                min={10}
+                max={120}
+                step={5}
+                onChange={(value) => update("repelStrength", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "stroke" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={18}
+                step={0.5}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+              <SliderRow
+                label="Pulse width"
+                value={state.pulseWidth}
+                min={0.04}
+                max={0.4}
+                step={0.02}
+                onChange={(value) => update("pulseWidth", value)}
+              />
+              <SliderRow
+                label="Draw duration"
+                value={state.drawDuration}
+                min={0.8}
+                max={6}
+                step={0.2}
+                onChange={(value) => update("drawDuration", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "twist" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Twist"
+                value={state.twist}
+                min={0}
+                max={0.025}
+                step={0.001}
+                onChange={(value) => update("twist", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={28}
+                step={1}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+              <SliderRow
+                label="Wave frequency"
+                value={state.waveFrequency}
+                min={0.005}
+                max={0.06}
+                step={0.005}
+                onChange={(value) => update("waveFrequency", value)}
+              />
+            </div>
+          ) : null}
+
+          {state.effect === "voxel" ? (
+            <div className="flex flex-col gap-4 border-t-2 border-[var(--border)] pt-4">
+              <SliderRow
+                label="Voxel size"
+                value={state.voxelSize}
+                min={5}
+                max={16}
+                step={1}
+                onChange={(value) => update("voxelSize", value)}
+              />
+              <SliderRow
+                label="Depth layers"
+                value={state.depthLayers}
+                min={1}
+                max={4}
+                step={1}
+                onChange={(value) => update("depthLayers", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={30}
+                step={1}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+              <SliderRow
+                label="Tumble"
+                value={state.tumble}
+                min={0}
+                max={2}
+                step={0.05}
+                onChange={(value) => update("tumble", value)}
+              />
             </div>
           ) : null}
 

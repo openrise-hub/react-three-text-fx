@@ -5,11 +5,11 @@ export const featureCards = [
   },
   {
     title: "60 FPS live uniforms",
-    copy: "Material color, timing speed, and glitch intensity update in place without rebuilding TextGeometry.",
+    copy: "Material color, timing speed, and shader controls update in place without rebuilding geometry.",
   },
   {
     title: "StrictMode-safe disposal",
-    copy: "Every BufferGeometry and Material disposes deterministically on dependency change and unmount.",
+    copy: "Every BufferGeometry, InstancedMesh, and Material disposes cleanly on dependency change and unmount.",
   },
 ];
 
@@ -21,7 +21,16 @@ export type ApiPropDoc = {
 };
 
 export type ComponentApiDoc = {
-  name: "ExplodingText" | "GlitchText" | "OrbitText";
+  name:
+    | "ExplodingText"
+    | "GlitchText"
+    | "OrbitText"
+    | "BezierText"
+    | "TessellatedRippleText"
+    | "ParticleMorphText"
+    | "StrokeDrawText"
+    | "TwistRibbonText"
+    | "VoxelText";
   summary: string;
   handle: string;
   props: ApiPropDoc[];
@@ -44,13 +53,13 @@ const sharedProps: ApiPropDoc[] = [
     name: "color",
     type: "ColorRepresentation",
     defaultValue: "0xffffff",
-    description: "Base Phong material color.",
+    description: "Primary effect material or shader color.",
   },
   {
-    name: "fontSize / depth",
+    name: "fontSize",
     type: "number",
-    defaultValue: "40 / 12",
-    description: "Extruded TextGeometry size and thickness.",
+    defaultValue: "40-68",
+    description: "Typography scale in scene units.",
   },
   {
     name: "animationProgress",
@@ -81,22 +90,10 @@ export const apiDocs: ComponentApiDoc[] = [
         description: "Radius of the Fibonacci sphere target distribution.",
       },
       {
-        name: "animationDuration",
-        type: "number",
-        defaultValue: "4",
-        description: "Explosion cycle duration in seconds.",
-      },
-      {
-        name: "yoyo / repeatDelay",
-        type: "boolean / number",
-        defaultValue: "true / 0.5",
-        description: "Reverses and pauses between cycles when autoplay is enabled.",
-      },
-      {
-        name: "onComplete",
-        type: "() => void",
-        defaultValue: "undefined",
-        description: "Called each time an autoplay cycle completes.",
+        name: "animationDuration / yoyo",
+        type: "number / boolean",
+        defaultValue: "4 / true",
+        description: "Explosion cycle duration and reverse loop toggle.",
       },
     ],
   },
@@ -107,34 +104,16 @@ export const apiDocs: ComponentApiDoc[] = [
     props: [
       ...sharedProps,
       {
-        name: "intensity",
-        type: "number",
-        defaultValue: "0.75",
-        description: "Peak strength of horizontal slice displacement.",
+        name: "intensity / sliceCount",
+        type: "number / number",
+        defaultValue: "0.75 / 12",
+        description: "Peak horizontal slice displacement strength and vertical frequency.",
       },
       {
-        name: "sliceCount",
-        type: "number",
-        defaultValue: "12",
-        description: "Vertical slice frequency driving band offsets.",
-      },
-      {
-        name: "chromaticOffset",
-        type: "number",
-        defaultValue: "0.35",
-        description: "RGB tint shift applied during glitch bursts.",
-      },
-      {
-        name: "scanlineDensity",
-        type: "number",
-        defaultValue: "0.65",
-        description: "Fragment scanline wave modulation frequency.",
-      },
-      {
-        name: "interval",
-        type: "number",
-        defaultValue: "2.2",
-        description: "Seconds between automatic glitch bursts.",
+        name: "chromaticOffset / scanlineDensity",
+        type: "number / number",
+        defaultValue: "0.35 / 0.65",
+        description: "RGB tint shift and scanline wave modulation.",
       },
     ],
   },
@@ -145,28 +124,138 @@ export const apiDocs: ComponentApiDoc[] = [
     props: [
       ...sharedProps,
       {
-        name: "radius",
-        type: "number",
-        defaultValue: "140",
-        description: "Orbital ring radius in scene units.",
+        name: "radius / tilt",
+        type: "number / number",
+        defaultValue: "140 / 0.28",
+        description: "Orbital ring radius and inclination angle in radians.",
       },
       {
-        name: "tilt",
-        type: "number",
-        defaultValue: "0.28",
-        description: "Ring inclination angle in radians.",
+        name: "direction / hoverSlowdown",
+        type: "OrbitDirection / number",
+        defaultValue: '"clockwise" / 0.3',
+        description: "Orbital direction and pointer hover speed multiplier.",
+      },
+    ],
+  },
+  {
+    name: "BezierText",
+    summary: "Sweeps tessellated triangle shards along per-face cubic Bezier arcs.",
+    handle: "BezierTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "spread / arcHeight",
+        type: "number / number",
+        defaultValue: "180 / 140",
+        description: "Lateral shard dispersion and vertical Bezier control arc height.",
       },
       {
-        name: "direction",
-        type: '"clockwise" | "counterclockwise"',
-        defaultValue: '"clockwise"',
-        description: "Orbital rotation direction.",
+        name: "maxEdgeLength",
+        type: "number",
+        defaultValue: "14",
+        description: "Edge-length subdivision threshold before building shard attributes.",
+      },
+    ],
+  },
+  {
+    name: "TessellatedRippleText",
+    summary: "Displaces subdivided faces along their face normals with liquid wave motion.",
+    handle: "TessellatedRippleTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "amplitude / frequency",
+        type: "number / number",
+        defaultValue: "6 / 0.05",
+        description: "Normal displacement wave height and spatial frequency.",
       },
       {
-        name: "hoverSlowdown",
+        name: "explode / maxEdgeLength",
+        type: "number / number",
+        defaultValue: "0.15 / 14",
+        description: "Baseline outward shell separation and tessellation edge target.",
+      },
+    ],
+  },
+  {
+    name: "ParticleMorphText",
+    summary:
+      "Samples triangle surfaces into a glowing particle cloud with morphing and pointer repulsion.",
+    handle: "ParticleMorphTextHandle { play, pause, nextWord, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "particleCount / pointSize",
+        type: "number / number",
+        defaultValue: "3200 / 3.2",
+        description: "Number of surface-sampled points and base perspective sprite size.",
+      },
+      {
+        name: "repelRadius / repelStrength",
+        type: "number / number",
+        defaultValue: "85 / 48",
+        description: "Cursor repulsion radius and radial push strength.",
+      },
+    ],
+  },
+  {
+    name: "StrokeDrawText",
+    summary: "Draws font vector contours and holes live with a traveling neon highlight pulse.",
+    handle: "StrokeDrawTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "pulseColor / pulseWidth",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xffffff / 0.14",
+        description: "Traveling highlight color and normalized pulse band width.",
+      },
+      {
+        name: "waveAmplitude / drawDuration",
+        type: "number / number",
+        defaultValue: "4 / 2.6",
+        description: "Z-axis contour wave offset and reveal cycle duration in seconds.",
+      },
+    ],
+  },
+  {
+    name: "TwistRibbonText",
+    summary: "Twists extruded typography helically around the X axis with rotated Phong normals.",
+    handle: "TwistRibbonTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "twist",
         type: "number",
-        defaultValue: "0.3",
-        description: "Speed multiplier applied while hovering the ring.",
+        defaultValue: "0.008",
+        description: "Radians of helical twist applied per X-axis scene unit.",
+      },
+      {
+        name: "waveAmplitude / waveFrequency",
+        type: "number / number",
+        defaultValue: "10 / 0.02",
+        description: "Fluid wave undulation height and spatial frequency.",
+      },
+    ],
+  },
+  {
+    name: "VoxelText",
+    summary:
+      "Renders glyph silhouettes as a single-draw-call instanced cube lattice with wave tumble.",
+    handle: "VoxelTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "voxelSize / depthLayers",
+        type: "number / number",
+        defaultValue: "7 / 2",
+        description: "Cube grid spacing and Z-axis voxel thickness layers.",
+      },
+      {
+        name: "waveAmplitude / tumble",
+        type: "number / number",
+        defaultValue: "14 / 0.85",
+        description: "Wave Z displacement and rotational tumble intensity.",
       },
     ],
   },
