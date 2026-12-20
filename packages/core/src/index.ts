@@ -23,6 +23,8 @@ export type {
 export { ConstellationText } from "./components/ConstellationText";
 export type { CrystalGeodeTextHandle, CrystalGeodeTextProps } from "./components/CrystalGeodeText";
 export { CrystalGeodeText } from "./components/CrystalGeodeText";
+export type { CylinderDrumTextHandle, CylinderDrumTextProps } from "./components/CylinderDrumText";
+export { CylinderDrumText } from "./components/CylinderDrumText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
 export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
@@ -51,6 +53,8 @@ export type {
 export { MagneticGlyphText } from "./components/MagneticGlyphText";
 export type { MeltingTextHandle, MeltingTextProps } from "./components/MeltingText";
 export { MeltingText } from "./components/MeltingText";
+export type { MobiusStripTextHandle, MobiusStripTextProps } from "./components/MobiusStripText";
+export { MobiusStripText } from "./components/MobiusStripText";
 export type { NeonTubeTextHandle, NeonTubeTextProps } from "./components/NeonTubeText";
 export { NeonTubeText } from "./components/NeonTubeText";
 export type { OrbitTextHandle, OrbitTextProps } from "./components/OrbitText";
@@ -64,8 +68,12 @@ export type {
 export { ParticleMorphText } from "./components/ParticleMorphText";
 export type { PearlAuraTextHandle, PearlAuraTextProps } from "./components/PearlAuraText";
 export { PearlAuraText } from "./components/PearlAuraText";
+export type { RibbonWaveTextHandle, RibbonWaveTextProps } from "./components/RibbonWaveText";
+export { RibbonWaveText } from "./components/RibbonWaveText";
 export type { SliceStackTextHandle, SliceStackTextProps } from "./components/SliceStackText";
 export { SliceStackText } from "./components/SliceStackText";
+export type { SplitFlapTextHandle, SplitFlapTextProps } from "./components/SplitFlapText";
+export { SplitFlapText } from "./components/SplitFlapText";
 export type { StrokeDrawTextHandle, StrokeDrawTextProps } from "./components/StrokeDrawText";
 export { StrokeDrawText } from "./components/StrokeDrawText";
 export type {
