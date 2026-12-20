@@ -7,6 +7,13 @@ export { GlitchText } from "./components/GlitchText";
 export type { OrbitTextHandle, OrbitTextProps } from "./components/OrbitText";
 export { OrbitText } from "./components/OrbitText";
 export type {
+  ParticleMorphTextHandle,
+  ParticleMorphTextProps,
+} from "./components/ParticleMorphText";
+export { ParticleMorphText } from "./components/ParticleMorphText";
+export type { StrokeDrawTextHandle, StrokeDrawTextProps } from "./components/StrokeDrawText";
+export { StrokeDrawText } from "./components/StrokeDrawText";
+export type {
   TessellatedRippleTextHandle,
   TessellatedRippleTextProps,
 } from "./components/TessellatedRippleText";
