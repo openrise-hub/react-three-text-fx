@@ -3,6 +3,7 @@ node_modules/
 
 # production
 /dist/
+/packages/*/dist/
 
 # vite
 /apps/demo/dist/

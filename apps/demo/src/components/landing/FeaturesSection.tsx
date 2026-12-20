@@ -1,4 +1,3 @@
-import React from "react";
 import { featureCards } from "@/components/landing/constants";
 
 export function FeaturesSection() {

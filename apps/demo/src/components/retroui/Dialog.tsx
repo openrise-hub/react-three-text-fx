@@ -1,11 +1,11 @@
 "use client";
 
 import * as ReactDialog from "@radix-ui/react-dialog";
-import { cn } from "@/lib/utils";
-import { cva, VariantProps } from "class-variance-authority";
-import React, { HTMLAttributes, ReactNode } from "react";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
+import React, { type HTMLAttributes, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 const Dialog = ReactDialog.Root;
 const DialogTrigger = ReactDialog.Trigger;
@@ -83,41 +83,32 @@ interface IDialogContentProps
   overlay?: IDialogBackgroupProps;
 }
 
-const DialogContent = React.forwardRef<HTMLDivElement, IDialogContentProps>(
-  function DialogContent(inputProps: IDialogContentProps, forwardedRef) {
-    const {
-      children,
-      size = "auto",
-      className,
-      overlay,
-      ...props
-    } = inputProps;
+const DialogContent = React.forwardRef<HTMLDivElement, IDialogContentProps>(function DialogContent(
+  inputProps: IDialogContentProps,
+  forwardedRef,
+) {
+  const { children, size = "auto", className, overlay, ...props } = inputProps;
 
-    return (
-      <ReactDialog.Portal>
-        <DialogBackdrop {...overlay} />
-        <ReactDialog.Content
-          className={cn(dialogVariants({ size }), className)}
-          ref={forwardedRef}
-          {...props}
-        >
-          <VisuallyHidden>
-            <ReactDialog.Title />
-          </VisuallyHidden>
-          {children}
-        </ReactDialog.Content>
-      </ReactDialog.Portal>
-    );
-  },
-);
+  return (
+    <ReactDialog.Portal>
+      <DialogBackdrop {...overlay} />
+      <ReactDialog.Content
+        className={cn(dialogVariants({ size }), className)}
+        ref={forwardedRef}
+        {...props}
+      >
+        <VisuallyHidden>
+          <ReactDialog.Title />
+        </VisuallyHidden>
+        {children}
+      </ReactDialog.Content>
+    </ReactDialog.Portal>
+  );
+});
 DialogContent.displayName = "DialogContent";
 
 interface IDialogDescriptionProps extends HTMLAttributes<HTMLDivElement> {}
-const DialogDescription = ({
-  children,
-  className,
-  ...props
-}: IDialogDescriptionProps) => {
+const DialogDescription = ({ children, className, ...props }: IDialogDescriptionProps) => {
   return (
     <ReactDialog.Description className={cn(className)} {...props}>
       {children}
@@ -147,41 +138,29 @@ export interface IDialogFooterProps
   extends HTMLAttributes<HTMLDivElement>,
     VariantProps<typeof dialogFooterVariants> {}
 
-const DialogFooter = ({
-  children,
-  className,
-  position,
-  variant,
-  ...props
-}: IDialogFooterProps) => {
+const DialogFooter = ({ children, className, position, variant, ...props }: IDialogFooterProps) => {
   return (
-    <div
-      className={cn(dialogFooterVariants({ position, variant }), className)}
-      {...props}
-    >
+    <div className={cn(dialogFooterVariants({ position, variant }), className)} {...props}>
       {children}
     </div>
   );
 };
 
-const dialogHeaderVariants = cva(
-  "flex items-center justify-between border-b-2 px-4 min-h-12",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground",
-      },
-      position: {
-        fixed: "sticky top-0",
-        static: "static",
-      },
+const dialogHeaderVariants = cva("flex items-center justify-between border-b-2 px-4 min-h-12", {
+  variants: {
+    variant: {
+      default: "bg-primary text-primary-foreground",
     },
-    defaultVariants: {
-      variant: "default",
-      position: "static",
+    position: {
+      fixed: "sticky top-0",
+      static: "static",
     },
   },
-);
+  defaultVariants: {
+    variant: "default",
+    position: "static",
+  },
+});
 
 const DialogHeaderDefaultLayout = ({ children }: { children: ReactNode }) => {
   return (
@@ -208,15 +187,8 @@ const DialogHeader = ({
   ...props
 }: IDialogHeaderProps) => {
   return (
-    <div
-      className={cn(dialogHeaderVariants({ position, variant }), className)}
-      {...props}
-    >
-      {asChild ? (
-        children
-      ) : (
-        <DialogHeaderDefaultLayout>{children}</DialogHeaderDefaultLayout>
-      )}
+    <div className={cn(dialogHeaderVariants({ position, variant }), className)} {...props}>
+      {asChild ? children : <DialogHeaderDefaultLayout>{children}</DialogHeaderDefaultLayout>}
     </div>
   );
 };
