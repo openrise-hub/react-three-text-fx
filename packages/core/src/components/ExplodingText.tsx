@@ -2,9 +2,9 @@ import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import gsap from "gsap";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { TextGeometry } from "three/examples/jsm/geometries/TextGeometry.js";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
 import { prepareExplosionGeometry } from "../geometry/explosion";
+import { buildCenteredLineGeometries, computeResponsiveScale, getTextKey } from "../geometry/text";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import { createExplosionMaterial, type ExplosionUniform } from "../shaders/explosion";
 
@@ -87,48 +87,34 @@ export const ExplodingText = forwardRef<ExplodingTextHandle, ExplodingTextProps>
       initialAppearanceRef.current = { color, specular, shininess };
     }, [color, shininess, specular]);
 
-    const textKey = Array.isArray(text) ? text.join("\u0000") : text;
+    const textKey = getTextKey(text);
 
-    const scale = useMemo(() => {
-      const baseWidth = 1200;
-      const aspectRatio = size.width / Math.max(1, size.height);
-      const aspectScale = aspectRatio < 0.8 ? 0.7 : aspectRatio < 1 ? 0.85 : 1;
-      const widthScale = Math.min(1, size.width / baseWidth);
-      return widthScale * aspectScale;
-    }, [size.height, size.width]);
+    const scale = useMemo(
+      () => computeResponsiveScale(size.width, size.height),
+      [size.height, size.width],
+    );
 
     useEffect(() => {
       const lines = textKey.split("\u0000");
-      const lineHeight = fontSize * 1.3;
-      const totalHeight = lines.length * lineHeight;
       const appearance = initialAppearanceRef.current;
+      const lineGeometries = buildCenteredLineGeometries(lines, {
+        font,
+        fontSize,
+        depth,
+        curveSegments,
+        bevelSize,
+        bevelThickness,
+      });
 
-      const created = lines.map<ExplosionMeshData>((lineText, lineIndex) => {
-        const rawGeometry = new TextGeometry(lineText, {
-          font,
-          size: fontSize,
-          depth,
-          curveSegments,
-          bevelEnabled: true,
-          bevelSize,
-          bevelThickness,
-        });
-
-        rawGeometry.computeBoundingBox();
-        const sizeVec = new THREE.Vector3();
-        rawGeometry.boundingBox?.getSize(sizeVec);
-        const centerOffset = new THREE.Vector3();
-        rawGeometry.boundingBox?.getCenter(centerOffset);
-        rawGeometry.translate(-centerOffset.x, -centerOffset.y, -centerOffset.z);
-
-        const prepared = prepareExplosionGeometry(rawGeometry, {
+      const created = lineGeometries.map<ExplosionMeshData>(({ geometry, yOffset }) => {
+        const prepared = prepareExplosionGeometry(geometry, {
           particleRadius,
         });
 
         const material = createExplosionMaterial(appearance);
         const mesh = new THREE.Mesh(prepared.geometry, material);
         mesh.frustumCulled = false;
-        mesh.position.y = totalHeight / 2 - lineIndex * lineHeight - lineHeight / 2;
+        mesh.position.y = yOffset;
 
         return {
           mesh,
