@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-four components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, pure testable geometry and shader modules, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-four components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (8)
 
@@ -188,33 +188,6 @@ All forty-four components accept these common playback and accessibility props. 
 ## Reduced Motion
 
 All effects honor the OS `prefers-reduced-motion: reduce` media query by default (`respectReducedMotion={true}`), rendering static legible geometry instead of continuous motion. Pass `respectReducedMotion={false}` to opt out explicitly.
-
-## Monorepo Structure
-
-- `packages/core`: Publishable `react-three-text-fx` library with dual ESM/CJS output and TypeScript declarations under `dist/`.
-- `apps/demo`: Interactive Vite + React playground, preset gallery, and API documentation site built with `@ui-sdk/react`.
-
-## Scripts
-
-```bash
-npm install
-npm run dev
-npm run lint
-npm run check
-npm run test
-npm run build
-npm run verify:pack
-```
-
-- `npm run lint`: Runs Biome formatting and lint checks.
-- `npm run check`: Runs strict TypeScript checks across `packages/core` and `apps/demo`.
-- `npm run test`: Runs Vitest unit tests for geometry math, shaders, package exports, and demo presets.
-- `npm run build`: Builds the library bundle/declarations and the demo app.
-- `npm run verify:pack`: Validates published package exports with `publint` and inspects the tarball with `npm pack --dry-run -w packages/core`.
-
-## Publishing
-
-GitHub Actions publishes `packages/core` to npm with provenance (`--provenance`) when a GitHub release is published. Configure the `NPM_TOKEN` repository secret before cutting a release.
 
 ## License
 
