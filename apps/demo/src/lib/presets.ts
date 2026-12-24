@@ -52,7 +52,8 @@ export type EffectKind =
   | "halftone"
   | "laser"
   | "dissolve"
-  | "lenticular";
+  | "lenticular"
+  | "stainedglass";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -182,6 +183,9 @@ export type PlaygroundState = {
   slatDepth: number;
   sweepAngle: number;
   sheenIntensity: number;
+  leadColor: string;
+  cellScale: number;
+  leadWidth: number;
 };
 
 export type EffectPreset = {
@@ -289,6 +293,12 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "laser", label: "Laser", component: "LaserEtchText", category: "retro" },
   { value: "dissolve", label: "Dissolve", component: "PixelDissolveText", category: "retro" },
   { value: "lenticular", label: "Lenticular", component: "LenticularText", category: "optics" },
+  {
+    value: "stainedglass",
+    label: "StainedGlass",
+    component: "StainedGlassText",
+    category: "optics",
+  },
 ];
 
 export const COLOR_SWATCHES = [
@@ -427,6 +437,9 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   slatDepth: 14,
   sweepAngle: 0.72,
   sheenIntensity: 0.65,
+  leadColor: "#111116",
+  cellScale: 0.09,
+  leadWidth: 0.08,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1155,6 +1168,25 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       sheenIntensity: 0.65,
     },
   },
+  {
+    id: "cathedral-glass",
+    label: "Cathedral Glass",
+    effect: "stainedglass",
+    summary: "Procedural Voronoi lead-came mullions framing backlit jewel-toned glass cells.",
+    values: {
+      effect: "stainedglass",
+      text: "GLASS",
+      color: "#f43f5e",
+      accentColor: "#22d3ee",
+      leadColor: "#111116",
+      fontSize: 82,
+      depth: 18,
+      cellScale: 0.09,
+      leadWidth: 0.08,
+      glowIntensity: 1.15,
+      maxEdgeLength: 14,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1473,6 +1505,15 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `slatDepth={${state.slatDepth}}`,
       `sweepAngle={${state.sweepAngle}}`,
       `sheenIntensity={${state.sheenIntensity}}`,
+    );
+  } else if (state.effect === "stainedglass") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `leadColor="${state.leadColor}"`,
+      `cellScale={${state.cellScale}}`,
+      `leadWidth={${state.leadWidth}}`,
+      `glowIntensity={${state.glowIntensity}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
     );
   }
 

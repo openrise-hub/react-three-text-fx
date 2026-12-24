@@ -2042,6 +2042,45 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "stainedglass" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <ColorRow
+                label="Lead color"
+                value={state.leadColor}
+                onChange={(value) => update("leadColor", value)}
+              />
+              <SliderRow
+                label="Cell scale"
+                value={state.cellScale}
+                min={0.04}
+                max={0.22}
+                step={0.01}
+                onChange={(value) => update("cellScale", value)}
+              />
+              <SliderRow
+                label="Lead width"
+                value={state.leadWidth}
+                min={0.03}
+                max={0.18}
+                step={0.01}
+                onChange={(value) => update("leadWidth", value)}
+              />
+              <SliderRow
+                label="Glow intensity"
+                value={state.glowIntensity}
+                min={0.2}
+                max={2.2}
+                step={0.05}
+                onChange={(value) => update("glowIntensity", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"
