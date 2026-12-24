@@ -22,6 +22,7 @@ import {
   KineticMarqueeText,
   LaserEtchText,
   LensRefractText,
+  LenticularText,
   LiquidChromeText,
   MagneticGlyphText,
   MeltingText,
@@ -831,6 +832,24 @@ export function TextEffectCanvas({
                 fontSize={state.fontSize}
                 depth={state.depth}
                 pixelSize={state.pixelSize}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "lenticular" ? (
+              <LenticularText
+                text={displayText}
+                alternateText={state.alternateText}
+                color={state.color}
+                secondaryColor={state.secondaryColor}
+                backgroundColor={state.backgroundColor}
+                slatCount={state.slatCount}
+                slatDepth={state.slatDepth}
+                sweepAngle={state.sweepAngle}
+                sheenIntensity={state.sheenIntensity}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

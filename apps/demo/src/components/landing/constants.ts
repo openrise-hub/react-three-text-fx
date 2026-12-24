@@ -52,7 +52,8 @@ export type ComponentApiDoc = {
     | "BlueprintDraftText"
     | "HalftoneDotText"
     | "LaserEtchText"
-    | "PixelDissolveText";
+    | "PixelDissolveText"
+    | "LenticularText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1041,6 +1042,32 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "ColorRepresentation / number",
         defaultValue: "0xff4d4f / 5",
         description: "Edge burn glow color and screen-space Bayer dither block size.",
+      },
+    ],
+  },
+  {
+    name: "LenticularText",
+    category: "optics",
+    summary: "Alternates angled 3D louver slats to flip smoothly between two contrasting words.",
+    handle: "LenticularTextHandle { play, pause, flip, reset, setProgress }",
+    props: [
+      {
+        name: "text / alternateText",
+        type: "string / string",
+        defaultValue: 'required / "TEXT FX"',
+        description: "Primary front-left word and alternate front-right word.",
+      },
+      {
+        name: "slatCount / slatDepth",
+        type: "number / number",
+        defaultValue: "24 / 14",
+        description: "Number of prism louver slats and ridge extrusion depth.",
+      },
+      {
+        name: "sweepAngle / sheenIntensity",
+        type: "number / number",
+        defaultValue: "0.72 / 0.65",
+        description: "Oscillation yaw angle in radians and grazing specular sheen.",
       },
     ],
   },

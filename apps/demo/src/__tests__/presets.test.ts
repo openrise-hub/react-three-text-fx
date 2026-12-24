@@ -10,8 +10,8 @@ import {
 } from "../lib/presets";
 
 describe("playground presets and TSX snippet generator", () => {
-  it("provides presets and valid categories for all forty-four exported effects", () => {
-    expect(EFFECT_META.length).toBe(44);
+  it("provides presets and valid categories for all exported effects", () => {
+    expect(EFFECT_META.length).toBe(45);
     const validCategories = new Set(
       EFFECT_CATEGORIES.filter((item) => item.value !== "all").map((item) => item.value),
     );
@@ -22,7 +22,7 @@ describe("playground presets and TSX snippet generator", () => {
     }
   });
 
-  it("generates valid TSX snippets for all forty-four effect components", () => {
+  it("generates valid TSX snippets for all exported effect components", () => {
     for (const meta of EFFECT_META) {
       const snippet = generateEffectSnippet({
         ...DEFAULT_PLAYGROUND_STATE,

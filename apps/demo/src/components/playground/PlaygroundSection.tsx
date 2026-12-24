@@ -1985,6 +1985,63 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "lenticular" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <Field className="flex flex-col gap-1.5">
+                <FieldLabel className="text-xs font-semibold text-[var(--foreground)]">
+                  Alternate text
+                </FieldLabel>
+                <Input
+                  value={state.alternateText}
+                  onChange={(event) => update("alternateText", event.currentTarget.value)}
+                  className="h-9 border border-[var(--border)] bg-[var(--surface)] px-3 text-xs font-medium text-[var(--foreground)]"
+                />
+              </Field>
+              <ColorRow
+                label="Alternate color"
+                value={state.secondaryColor}
+                onChange={(value) => update("secondaryColor", value)}
+              />
+              <ColorRow
+                label="Background"
+                value={state.backgroundColor}
+                onChange={(value) => update("backgroundColor", value)}
+              />
+              <SliderRow
+                label="Slat count"
+                value={state.slatCount}
+                min={8}
+                max={48}
+                step={2}
+                onChange={(value) => update("slatCount", value)}
+              />
+              <SliderRow
+                label="Slat depth"
+                value={state.slatDepth}
+                min={4}
+                max={28}
+                step={1}
+                onChange={(value) => update("slatDepth", value)}
+              />
+              <SliderRow
+                label="Sweep angle"
+                value={state.sweepAngle}
+                min={0.2}
+                max={1.1}
+                step={0.02}
+                onChange={(value) => update("sweepAngle", value)}
+              />
+              <SliderRow
+                label="Sheen intensity"
+                value={state.sheenIntensity}
+                min={0}
+                max={1.5}
+                step={0.05}
+                onChange={(value) => update("sheenIntensity", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

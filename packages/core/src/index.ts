@@ -58,6 +58,8 @@ export type { LaserEtchTextHandle, LaserEtchTextProps } from "./components/Laser
 export { LaserEtchText } from "./components/LaserEtchText";
 export type { LensRefractTextHandle, LensRefractTextProps } from "./components/LensRefractText";
 export { LensRefractText } from "./components/LensRefractText";
+export type { LenticularTextHandle, LenticularTextProps } from "./components/LenticularText";
+export { LenticularText } from "./components/LenticularText";
 export type { LiquidChromeTextHandle, LiquidChromeTextProps } from "./components/LiquidChromeText";
 export { LiquidChromeText } from "./components/LiquidChromeText";
 export type {

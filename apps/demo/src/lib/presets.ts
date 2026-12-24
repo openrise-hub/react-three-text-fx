@@ -51,7 +51,8 @@ export type EffectKind =
   | "blueprint"
   | "halftone"
   | "laser"
-  | "dissolve";
+  | "dissolve"
+  | "lenticular";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -175,6 +176,12 @@ export type PlaygroundState = {
   etchDuration: number;
   emberColor: string;
   pixelSize: number;
+  alternateText: string;
+  secondaryColor: string;
+  slatCount: number;
+  slatDepth: number;
+  sweepAngle: number;
+  sheenIntensity: number;
 };
 
 export type EffectPreset = {
@@ -209,6 +216,7 @@ export const NO_FONT_EFFECTS = new Set<EffectKind>([
   "drum",
   "mobius",
   "ribbon",
+  "lenticular",
 ]);
 
 export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
@@ -219,6 +227,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "drum",
   "mobius",
   "ribbon",
+  "lenticular",
   "stroke",
   "voxel",
   "flipdot",
@@ -279,6 +288,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "halftone", label: "Halftone", component: "HalftoneDotText", category: "retro" },
   { value: "laser", label: "Laser", component: "LaserEtchText", category: "retro" },
   { value: "dissolve", label: "Dissolve", component: "PixelDissolveText", category: "retro" },
+  { value: "lenticular", label: "Lenticular", component: "LenticularText", category: "optics" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -411,6 +421,12 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   etchDuration: 3.2,
   emberColor: "#ff4d4f",
   pixelSize: 5,
+  alternateText: "TEXT FX",
+  secondaryColor: "#22d3ee",
+  slatCount: 24,
+  slatDepth: 14,
+  sweepAngle: 0.72,
+  sheenIntensity: 0.65,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1121,6 +1137,24 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       pixelSize: 5,
     },
   },
+  {
+    id: "prism-lenticular",
+    label: "Prism Lenticular",
+    effect: "lenticular",
+    summary: "Angled 3D louver slats flipping cleanly between two contrasting words.",
+    values: {
+      effect: "lenticular",
+      text: "SHIFT",
+      alternateText: "DEPTH",
+      color: "#ffdb33",
+      secondaryColor: "#22d3ee",
+      backgroundColor: "#111116",
+      slatCount: 24,
+      slatDepth: 14,
+      sweepAngle: 0.72,
+      sheenIntensity: 0.65,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1430,6 +1464,16 @@ export function generateEffectSnippet(state: PlaygroundState): string {
     specificProps.push(`hotColor="${state.hotColor}"`, `etchDuration={${state.etchDuration}}`);
   } else if (state.effect === "dissolve") {
     specificProps.push(`emberColor="${state.emberColor}"`, `pixelSize={${state.pixelSize}}`);
+  } else if (state.effect === "lenticular") {
+    specificProps.push(
+      `alternateText="${state.alternateText}"`,
+      `secondaryColor="${state.secondaryColor}"`,
+      `backgroundColor="${state.backgroundColor}"`,
+      `slatCount={${state.slatCount}}`,
+      `slatDepth={${state.slatDepth}}`,
+      `sweepAngle={${state.sweepAngle}}`,
+      `sheenIntensity={${state.sheenIntensity}}`,
+    );
   }
 
   const allProps = [...commonProps, ...specificProps].map((line) => `          ${line}`).join("\n");
