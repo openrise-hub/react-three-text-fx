@@ -2,7 +2,7 @@ import { toast } from "@ui-sdk/react/toast";
 import { ArrowDown, Check, Copy } from "lucide-react";
 import { useState } from "react";
 import { HeroShowcase } from "@/components/landing/HeroShowcase";
-import type { EffectKind } from "@/lib/presets";
+import { EFFECT_META, type EffectKind } from "@/lib/presets";
 
 const INSTALL_CMD = "npm install react-three-text-fx three @react-three/fiber";
 
@@ -38,7 +38,8 @@ export function HeroSection({ onSelectEffect, pauseShowcase = false }: HeroSecti
             3D text effects for React Three Fiber
           </h1>
           <p className="max-w-lg text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-            44 procedural WebGL text effects for React Three Fiber. Customize live, copy the TSX.
+            {EFFECT_META.length} procedural WebGL text effects for React Three Fiber. Customize
+            live, copy the TSX.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
