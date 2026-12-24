@@ -11,7 +11,7 @@ import {
 
 describe("playground presets and TSX snippet generator", () => {
   it("provides presets and valid categories for all exported effects", () => {
-    expect(EFFECT_META.length).toBe(46);
+    expect(EFFECT_META.length).toBe(47);
     const validCategories = new Set(
       EFFECT_CATEGORIES.filter((item) => item.value !== "all").map((item) => item.value),
     );

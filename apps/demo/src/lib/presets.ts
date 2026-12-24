@@ -53,7 +53,8 @@ export type EffectKind =
   | "laser"
   | "dissolve"
   | "lenticular"
-  | "stainedglass";
+  | "stainedglass"
+  | "caustic";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -186,6 +187,9 @@ export type PlaygroundState = {
   leadColor: string;
   cellScale: number;
   leadWidth: number;
+  causticColor: string;
+  causticScale: number;
+  floorOpacity: number;
 };
 
 export type EffectPreset = {
@@ -299,6 +303,7 @@ export const EFFECT_META: EffectMeta[] = [
     component: "StainedGlassText",
     category: "optics",
   },
+  { value: "caustic", label: "Caustic", component: "CausticPoolText", category: "optics" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -440,6 +445,9 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   leadColor: "#111116",
   cellScale: 0.09,
   leadWidth: 0.08,
+  causticColor: "#67e8f9",
+  causticScale: 0.045,
+  floorOpacity: 0.72,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1187,6 +1195,24 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       maxEdgeLength: 14,
     },
   },
+  {
+    id: "reef-caustics",
+    label: "Reef Caustics",
+    effect: "caustic",
+    summary: "Underwater caustic webs shimmering across rippled lettering and a lit pool floor.",
+    values: {
+      effect: "caustic",
+      text: "POOL",
+      color: "#0369a1",
+      causticColor: "#67e8f9",
+      fontSize: 82,
+      depth: 18,
+      causticScale: 0.045,
+      waveAmplitude: 2.5,
+      floorOpacity: 0.72,
+      maxEdgeLength: 14,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1513,6 +1539,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `cellScale={${state.cellScale}}`,
       `leadWidth={${state.leadWidth}}`,
       `glowIntensity={${state.glowIntensity}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "caustic") {
+    specificProps.push(
+      `causticColor="${state.causticColor}"`,
+      `causticScale={${state.causticScale}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
+      `floorOpacity={${state.floorOpacity}}`,
       `maxEdgeLength={${state.maxEdgeLength}}`,
     );
   }

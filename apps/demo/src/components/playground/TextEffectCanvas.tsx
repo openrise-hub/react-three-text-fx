@@ -6,6 +6,7 @@ import {
   BezierText,
   BlueprintDraftText,
   BoidsFlockText,
+  CausticPoolText,
   ChromaticGlassText,
   ClothBannerText,
   ConstellationText,
@@ -870,6 +871,25 @@ export function TextEffectCanvas({
                 cellScale={state.cellScale}
                 leadWidth={state.leadWidth}
                 glowIntensity={state.glowIntensity}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "caustic" ? (
+              <CausticPoolText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                causticColor={state.causticColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                causticScale={state.causticScale}
+                waveAmplitude={state.waveAmplitude}
+                floorOpacity={state.floorOpacity}
                 maxEdgeLength={state.maxEdgeLength}
                 animationProgress={progressProp}
                 speed={state.speed}
