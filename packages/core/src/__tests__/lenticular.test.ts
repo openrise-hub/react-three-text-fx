@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildLenticularSlatGeometry, computeLenticularSweepAngle } from "../geometry/lenticular";
+import { createLenticularMaterial } from "../shaders/lenticular";
 
 describe("lenticular geometry and sweep helpers", () => {
   it("builds non-indexed prism slats with consistent per-triangle face side tags", () => {
@@ -50,5 +51,21 @@ describe("lenticular geometry and sweep helpers", () => {
     expect(computeLenticularSweepAngle(Math.PI * 0.5, 0.72, false)).toBeCloseTo(0.72, 5);
     expect(computeLenticularSweepAngle(Math.PI * 1.5, 0.72, false)).toBeCloseTo(-0.72, 5);
     expect(computeLenticularSweepAngle(3, 0.72, true)).toBeCloseTo(-0.72 * 0.65, 5);
+  });
+
+  it("creates a lenticular shader material with expected uniforms and fallback flags", () => {
+    const material = createLenticularMaterial({
+      textureA: null,
+      textureB: null,
+      sheenIntensity: 0.75,
+    });
+
+    expect(material.uniforms.uHasTextureA.value).toBe(0);
+    expect(material.uniforms.uHasTextureB.value).toBe(0);
+    expect(material.uniforms.uSheenIntensity.value).toBeCloseTo(0.75, 5);
+    expect(material.fragmentShader).toContain("vFaceSide");
+    expect(material.vertexShader).toContain("aFaceSide");
+
+    material.dispose();
   });
 });
