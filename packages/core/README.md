@@ -6,9 +6,9 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-four components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-five components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
-### Optics & Glass (8)
+### Optics & Glass (9)
 
 - `LiquidChromeText`: physically based chrome, glass, and iridescent reflections with procedural studio lighting and liquid vertex breathing
 - `HologramText`: additive Fresnel scanline shader paired with a synchronized `EdgesGeometry` wireframe pass and Y-axis scan reveal
@@ -18,6 +18,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `LensRefractText`: transmissive `MeshPhysicalMaterial` magnifying loupe sweeping across crisp 3D lettering
 - `PearlAuraText`: thin-film iridescent sheen flowing across smoothly beveled studio-lit typography
 - `ChromaticGlassText`: RGB dispersion glass shader splitting rims into prismatic spectrum bands
+- `LenticularText`: alternating 3D louver prism slats flipping cleanly between two words with grazing sheen (no typeface JSON required)
 
 ### Physics & Fields (11)
 
@@ -121,7 +122,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All forty-four components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, and `RibbonWaveText`) omit `fontPath` and `fontSize`.
+All forty-five components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, and `LenticularText`) omit `fontPath` and `fontSize`.
 
 | Prop                   | Type                        | Default     | Description                                                             |
 | ---------------------- | --------------------------- | ----------- | ----------------------------------------------------------------------- |
@@ -182,6 +183,7 @@ All forty-four components accept these common playback and accessibility props. 
 | `HalftoneDotText`       | `dotSpacing` (`8`), `waveFrequency` (`3.2`)                                                                                                      | `HalftoneDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
 | `LaserEtchText`         | `hotColor` (`0xfff7ed`), `etchDuration` (`3.2`)                                                                                                  | `LaserEtchTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                    |
 | `PixelDissolveText`     | `emberColor` (`0xff4d4f`), `pixelSize` (`5`)                                                                                                     | `PixelDissolveTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                |
+| `LenticularText`        | `alternateText` (`"TEXT FX"`), `secondaryColor` (`0x22d3ee`), `backgroundColor` (`0x111116`), `slatCount` (`24`), `slatDepth` (`14`), `sweepAngle` (`0.72`), `sheenIntensity` (`0.65`) | `LenticularTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
