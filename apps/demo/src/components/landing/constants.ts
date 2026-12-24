@@ -53,7 +53,8 @@ export type ComponentApiDoc = {
     | "HalftoneDotText"
     | "LaserEtchText"
     | "PixelDissolveText"
-    | "LenticularText";
+    | "LenticularText"
+    | "StainedGlassText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1068,6 +1069,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "0.72 / 0.65",
         description: "Oscillation yaw angle in radians and grazing specular sheen.",
+      },
+    ],
+  },
+  {
+    name: "StainedGlassText",
+    category: "optics",
+    summary:
+      "Shades extruded typography with Voronoi lead-came mullions and backlit jewel-toned cells.",
+    handle: "StainedGlassTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / leadColor",
+        type: "ColorRepresentation / ColorRepresentation",
+        defaultValue: "0x22d3ee / 0x111116",
+        description: "Secondary glass tint and dark lead mullion color.",
+      },
+      {
+        name: "cellScale / leadWidth / glowIntensity",
+        type: "number / number / number",
+        defaultValue: "0.09 / 0.08 / 1.15",
+        description: "Voronoi cell density, mullion thickness, and backlit Fresnel glow.",
       },
     ],
   },

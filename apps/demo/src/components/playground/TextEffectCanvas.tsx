@@ -38,6 +38,7 @@ import {
   ShockwaveRingText,
   SliceStackText,
   SplitFlapText,
+  StainedGlassText,
   StrokeDrawText,
   TerrainReliefText,
   TessellatedRippleText,
@@ -850,6 +851,26 @@ export function TextEffectCanvas({
                 slatDepth={state.slatDepth}
                 sweepAngle={state.sweepAngle}
                 sheenIntensity={state.sheenIntensity}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "stainedglass" ? (
+              <StainedGlassText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                leadColor={state.leadColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                cellScale={state.cellScale}
+                leadWidth={state.leadWidth}
+                glowIntensity={state.glowIntensity}
+                maxEdgeLength={state.maxEdgeLength}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

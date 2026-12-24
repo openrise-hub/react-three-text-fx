@@ -105,6 +105,8 @@ export type { SliceStackTextHandle, SliceStackTextProps } from "./components/Sli
 export { SliceStackText } from "./components/SliceStackText";
 export type { SplitFlapTextHandle, SplitFlapTextProps } from "./components/SplitFlapText";
 export { SplitFlapText } from "./components/SplitFlapText";
+export type { StainedGlassTextHandle, StainedGlassTextProps } from "./components/StainedGlassText";
+export { StainedGlassText } from "./components/StainedGlassText";
 export type { StrokeDrawTextHandle, StrokeDrawTextProps } from "./components/StrokeDrawText";
 export { StrokeDrawText } from "./components/StrokeDrawText";
 export type {
