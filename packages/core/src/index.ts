@@ -14,6 +14,8 @@ export type {
 export { BlueprintDraftText } from "./components/BlueprintDraftText";
 export type { BoidsFlockTextHandle, BoidsFlockTextProps } from "./components/BoidsFlockText";
 export { BoidsFlockText } from "./components/BoidsFlockText";
+export type { CausticPoolTextHandle, CausticPoolTextProps } from "./components/CausticPoolText";
+export { CausticPoolText } from "./components/CausticPoolText";
 export type {
   ChromaticGlassTextHandle,
   ChromaticGlassTextProps,
