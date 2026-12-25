@@ -66,7 +66,8 @@ export type EffectKind =
   | "metaball"
   | "embroidery"
   | "coral"
-  | "ledmatrix";
+  | "ledmatrix"
+  | "kaleidoscope";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -240,6 +241,8 @@ export type PlaygroundState = {
   ledRows: number;
   ledSpacing: number;
   ledScrollSpeed: number;
+  segments: number;
+  zoom: number;
 };
 
 export type EffectPreset = {
@@ -278,6 +281,7 @@ export const NO_FONT_EFFECTS = new Set<EffectKind>([
   "accordion",
   "slitscan",
   "ledmatrix",
+  "kaleidoscope",
 ]);
 
 export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
@@ -304,6 +308,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "metaball",
   "embroidery",
   "ledmatrix",
+  "kaleidoscope",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -376,6 +381,12 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "embroidery", label: "Embroidery", component: "EmbroideryText", category: "organic" },
   { value: "coral", label: "Coral", component: "CoralReefText", category: "organic" },
   { value: "ledmatrix", label: "LEDMatrix", component: "LedMatrixText", category: "retro" },
+  {
+    value: "kaleidoscope",
+    label: "Kaleidoscope",
+    component: "KaleidoscopeText",
+    category: "retro",
+  },
 ];
 
 export const COLOR_SWATCHES = [
@@ -558,6 +569,8 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   ledRows: 9,
   ledSpacing: 10,
   ledScrollSpeed: 6,
+  segments: 8,
+  zoom: 1.2,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1524,6 +1537,22 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       ledScrollSpeed: 6,
     },
   },
+  {
+    id: "mirror-mandala",
+    label: "Mirror Mandala",
+    effect: "kaleidoscope",
+    summary:
+      "Polar-folded mirror shard shader swirling marquee typography across an undulating circular lens.",
+    values: {
+      effect: "kaleidoscope",
+      text: "PRISM",
+      color: "#ffdb33",
+      backgroundColor: "#111116",
+      segments: 8,
+      zoom: 1.2,
+      waveAmplitude: 8,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1947,6 +1976,13 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `rows={${state.ledRows}}`,
       `ledSpacing={${state.ledSpacing}}`,
       `scrollSpeed={${state.ledScrollSpeed}}`,
+    );
+  } else if (state.effect === "kaleidoscope") {
+    specificProps.push(
+      `backgroundColor="${state.backgroundColor}"`,
+      `segments={${state.segments}}`,
+      `zoom={${state.zoom}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
     );
   }
 

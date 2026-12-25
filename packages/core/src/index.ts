@@ -74,6 +74,11 @@ export { HalftoneDotText } from "./components/HalftoneDotText";
 export type { HologramTextHandle, HologramTextProps } from "./components/HologramText";
 export { HologramText } from "./components/HologramText";
 export type {
+  KaleidoscopeTextHandle,
+  KaleidoscopeTextProps,
+} from "./components/KaleidoscopeText";
+export { KaleidoscopeText } from "./components/KaleidoscopeText";
+export type {
   KineticMarqueeTextHandle,
   KineticMarqueeTextProps,
 } from "./components/KineticMarqueeText";
