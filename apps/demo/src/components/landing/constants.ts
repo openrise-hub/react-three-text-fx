@@ -64,7 +64,8 @@ export type ComponentApiDoc = {
     | "AccordionFoldText"
     | "SlitScanText"
     | "GearClockworkText"
-    | "MetaballText";
+    | "MetaballText"
+    | "EmbroideryText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1318,6 +1319,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number / number",
         defaultValue: "36 / 15 / 6",
         description: "Number of raymarched spheres (max 48), base radius, and organic drift.",
+      },
+    ],
+  },
+  {
+    name: "EmbroideryText",
+    category: "organic",
+    summary:
+      "Sews instanced satin-stitch thread capsules with silk sheen progressively across glyphs.",
+    handle: "EmbroideryTextHandle { play, pause, restart, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / sewDuration",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xffdb33 / 3.6",
+        description: "Secondary gradient thread color and full stitch reveal duration.",
+      },
+      {
+        name: "stitchSpacing / stitchLength / stitchAngle",
+        type: "number / number / number",
+        defaultValue: "6 / 8.5 / 0.65",
+        description: "Grid density, capsule thread length, and slant angle in radians.",
       },
     ],
   },

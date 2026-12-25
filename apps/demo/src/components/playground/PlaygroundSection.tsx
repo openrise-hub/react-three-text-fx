@@ -2410,6 +2410,48 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "embroidery" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent thread"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Stitch spacing"
+                value={state.stitchSpacing}
+                min={4}
+                max={12}
+                step={1}
+                onChange={(value) => update("stitchSpacing", value)}
+              />
+              <SliderRow
+                label="Stitch length"
+                value={state.stitchLength}
+                min={4}
+                max={16}
+                step={0.5}
+                onChange={(value) => update("stitchLength", value)}
+              />
+              <SliderRow
+                label="Stitch angle"
+                value={state.stitchAngle}
+                min={-1.2}
+                max={1.2}
+                step={0.05}
+                onChange={(value) => update("stitchAngle", value)}
+              />
+              <SliderRow
+                label="Sew duration"
+                value={state.sewDuration}
+                min={1}
+                max={7}
+                step={0.2}
+                onChange={(value) => update("sewDuration", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"
