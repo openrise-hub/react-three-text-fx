@@ -14,6 +14,7 @@ import {
   CylinderDrumText,
   ElasticStretchText,
   ExplodingText,
+  FerrofluidText,
   FlipDotText,
   FloraBloomText,
   GlitchText,
@@ -890,6 +891,25 @@ export function TextEffectCanvas({
                 causticScale={state.causticScale}
                 waveAmplitude={state.waveAmplitude}
                 floorOpacity={state.floorOpacity}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "ferrofluid" ? (
+              <FerrofluidText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                spikeHeight={state.spikeHeight}
+                spikeFrequency={state.spikeFrequency}
+                fieldRadius={state.fieldRadius}
                 maxEdgeLength={state.maxEdgeLength}
                 animationProgress={progressProp}
                 speed={state.speed}

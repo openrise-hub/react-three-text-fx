@@ -2115,6 +2115,40 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "ferrofluid" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Spike height"
+                value={state.spikeHeight}
+                min={2}
+                max={20}
+                step={0.5}
+                onChange={(value) => update("spikeHeight", value)}
+              />
+              <SliderRow
+                label="Spike frequency"
+                value={state.spikeFrequency}
+                min={0.03}
+                max={0.2}
+                step={0.01}
+                onChange={(value) => update("spikeFrequency", value)}
+              />
+              <SliderRow
+                label="Field radius"
+                value={state.fieldRadius}
+                min={40}
+                max={220}
+                step={5}
+                onChange={(value) => update("fieldRadius", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

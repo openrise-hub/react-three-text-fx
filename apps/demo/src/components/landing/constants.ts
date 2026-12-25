@@ -55,7 +55,8 @@ export type ComponentApiDoc = {
     | "PixelDissolveText"
     | "LenticularText"
     | "StainedGlassText"
-    | "CausticPoolText";
+    | "CausticPoolText"
+    | "FerrofluidText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1114,6 +1115,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "2.5 / 0.72",
         description: "Surface Z ripple amplitude and additive floor projection opacity.",
+      },
+    ],
+  },
+  {
+    name: "FerrofluidText",
+    category: "physics",
+    summary:
+      "Displaces glossy black-metal typography with ridged magnetic spikes drawn toward the cursor.",
+    handle: "FerrofluidTextHandle { play, pause, pulse, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / spikeHeight",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x22d3ee / 9",
+        description: "Spike tip rim glow tint and maximum outward extrusion height.",
+      },
+      {
+        name: "spikeFrequency / fieldRadius",
+        type: "number / number",
+        defaultValue: "0.09 / 110",
+        description: "Magnetic ripple frequency and pointer attraction falloff radius.",
       },
     ],
   },

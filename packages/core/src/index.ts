@@ -39,6 +39,8 @@ export type {
 export { ElasticStretchText } from "./components/ElasticStretchText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
+export type { FerrofluidTextHandle, FerrofluidTextProps } from "./components/FerrofluidText";
+export { FerrofluidText } from "./components/FerrofluidText";
 export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotText";
 export { FlipDotText } from "./components/FlipDotText";
 export type { FloraBloomTextHandle, FloraBloomTextProps } from "./components/FloraBloomText";
