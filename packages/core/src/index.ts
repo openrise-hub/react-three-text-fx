@@ -120,6 +120,8 @@ export type {
 export { ShockwaveRingText } from "./components/ShockwaveRingText";
 export type { SliceStackTextHandle, SliceStackTextProps } from "./components/SliceStackText";
 export { SliceStackText } from "./components/SliceStackText";
+export type { SlitScanTextHandle, SlitScanTextProps } from "./components/SlitScanText";
+export { SlitScanText } from "./components/SlitScanText";
 export type { SplitFlapTextHandle, SplitFlapTextProps } from "./components/SplitFlapText";
 export { SplitFlapText } from "./components/SplitFlapText";
 export type { StainedGlassTextHandle, StainedGlassTextProps } from "./components/StainedGlassText";

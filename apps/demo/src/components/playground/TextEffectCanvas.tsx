@@ -44,6 +44,7 @@ import {
   RibbonWaveText,
   ShockwaveRingText,
   SliceStackText,
+  SlitScanText,
   SplitFlapText,
   StainedGlassText,
   StrokeDrawText,
@@ -1000,6 +1001,22 @@ export function TextEffectCanvas({
                 backgroundColor={state.backgroundColor}
                 folds={state.folds}
                 foldDepth={state.foldDepth}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "slitscan" ? (
+              <SlitScanText
+                text={displayText}
+                color={state.color}
+                backgroundColor={state.backgroundColor}
+                slitDelay={state.slitDelay}
+                smearStrength={state.smearStrength}
+                chromaticSplit={state.chromaticSplit}
+                waveAmplitude={state.waveAmplitude}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}
