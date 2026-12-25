@@ -2204,6 +2204,45 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "ember" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Ember color"
+                value={state.emberColor}
+                onChange={(value) => update("emberColor", value)}
+              />
+              <ColorRow
+                label="Char color"
+                value={state.charColor}
+                onChange={(value) => update("charColor", value)}
+              />
+              <SliderRow
+                label="Burn width"
+                value={state.burnWidth}
+                min={0.06}
+                max={0.32}
+                step={0.01}
+                onChange={(value) => update("burnWidth", value)}
+              />
+              <SliderRow
+                label="Spark count"
+                value={state.sparkCount}
+                min={100}
+                max={1400}
+                step={50}
+                onChange={(value) => update("sparkCount", value)}
+              />
+              <SliderRow
+                label="Rise height"
+                value={state.riseHeight}
+                min={60}
+                max={240}
+                step={10}
+                onChange={(value) => update("riseHeight", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"
