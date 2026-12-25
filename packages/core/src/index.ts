@@ -99,6 +99,8 @@ export type {
   PendulumSwingTextProps,
 } from "./components/PendulumSwingText";
 export { PendulumSwingText } from "./components/PendulumSwingText";
+export type { PinArtTextHandle, PinArtTextProps } from "./components/PinArtText";
+export { PinArtText } from "./components/PinArtText";
 export type {
   PixelDissolveTextHandle,
   PixelDissolveTextProps,
