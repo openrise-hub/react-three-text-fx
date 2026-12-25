@@ -2081,6 +2081,40 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "caustic" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Caustic color"
+                value={state.causticColor}
+                onChange={(value) => update("causticColor", value)}
+              />
+              <SliderRow
+                label="Caustic scale"
+                value={state.causticScale}
+                min={0.02}
+                max={0.12}
+                step={0.005}
+                onChange={(value) => update("causticScale", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={8}
+                step={0.25}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+              <SliderRow
+                label="Floor opacity"
+                value={state.floorOpacity}
+                min={0}
+                max={1}
+                step={0.02}
+                onChange={(value) => update("floorOpacity", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

@@ -54,7 +54,8 @@ export type ComponentApiDoc = {
     | "LaserEtchText"
     | "PixelDissolveText"
     | "LenticularText"
-    | "StainedGlassText";
+    | "StainedGlassText"
+    | "CausticPoolText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1091,6 +1092,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number / number",
         defaultValue: "0.09 / 0.08 / 1.15",
         description: "Voronoi cell density, mullion thickness, and backlit Fresnel glow.",
+      },
+    ],
+  },
+  {
+    name: "CausticPoolText",
+    category: "optics",
+    summary:
+      "Projects shimmering underwater caustic webs across rippled lettering and an additive floor plane.",
+    handle: "CausticPoolTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "causticColor / causticScale",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x67e8f9 / 0.045",
+        description: "Caustic web highlight tint and spatial wave frequency.",
+      },
+      {
+        name: "waveAmplitude / floorOpacity",
+        type: "number / number",
+        defaultValue: "2.5 / 0.72",
+        description: "Surface Z ripple amplitude and additive floor projection opacity.",
       },
     ],
   },
