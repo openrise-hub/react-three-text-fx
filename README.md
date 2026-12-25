@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-two components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-three components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -40,7 +40,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `DominoChainText`: instanced bottom-pivoted domino tiles toppling in a chain-reaction wave and springing back
 - `EmberBurnText`: progressive noise-warped burn front with charred edges, molten glow, and rising additive sparks
 
-### Kinetic & Mechanical (10)
+### Kinetic & Mechanical (11)
 
 - `OrbitText`: tilted 3D orbital glyph ring with hover slowdown
 - `TessellatedRippleText`: subdivided faces breathing outward along face normals (inspired by `webgl_modifier_tessellation`)
@@ -52,6 +52,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `MobiusStripText`: repeating marquee `CanvasTexture` typography on a continuous half-twisted Mobius loop (no typeface JSON required)
 - `RibbonWaveText`: stacked undulating marquee bands scrolling in alternating horizontal directions (no typeface JSON required)
 - `PinArtText`: executive 3D pin-art board pushing instanced brushed-metal pins forward to sculpt tactile letter relief
+- `AccordionFoldText`: arc-length-preserving concertina-pleated canvas banner folding along X (no typeface JSON required)
 
 ### Organic & Sculptural (7)
 
@@ -131,7 +132,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All fifty-two components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, and `LenticularText`) omit `fontPath` and `fontSize`.
+All fifty-three components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, and `AccordionFoldText`) omit `fontPath` and `fontSize`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -200,6 +201,7 @@ All fifty-two components accept these common playback and accessibility props. C
 | `DominoChainText` | `accentColor` (`0xffdb33`), `spacing` (`9`), `waveSpeed` (`1.4`), `tiltAngle` (`1.15`) | `DominoChainTextHandle`: `play()`, `pause()`, `triggerWave()`, `reset()`, `setProgress(p)` |
 | `EmberBurnText` | `emberColor` (`0xff5a1f`), `charColor` (`0x1c1917`), `burnWidth` (`0.16`), `sparkCount` (`600`), `riseHeight` (`140`) | `EmberBurnTextHandle`: `play()`, `pause()`, `reignite()`, `setProgress(p)` |
 | `PinArtText` | `backColor` (`0x27272a`), `pinSpacing` (`8`), `pushDepth` (`28`), `waveSpeed` (`1.5`) | `PinArtTextHandle`: `play()`, `pause()`, `press()`, `reset()`, `setProgress(p)` |
+| `AccordionFoldText` | `backgroundColor` (`0x111116`), `folds` (`8`), `foldDepth` (`0.72`) | `AccordionFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
