@@ -2452,6 +2452,45 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "coral" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Coral color"
+                value={state.coralColor}
+                onChange={(value) => update("coralColor", value)}
+              />
+              <ColorRow
+                label="Polyp glow"
+                value={state.polypColor}
+                onChange={(value) => update("polypColor", value)}
+              />
+              <SliderRow
+                label="Branch count"
+                value={state.branchCount}
+                min={20}
+                max={160}
+                step={10}
+                onChange={(value) => update("branchCount", value)}
+              />
+              <SliderRow
+                label="Branch length"
+                value={state.branchLength}
+                min={6}
+                max={26}
+                step={1}
+                onChange={(value) => update("branchLength", value)}
+              />
+              <SliderRow
+                label="Sway amount"
+                value={state.swayAmount}
+                min={0}
+                max={0.4}
+                step={0.02}
+                onChange={(value) => update("swayAmount", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

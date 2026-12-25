@@ -64,7 +64,8 @@ export type EffectKind =
   | "slitscan"
   | "clockwork"
   | "metaball"
-  | "embroidery";
+  | "embroidery"
+  | "coral";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -228,6 +229,11 @@ export type PlaygroundState = {
   stitchLength: number;
   stitchAngle: number;
   sewDuration: number;
+  coralColor: string;
+  polypColor: string;
+  branchCount: number;
+  branchLength: number;
+  swayAmount: number;
 };
 
 export type EffectPreset = {
@@ -360,6 +366,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "clockwork", label: "Clockwork", component: "GearClockworkText", category: "kinetic" },
   { value: "metaball", label: "Metaball", component: "MetaballText", category: "organic" },
   { value: "embroidery", label: "Embroidery", component: "EmbroideryText", category: "organic" },
+  { value: "coral", label: "Coral", component: "CoralReefText", category: "organic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -532,6 +539,11 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   stitchLength: 8.5,
   stitchAngle: 0.65,
   sewDuration: 3.6,
+  coralColor: "#f97316",
+  polypColor: "#22d3ee",
+  branchCount: 90,
+  branchLength: 14,
+  swayAmount: 0.12,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1462,6 +1474,25 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       sewDuration: 3.6,
     },
   },
+  {
+    id: "bioluminescent-reef",
+    label: "Bioluminescent Reef",
+    effect: "coral",
+    summary:
+      "Recursive branching coral spires and glowing polyps swaying gently across extruded glyphs.",
+    values: {
+      effect: "coral",
+      text: "REEF",
+      color: "#164e63",
+      coralColor: "#f97316",
+      polypColor: "#22d3ee",
+      fontSize: 82,
+      depth: 16,
+      branchCount: 90,
+      branchLength: 14,
+      swayAmount: 0.12,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1869,6 +1900,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `stitchLength={${state.stitchLength}}`,
       `stitchAngle={${state.stitchAngle}}`,
       `sewDuration={${state.sewDuration}}`,
+    );
+  } else if (state.effect === "coral") {
+    specificProps.push(
+      `coralColor="${state.coralColor}"`,
+      `polypColor="${state.polypColor}"`,
+      `branchCount={${state.branchCount}}`,
+      `branchLength={${state.branchLength}}`,
+      `swayAmount={${state.swayAmount}}`,
     );
   }
 

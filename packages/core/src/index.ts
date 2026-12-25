@@ -35,6 +35,8 @@ export type {
   ConstellationTextProps,
 } from "./components/ConstellationText";
 export { ConstellationText } from "./components/ConstellationText";
+export type { CoralReefTextHandle, CoralReefTextProps } from "./components/CoralReefText";
+export { CoralReefText } from "./components/CoralReefText";
 export type { CrystalGeodeTextHandle, CrystalGeodeTextProps } from "./components/CrystalGeodeText";
 export { CrystalGeodeText } from "./components/CrystalGeodeText";
 export type { CylinderDrumTextHandle, CylinderDrumTextProps } from "./components/CylinderDrumText";
