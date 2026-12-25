@@ -48,6 +48,8 @@ export type {
 export { ElasticStretchText } from "./components/ElasticStretchText";
 export type { EmberBurnTextHandle, EmberBurnTextProps } from "./components/EmberBurnText";
 export { EmberBurnText } from "./components/EmberBurnText";
+export type { EmbroideryTextHandle, EmbroideryTextProps } from "./components/EmbroideryText";
+export { EmbroideryText } from "./components/EmbroideryText";
 export type { ExplodingTextHandle, ExplodingTextProps } from "./components/ExplodingText";
 export { ExplodingText } from "./components/ExplodingText";
 export type { FerrofluidTextHandle, FerrofluidTextProps } from "./components/FerrofluidText";
