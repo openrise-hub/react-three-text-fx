@@ -60,7 +60,8 @@ export type ComponentApiDoc = {
     | "AnamorphicText"
     | "DominoChainText"
     | "EmberBurnText"
-    | "PinArtText";
+    | "PinArtText"
+    | "AccordionFoldText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1223,6 +1224,26 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "28 / 1.5",
         description: "Peak pin relief extension along Z and wave oscillation speed.",
+      },
+    ],
+  },
+  {
+    name: "AccordionFoldText",
+    category: "kinetic",
+    summary: "Folds a textured canvas banner into arc-length-preserving concertina pleats along X.",
+    handle: "AccordionFoldTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / backgroundColor",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0x111116",
+        description: "Banner label text and canvas backdrop color.",
+      },
+      {
+        name: "folds / foldDepth",
+        type: "number / number",
+        defaultValue: "8 / 0.72",
+        description: "Number of concertina pleat segments and maximum fold compression.",
       },
     ],
   },

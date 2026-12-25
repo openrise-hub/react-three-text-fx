@@ -59,7 +59,8 @@ export type EffectKind =
   | "anamorphic"
   | "domino"
   | "ember"
-  | "pinart";
+  | "pinart"
+  | "accordion";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -208,6 +209,8 @@ export type PlaygroundState = {
   riseHeight: number;
   pinSpacing: number;
   pushDepth: number;
+  folds: number;
+  foldDepth: number;
 };
 
 export type EffectPreset = {
@@ -243,6 +246,7 @@ export const NO_FONT_EFFECTS = new Set<EffectKind>([
   "mobius",
   "ribbon",
   "lenticular",
+  "accordion",
 ]);
 
 export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
@@ -264,6 +268,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "halftone",
   "laser",
   "pinart",
+  "accordion",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -329,6 +334,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "domino", label: "Domino", component: "DominoChainText", category: "physics" },
   { value: "ember", label: "Ember", component: "EmberBurnText", category: "physics" },
   { value: "pinart", label: "PinArt", component: "PinArtText", category: "kinetic" },
+  { value: "accordion", label: "Accordion", component: "AccordionFoldText", category: "kinetic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -486,6 +492,8 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   riseHeight: 140,
   pinSpacing: 8,
   pushDepth: 28,
+  folds: 8,
+  foldDepth: 0.72,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1335,6 +1343,20 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       waveSpeed: 1.5,
     },
   },
+  {
+    id: "concertina-fold",
+    label: "Concertina Fold",
+    effect: "accordion",
+    summary: "Arc-length-preserving concertina pleated banner folding and expanding along X.",
+    values: {
+      effect: "accordion",
+      text: "FOLD",
+      color: "#ffdb33",
+      backgroundColor: "#111116",
+      folds: 8,
+      foldDepth: 0.72,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1706,6 +1728,12 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `pinSpacing={${state.pinSpacing}}`,
       `pushDepth={${state.pushDepth}}`,
       `waveSpeed={${state.waveSpeed}}`,
+    );
+  } else if (state.effect === "accordion") {
+    specificProps.push(
+      `backgroundColor="${state.backgroundColor}"`,
+      `folds={${state.folds}}`,
+      `foldDepth={${state.foldDepth}}`,
     );
   }
 

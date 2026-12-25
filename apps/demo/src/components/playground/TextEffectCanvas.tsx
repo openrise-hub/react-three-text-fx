@@ -1,6 +1,7 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import {
+  AccordionFoldText,
   AnamorphicText,
   AsciiMatrixText,
   BalloonInflateText,
@@ -985,6 +986,20 @@ export function TextEffectCanvas({
                 pinSpacing={state.pinSpacing}
                 pushDepth={state.pushDepth}
                 waveSpeed={state.waveSpeed}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "accordion" ? (
+              <AccordionFoldText
+                text={displayText}
+                color={state.color}
+                backgroundColor={state.backgroundColor}
+                folds={state.folds}
+                foldDepth={state.foldDepth}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

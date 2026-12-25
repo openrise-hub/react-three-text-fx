@@ -2277,6 +2277,32 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "accordion" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Background"
+                value={state.backgroundColor}
+                onChange={(value) => update("backgroundColor", value)}
+              />
+              <SliderRow
+                label="Folds"
+                value={state.folds}
+                min={4}
+                max={16}
+                step={2}
+                onChange={(value) => update("folds", value)}
+              />
+              <SliderRow
+                label="Fold depth"
+                value={state.foldDepth}
+                min={0.2}
+                max={0.9}
+                step={0.02}
+                onChange={(value) => update("foldDepth", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"
