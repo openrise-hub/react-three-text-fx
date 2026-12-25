@@ -12,6 +12,7 @@ import {
   ChromaticGlassText,
   ClothBannerText,
   ConstellationText,
+  CoralReefText,
   CrystalGeodeText,
   CylinderDrumText,
   DominoChainText,
@@ -1073,6 +1074,25 @@ export function TextEffectCanvas({
                 stitchLength={state.stitchLength}
                 stitchAngle={state.stitchAngle}
                 sewDuration={state.sewDuration}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "coral" ? (
+              <CoralReefText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                coralColor={state.coralColor}
+                polypColor={state.polypColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                branchCount={state.branchCount}
+                branchLength={state.branchLength}
+                swayAmount={state.swayAmount}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

@@ -65,7 +65,8 @@ export type ComponentApiDoc = {
     | "SlitScanText"
     | "GearClockworkText"
     | "MetaballText"
-    | "EmbroideryText";
+    | "EmbroideryText"
+    | "CoralReefText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1341,6 +1342,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number / number",
         defaultValue: "6 / 8.5 / 0.65",
         description: "Grid density, capsule thread length, and slant angle in radians.",
+      },
+    ],
+  },
+  {
+    name: "CoralReefText",
+    category: "organic",
+    summary:
+      "Grows recursive branching coral spires and bioluminescent polyp tips across extruded glyphs.",
+    handle: "CoralReefTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "coralColor / polypColor",
+        type: "ColorRepresentation / ColorRepresentation",
+        defaultValue: "0xf97316 / 0x22d3ee",
+        description: "Branching coral skeleton color and glowing terminal polyp color.",
+      },
+      {
+        name: "branchCount / branchLength / swayAmount",
+        type: "number / number / number",
+        defaultValue: "90 / 14 / 0.12",
+        description: "Root branch clusters, base spire length, and underwater current sway.",
       },
     ],
   },
