@@ -1,7 +1,7 @@
 {
   "name": "react-three-text-fx",
-  "version": "0.1.0",
-  "description": "44 procedural 3D typography effects for React Three Fiber and Three.js.",
+  "version": "0.2.0",
+  "description": "60 procedural 3D typography effects for React Three Fiber and Three.js.",
   "type": "module",
   "license": "MIT",
   "repository": {
