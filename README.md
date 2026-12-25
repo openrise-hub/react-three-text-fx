@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-one components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -22,7 +22,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `StainedGlassText`: procedural Voronoi lead-came mullions framing backlit jewel-toned glass cells
 - `CausticPoolText`: underwater caustic light webs rippling across extruded glyphs and an additive pool floor
 
-### Physics & Fields (14)
+### Physics & Fields (15)
 
 - `ExplodingText`: Fibonacci sphere shard explosion with centroid-origin rotation and transformed Phong normals
 - `BezierText`: tessellated shards sweeping along cubic Bezier arcs (inspired by classic `THREE.BAS` text reveals)
@@ -38,6 +38,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `FerrofluidText`: glossy black-metal lettering erupting with normal-aligned magnetic spikes drawn toward the pointer
 - `AnamorphicText`: forced-perspective depth shards using inverse-perspective scaling that align at the sweet-spot angle
 - `DominoChainText`: instanced bottom-pivoted domino tiles toppling in a chain-reaction wave and springing back
+- `EmberBurnText`: progressive noise-warped burn front with charred edges, molten glow, and rising additive sparks
 
 ### Kinetic & Mechanical (9)
 
@@ -129,7 +130,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All fifty components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, and `LenticularText`) omit `fontPath` and `fontSize`.
+All fifty-one components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, and `LenticularText`) omit `fontPath` and `fontSize`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -196,6 +197,7 @@ All fifty components accept these common playback and accessibility props. Canva
 | `FerrofluidText` | `accentColor` (`0x22d3ee`), `spikeHeight` (`9`), `spikeFrequency` (`0.09`), `fieldRadius` (`110`) | `FerrofluidTextHandle`: `play()`, `pause()`, `pulse()`, `reset()`, `setProgress(p)` |
 | `AnamorphicText` | `depthSpread` (`150`), `sweepAngle` (`0.78`), `maxEdgeLength` (`18`) | `AnamorphicTextHandle`: `play()`, `pause()`, `align()`, `reset()`, `setProgress(p)` |
 | `DominoChainText` | `accentColor` (`0xffdb33`), `spacing` (`9`), `waveSpeed` (`1.4`), `tiltAngle` (`1.15`) | `DominoChainTextHandle`: `play()`, `pause()`, `triggerWave()`, `reset()`, `setProgress(p)` |
+| `EmberBurnText` | `emberColor` (`0xff5a1f`), `charColor` (`0x1c1917`), `burnWidth` (`0.16`), `sparkCount` (`600`), `riseHeight` (`140`) | `EmberBurnTextHandle`: `play()`, `pause()`, `reignite()`, `setProgress(p)` |
 
 ## Reduced Motion
 
