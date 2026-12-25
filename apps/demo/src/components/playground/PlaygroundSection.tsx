@@ -2533,6 +2533,40 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "kaleidoscope" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Background"
+                value={state.backgroundColor}
+                onChange={(value) => update("backgroundColor", value)}
+              />
+              <SliderRow
+                label="Segments"
+                value={state.segments}
+                min={2}
+                max={20}
+                step={1}
+                onChange={(value) => update("segments", value)}
+              />
+              <SliderRow
+                label="Zoom"
+                value={state.zoom}
+                min={0.5}
+                max={2.4}
+                step={0.1}
+                onChange={(value) => update("zoom", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={24}
+                step={1}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

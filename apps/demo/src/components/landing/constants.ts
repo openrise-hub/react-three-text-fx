@@ -67,7 +67,8 @@ export type ComponentApiDoc = {
     | "MetaballText"
     | "EmbroideryText"
     | "CoralReefText"
-    | "LedMatrixText";
+    | "LedMatrixText"
+    | "KaleidoscopeText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1391,6 +1392,27 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number",
         defaultValue: "6",
         description: "Horizontal ticker speed in columns per second.",
+      },
+    ],
+  },
+  {
+    name: "KaleidoscopeText",
+    category: "retro",
+    summary:
+      "Folds marquee canvas typography across radial mirror wedges on an undulating circular lens.",
+    handle: "KaleidoscopeTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / color / backgroundColor",
+        type: "string | string[] / ColorRepresentation / ColorRepresentation",
+        defaultValue: "required / 0xffdb33 / 0x111116",
+        description: "Repeated canvas typography text, ink color, and backdrop color.",
+      },
+      {
+        name: "segments / zoom / waveAmplitude",
+        type: "number / number / number",
+        defaultValue: "8 / 1.2 / 8",
+        description: "Radial mirror fold count, pattern magnification, and Z ripple height.",
       },
     ],
   },

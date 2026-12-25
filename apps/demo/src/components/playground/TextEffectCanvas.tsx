@@ -28,6 +28,7 @@ import {
   GravityDropText,
   HalftoneDotText,
   HologramText,
+  KaleidoscopeText,
   KineticMarqueeText,
   LaserEtchText,
   LedMatrixText,
@@ -1110,6 +1111,21 @@ export function TextEffectCanvas({
                 rows={state.ledRows}
                 ledSpacing={state.ledSpacing}
                 scrollSpeed={state.ledScrollSpeed}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "kaleidoscope" ? (
+              <KaleidoscopeText
+                text={displayText}
+                color={state.color}
+                backgroundColor={state.backgroundColor}
+                segments={state.segments}
+                zoom={state.zoom}
+                waveAmplitude={state.waveAmplitude}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}
