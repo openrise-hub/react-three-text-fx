@@ -54,7 +54,8 @@ export type EffectKind =
   | "dissolve"
   | "lenticular"
   | "stainedglass"
-  | "caustic";
+  | "caustic"
+  | "ferrofluid";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -190,6 +191,9 @@ export type PlaygroundState = {
   causticColor: string;
   causticScale: number;
   floorOpacity: number;
+  spikeHeight: number;
+  spikeFrequency: number;
+  fieldRadius: number;
 };
 
 export type EffectPreset = {
@@ -304,6 +308,7 @@ export const EFFECT_META: EffectMeta[] = [
     category: "optics",
   },
   { value: "caustic", label: "Caustic", component: "CausticPoolText", category: "optics" },
+  { value: "ferrofluid", label: "Ferrofluid", component: "FerrofluidText", category: "physics" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -448,6 +453,9 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   causticColor: "#67e8f9",
   causticScale: 0.045,
   floorOpacity: 0.72,
+  spikeHeight: 9,
+  spikeFrequency: 0.09,
+  fieldRadius: 110,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1213,6 +1221,24 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       maxEdgeLength: 14,
     },
   },
+  {
+    id: "magnetic-ferrofluid",
+    label: "Magnetic Ferrofluid",
+    effect: "ferrofluid",
+    summary: "Glossy black-metal glyphs erupting with magnetic spikes pulled toward the cursor.",
+    values: {
+      effect: "ferrofluid",
+      text: "FERRO",
+      color: "#18181b",
+      accentColor: "#22d3ee",
+      fontSize: 82,
+      depth: 18,
+      spikeHeight: 9,
+      spikeFrequency: 0.09,
+      fieldRadius: 110,
+      maxEdgeLength: 12,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1547,6 +1573,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `causticScale={${state.causticScale}}`,
       `waveAmplitude={${state.waveAmplitude}}`,
       `floorOpacity={${state.floorOpacity}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "ferrofluid") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `spikeHeight={${state.spikeHeight}}`,
+      `spikeFrequency={${state.spikeFrequency}}`,
+      `fieldRadius={${state.fieldRadius}}`,
       `maxEdgeLength={${state.maxEdgeLength}}`,
     );
   }
