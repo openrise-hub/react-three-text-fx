@@ -1,3 +1,5 @@
+export type { AnamorphicTextHandle, AnamorphicTextProps } from "./components/AnamorphicText";
+export { AnamorphicText } from "./components/AnamorphicText";
 export type { AsciiMatrixTextHandle, AsciiMatrixTextProps } from "./components/AsciiMatrixText";
 export { AsciiMatrixText } from "./components/AsciiMatrixText";
 export type {
