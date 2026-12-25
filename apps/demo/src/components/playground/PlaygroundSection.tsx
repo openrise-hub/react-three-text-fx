@@ -2345,6 +2345,29 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "clockwork" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Gear color"
+                value={state.gearColor}
+                onChange={(value) => update("gearColor", value)}
+              />
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Gear count"
+                value={state.gearCount}
+                min={2}
+                max={8}
+                step={1}
+                onChange={(value) => update("gearCount", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

@@ -56,6 +56,11 @@ export type { FlipDotTextHandle, FlipDotTextProps } from "./components/FlipDotTe
 export { FlipDotText } from "./components/FlipDotText";
 export type { FloraBloomTextHandle, FloraBloomTextProps } from "./components/FloraBloomText";
 export { FloraBloomText } from "./components/FloraBloomText";
+export type {
+  GearClockworkTextHandle,
+  GearClockworkTextProps,
+} from "./components/GearClockworkText";
+export { GearClockworkText } from "./components/GearClockworkText";
 export type { GlitchTextHandle, GlitchTextProps } from "./components/GlitchText";
 export { GlitchText } from "./components/GlitchText";
 export type { GravityDropTextHandle, GravityDropTextProps } from "./components/GravityDropText";

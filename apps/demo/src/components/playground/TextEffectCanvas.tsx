@@ -21,6 +21,7 @@ import {
   FerrofluidText,
   FlipDotText,
   FloraBloomText,
+  GearClockworkText,
   GlitchText,
   GravityDropText,
   HalftoneDotText,
@@ -1017,6 +1018,23 @@ export function TextEffectCanvas({
                 smearStrength={state.smearStrength}
                 chromaticSplit={state.chromaticSplit}
                 waveAmplitude={state.waveAmplitude}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "clockwork" ? (
+              <GearClockworkText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                gearColor={state.gearColor}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                gearCount={state.gearCount}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

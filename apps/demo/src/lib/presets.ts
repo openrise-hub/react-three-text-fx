@@ -61,7 +61,8 @@ export type EffectKind =
   | "ember"
   | "pinart"
   | "accordion"
-  | "slitscan";
+  | "slitscan"
+  | "clockwork";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -215,6 +216,8 @@ export type PlaygroundState = {
   slitDelay: number;
   smearStrength: number;
   chromaticSplit: number;
+  gearColor: string;
+  gearCount: number;
 };
 
 export type EffectPreset = {
@@ -342,6 +345,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "pinart", label: "PinArt", component: "PinArtText", category: "kinetic" },
   { value: "accordion", label: "Accordion", component: "AccordionFoldText", category: "kinetic" },
   { value: "slitscan", label: "SlitScan", component: "SlitScanText", category: "kinetic" },
+  { value: "clockwork", label: "Clockwork", component: "GearClockworkText", category: "kinetic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -504,6 +508,8 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   slitDelay: 1.6,
   smearStrength: 0.18,
   chromaticSplit: 0.28,
+  gearColor: "#b45309",
+  gearCount: 5,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1383,6 +1389,22 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       waveAmplitude: 14,
     },
   },
+  {
+    id: "brass-clockwork",
+    label: "Brass Clockwork",
+    effect: "clockwork",
+    summary: "Metallic typography framed by interlocking toothed spur gears at matched ratios.",
+    values: {
+      effect: "clockwork",
+      text: "GEARS",
+      color: "#f5f5f5",
+      gearColor: "#b45309",
+      accentColor: "#ffdb33",
+      fontSize: 80,
+      depth: 16,
+      gearCount: 5,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1768,6 +1790,12 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `smearStrength={${state.smearStrength}}`,
       `chromaticSplit={${state.chromaticSplit}}`,
       `waveAmplitude={${state.waveAmplitude}}`,
+    );
+  } else if (state.effect === "clockwork") {
+    specificProps.push(
+      `gearColor="${state.gearColor}"`,
+      `accentColor="${state.accentColor}"`,
+      `gearCount={${state.gearCount}}`,
     );
   }
 

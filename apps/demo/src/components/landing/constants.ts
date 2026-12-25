@@ -62,7 +62,8 @@ export type ComponentApiDoc = {
     | "EmberBurnText"
     | "PinArtText"
     | "AccordionFoldText"
-    | "SlitScanText";
+    | "SlitScanText"
+    | "GearClockworkText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1272,6 +1273,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "0.28 / 14",
         description: "Per-channel RGB time offset and ribbon Z wave height.",
+      },
+    ],
+  },
+  {
+    name: "GearClockworkText",
+    category: "kinetic",
+    summary:
+      "Pairs metallic extruded typography with interlocking toothed spur gears at matched ratios.",
+    handle: "GearClockworkTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "gearColor / accentColor",
+        type: "ColorRepresentation / ColorRepresentation",
+        defaultValue: "0xb45309 / 0xffdb33",
+        description: "Primary brass gear color and alternating accent gear color.",
+      },
+      {
+        name: "gearCount",
+        type: "number",
+        defaultValue: "5",
+        description: "Number of interlocking spur gears in the train.",
       },
     ],
   },

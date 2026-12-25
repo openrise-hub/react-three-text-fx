@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-four components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-five components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -40,7 +40,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `DominoChainText`: instanced bottom-pivoted domino tiles toppling in a chain-reaction wave and springing back
 - `EmberBurnText`: progressive noise-warped burn front with charred edges, molten glow, and rising additive sparks
 
-### Kinetic & Mechanical (12)
+### Kinetic & Mechanical (13)
 
 - `OrbitText`: tilted 3D orbital glyph ring with hover slowdown
 - `TessellatedRippleText`: subdivided faces breathing outward along face normals (inspired by `webgl_modifier_tessellation`)
@@ -54,6 +54,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `PinArtText`: executive 3D pin-art board pushing instanced brushed-metal pins forward to sculpt tactile letter relief
 - `AccordionFoldText`: arc-length-preserving concertina-pleated canvas banner folding along X (no typeface JSON required)
 - `SlitScanText`: analog slit-scan shader stretching moving canvas typography with RGB time offsets (no typeface JSON required)
+- `GearClockworkText`: metallic lettering framed by interlocking toothed spur gears rotating at matched tooth ratios
 
 ### Organic & Sculptural (7)
 
@@ -131,7 +132,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All fifty-four components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
+All fifty-five components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
 
 | Prop                   | Type                        | Default     | Description                                                             |
 | ---------------------- | --------------------------- | ----------- | ----------------------------------------------------------------------- |
@@ -192,7 +193,7 @@ All fifty-four components accept these common playback and accessibility props. 
 | `HalftoneDotText`       | `dotSpacing` (`8`), `waveFrequency` (`3.2`)                                                                                                                                            | `HalftoneDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
 | `LaserEtchText`         | `hotColor` (`0xfff7ed`), `etchDuration` (`3.2`)                                                                                                                                        | `LaserEtchTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                    |
 | `PixelDissolveText`     | `emberColor` (`0xff4d4f`), `pixelSize` (`5`)                                                                                                                                           | `PixelDissolveTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                |
-| `LenticularText`        | `alternateText` (`"TEXT FX"`), `secondaryColor` (`0x22d3ee`), `backgroundColor` (`0x111116`), `slatCount` (`24`), `slatDepth` (`14`), `sweepAngle` (`0.72`), `sheenIntensity` (`0.65`) | `LenticularTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)`           |     | `StainedGlassText` | `accentColor` (`0x22d3ee`), `leadColor` (`0x111116`), `cellScale` (`0.09`), `leadWidth` (`0.08`), `glowIntensity` (`1.15`) | `StainedGlassTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `CausticPoolText` | `causticColor` (`0x67e8f9`), `causticScale` (`0.045`), `waveAmplitude` (`2.5`), `floorOpacity` (`0.72`) | `CausticPoolTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `FerrofluidText` | `accentColor` (`0x22d3ee`), `spikeHeight` (`9`), `spikeFrequency` (`0.09`), `fieldRadius` (`110`) | `FerrofluidTextHandle`: `play()`, `pause()`, `pulse()`, `reset()`, `setProgress(p)` |     | `AnamorphicText` | `depthSpread` (`150`), `sweepAngle` (`0.78`), `maxEdgeLength` (`18`) | `AnamorphicTextHandle`: `play()`, `pause()`, `align()`, `reset()`, `setProgress(p)` |     | `DominoChainText` | `accentColor` (`0xffdb33`), `spacing` (`9`), `waveSpeed` (`1.4`), `tiltAngle` (`1.15`) | `DominoChainTextHandle`: `play()`, `pause()`, `triggerWave()`, `reset()`, `setProgress(p)` |     | `EmberBurnText` | `emberColor` (`0xff5a1f`), `charColor` (`0x1c1917`), `burnWidth` (`0.16`), `sparkCount` (`600`), `riseHeight` (`140`) | `EmberBurnTextHandle`: `play()`, `pause()`, `reignite()`, `setProgress(p)` |     | `PinArtText` | `backColor` (`0x27272a`), `pinSpacing` (`8`), `pushDepth` (`28`), `waveSpeed` (`1.5`) | `PinArtTextHandle`: `play()`, `pause()`, `press()`, `reset()`, `setProgress(p)` |     | `AccordionFoldText` | `backgroundColor` (`0x111116`), `folds` (`8`), `foldDepth` (`0.72`) | `AccordionFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `SlitScanText` | `backgroundColor` (`0x111116`), `slitDelay` (`1.6`), `smearStrength` (`0.18`), `chromaticSplit` (`0.28`), `waveAmplitude` (`14`) | `SlitScanTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `LenticularText`        | `alternateText` (`"TEXT FX"`), `secondaryColor` (`0x22d3ee`), `backgroundColor` (`0x111116`), `slatCount` (`24`), `slatDepth` (`14`), `sweepAngle` (`0.72`), `sheenIntensity` (`0.65`) | `LenticularTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)`           |     | `StainedGlassText` | `accentColor` (`0x22d3ee`), `leadColor` (`0x111116`), `cellScale` (`0.09`), `leadWidth` (`0.08`), `glowIntensity` (`1.15`) | `StainedGlassTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `CausticPoolText` | `causticColor` (`0x67e8f9`), `causticScale` (`0.045`), `waveAmplitude` (`2.5`), `floorOpacity` (`0.72`) | `CausticPoolTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `FerrofluidText` | `accentColor` (`0x22d3ee`), `spikeHeight` (`9`), `spikeFrequency` (`0.09`), `fieldRadius` (`110`) | `FerrofluidTextHandle`: `play()`, `pause()`, `pulse()`, `reset()`, `setProgress(p)` |     | `AnamorphicText` | `depthSpread` (`150`), `sweepAngle` (`0.78`), `maxEdgeLength` (`18`) | `AnamorphicTextHandle`: `play()`, `pause()`, `align()`, `reset()`, `setProgress(p)` |     | `DominoChainText` | `accentColor` (`0xffdb33`), `spacing` (`9`), `waveSpeed` (`1.4`), `tiltAngle` (`1.15`) | `DominoChainTextHandle`: `play()`, `pause()`, `triggerWave()`, `reset()`, `setProgress(p)` |     | `EmberBurnText` | `emberColor` (`0xff5a1f`), `charColor` (`0x1c1917`), `burnWidth` (`0.16`), `sparkCount` (`600`), `riseHeight` (`140`) | `EmberBurnTextHandle`: `play()`, `pause()`, `reignite()`, `setProgress(p)` |     | `PinArtText` | `backColor` (`0x27272a`), `pinSpacing` (`8`), `pushDepth` (`28`), `waveSpeed` (`1.5`) | `PinArtTextHandle`: `play()`, `pause()`, `press()`, `reset()`, `setProgress(p)` |     | `AccordionFoldText` | `backgroundColor` (`0x111116`), `folds` (`8`), `foldDepth` (`0.72`) | `AccordionFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `SlitScanText` | `backgroundColor` (`0x111116`), `slitDelay` (`1.6`), `smearStrength` (`0.18`), `chromaticSplit` (`0.28`), `waveAmplitude` (`14`) | `SlitScanTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `GearClockworkText` | `gearColor` (`0xb45309`), `accentColor` (`0xffdb33`), `gearCount` (`5`) | `GearClockworkTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
