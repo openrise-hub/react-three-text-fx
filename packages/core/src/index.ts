@@ -80,6 +80,8 @@ export type {
 export { KineticMarqueeText } from "./components/KineticMarqueeText";
 export type { LaserEtchTextHandle, LaserEtchTextProps } from "./components/LaserEtchText";
 export { LaserEtchText } from "./components/LaserEtchText";
+export type { LedMatrixTextHandle, LedMatrixTextProps } from "./components/LedMatrixText";
+export { LedMatrixText } from "./components/LedMatrixText";
 export type { LensRefractTextHandle, LensRefractTextProps } from "./components/LensRefractText";
 export { LensRefractText } from "./components/LensRefractText";
 export type { LenticularTextHandle, LenticularTextProps } from "./components/LenticularText";

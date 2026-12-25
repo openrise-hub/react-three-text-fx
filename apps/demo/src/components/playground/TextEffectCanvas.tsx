@@ -30,6 +30,7 @@ import {
   HologramText,
   KineticMarqueeText,
   LaserEtchText,
+  LedMatrixText,
   LensRefractText,
   LenticularText,
   LiquidChromeText,
@@ -1093,6 +1094,22 @@ export function TextEffectCanvas({
                 branchCount={state.branchCount}
                 branchLength={state.branchLength}
                 swayAmount={state.swayAmount}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "ledmatrix" ? (
+              <LedMatrixText
+                text={displayText}
+                color={state.color}
+                offColor={state.offColor}
+                cols={state.ledCols}
+                rows={state.ledRows}
+                ledSpacing={state.ledSpacing}
+                scrollSpeed={state.ledScrollSpeed}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

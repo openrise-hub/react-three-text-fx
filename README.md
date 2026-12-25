@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-eight components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-nine components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -69,7 +69,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `EmbroideryText`: instanced satin-stitch thread capsules with silk sheen sewing progressively across glyphs
 - `CoralReefText`: recursive branching coral spires and glowing bioluminescent polyp tips swaying gently across glyphs
 
-### Retro & Drafting (9)
+### Retro & Drafting (10)
 
 - `GlitchText`: horizontal slice displacement, chromatic RGB tint offset, and scanline flicker
 - `StrokeDrawText`: self-drawing vector font outlines and holes with a traveling neon highlight pulse
@@ -80,6 +80,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `HalftoneDotText`: instanced print halftone discs pulsing in sweeping diagonal waves across font silhouettes
 - `LaserEtchText`: vector contours burned in sequentially by an incandescent moving etching head
 - `PixelDissolveText`: ordered 4x4 Bayer dithering dissolve with glowing pixel ember edges
+- `LedMatrixText`: instanced dome LED stadium board scrolling crisp 5x7 bitmap marquee text (no typeface JSON required)
 
 https://github.com/user-attachments/assets/43bda4d2-65b5-476e-99c7-2fdace0dcccf
 
@@ -137,7 +138,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All fifty-eight components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
+All fifty-nine components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, `SlitScanText`, and `LedMatrixText`) omit `fontPath` and `fontSize`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -212,6 +213,7 @@ All fifty-eight components accept these common playback and accessibility props.
 | `MetaballText` | `accentColor` (`0x22d3ee`), `ballCount` (`36`), `ballRadius` (`15`), `smoothness` (`14`), `wobbleAmplitude` (`6`) | `MetaballTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 | `EmbroideryText` | `accentColor` (`0xffdb33`), `stitchSpacing` (`6`), `stitchLength` (`8.5`), `stitchAngle` (`0.65`), `sewDuration` (`3.6`) | `EmbroideryTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)` |
 | `CoralReefText` | `coralColor` (`0xf97316`), `polypColor` (`0x22d3ee`), `branchCount` (`90`), `branchLength` (`14`), `swayAmount` (`0.12`) | `CoralReefTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `LedMatrixText` | `offColor` (`0x18181f`), `cols` (`36`), `rows` (`9`), `ledSpacing` (`10`), `scrollSpeed` (`6`) | `LedMatrixTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 

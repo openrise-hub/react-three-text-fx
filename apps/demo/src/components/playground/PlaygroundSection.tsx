@@ -2491,6 +2491,48 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "ledmatrix" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Off LED color"
+                value={state.offColor}
+                onChange={(value) => update("offColor", value)}
+              />
+              <SliderRow
+                label="Columns"
+                value={state.ledCols}
+                min={16}
+                max={64}
+                step={2}
+                onChange={(value) => update("ledCols", value)}
+              />
+              <SliderRow
+                label="Rows"
+                value={state.ledRows}
+                min={7}
+                max={15}
+                step={2}
+                onChange={(value) => update("ledRows", value)}
+              />
+              <SliderRow
+                label="LED spacing"
+                value={state.ledSpacing}
+                min={6}
+                max={16}
+                step={1}
+                onChange={(value) => update("ledSpacing", value)}
+              />
+              <SliderRow
+                label="Scroll speed"
+                value={state.ledScrollSpeed}
+                min={1}
+                max={18}
+                step={0.5}
+                onChange={(value) => update("ledScrollSpeed", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

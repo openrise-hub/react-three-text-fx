@@ -65,7 +65,8 @@ export type EffectKind =
   | "clockwork"
   | "metaball"
   | "embroidery"
-  | "coral";
+  | "coral"
+  | "ledmatrix";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -234,6 +235,11 @@ export type PlaygroundState = {
   branchCount: number;
   branchLength: number;
   swayAmount: number;
+  offColor: string;
+  ledCols: number;
+  ledRows: number;
+  ledSpacing: number;
+  ledScrollSpeed: number;
 };
 
 export type EffectPreset = {
@@ -271,6 +277,7 @@ export const NO_FONT_EFFECTS = new Set<EffectKind>([
   "lenticular",
   "accordion",
   "slitscan",
+  "ledmatrix",
 ]);
 
 export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
@@ -296,6 +303,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "slitscan",
   "metaball",
   "embroidery",
+  "ledmatrix",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -367,6 +375,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "metaball", label: "Metaball", component: "MetaballText", category: "organic" },
   { value: "embroidery", label: "Embroidery", component: "EmbroideryText", category: "organic" },
   { value: "coral", label: "Coral", component: "CoralReefText", category: "organic" },
+  { value: "ledmatrix", label: "LEDMatrix", component: "LedMatrixText", category: "retro" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -544,6 +553,11 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   branchCount: 90,
   branchLength: 14,
   swayAmount: 0.12,
+  offColor: "#18181f",
+  ledCols: 36,
+  ledRows: 9,
+  ledSpacing: 10,
+  ledScrollSpeed: 6,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1493,6 +1507,23 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       swayAmount: 0.12,
     },
   },
+  {
+    id: "stadium-ticker",
+    label: "Stadium Ticker",
+    effect: "ledmatrix",
+    summary:
+      "Instanced dome LED matrix scrolling crisp 5x7 bitmap marquee text across a dark stadium panel.",
+    values: {
+      effect: "ledmatrix",
+      text: "TEXT FX LIVE",
+      color: "#ffdb33",
+      offColor: "#18181f",
+      ledCols: 36,
+      ledRows: 9,
+      ledSpacing: 10,
+      ledScrollSpeed: 6,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1908,6 +1939,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `branchCount={${state.branchCount}}`,
       `branchLength={${state.branchLength}}`,
       `swayAmount={${state.swayAmount}}`,
+    );
+  } else if (state.effect === "ledmatrix") {
+    specificProps.push(
+      `offColor="${state.offColor}"`,
+      `cols={${state.ledCols}}`,
+      `rows={${state.ledRows}}`,
+      `ledSpacing={${state.ledSpacing}}`,
+      `scrollSpeed={${state.ledScrollSpeed}}`,
     );
   }
 
