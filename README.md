@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-four components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-five components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -40,7 +40,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `DominoChainText`: instanced bottom-pivoted domino tiles toppling in a chain-reaction wave and springing back
 - `EmberBurnText`: progressive noise-warped burn front with charred edges, molten glow, and rising additive sparks
 
-### Kinetic & Mechanical (12)
+### Kinetic & Mechanical (13)
 
 - `OrbitText`: tilted 3D orbital glyph ring with hover slowdown
 - `TessellatedRippleText`: subdivided faces breathing outward along face normals (inspired by `webgl_modifier_tessellation`)
@@ -54,6 +54,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `PinArtText`: executive 3D pin-art board pushing instanced brushed-metal pins forward to sculpt tactile letter relief
 - `AccordionFoldText`: arc-length-preserving concertina-pleated canvas banner folding along X (no typeface JSON required)
 - `SlitScanText`: analog slit-scan shader stretching moving canvas typography with RGB time offsets (no typeface JSON required)
+- `GearClockworkText`: metallic lettering framed by interlocking toothed spur gears rotating at matched tooth ratios
 
 ### Organic & Sculptural (7)
 
@@ -133,7 +134,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All fifty-four components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
+All fifty-five components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -204,6 +205,7 @@ All fifty-four components accept these common playback and accessibility props. 
 | `PinArtText` | `backColor` (`0x27272a`), `pinSpacing` (`8`), `pushDepth` (`28`), `waveSpeed` (`1.5`) | `PinArtTextHandle`: `play()`, `pause()`, `press()`, `reset()`, `setProgress(p)` |
 | `AccordionFoldText` | `backgroundColor` (`0x111116`), `folds` (`8`), `foldDepth` (`0.72`) | `AccordionFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 | `SlitScanText` | `backgroundColor` (`0x111116`), `slitDelay` (`1.6`), `smearStrength` (`0.18`), `chromaticSplit` (`0.28`), `waveAmplitude` (`14`) | `SlitScanTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `GearClockworkText` | `gearColor` (`0xb45309`), `accentColor` (`0xffdb33`), `gearCount` (`5`) | `GearClockworkTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
