@@ -59,7 +59,8 @@ export type ComponentApiDoc = {
     | "FerrofluidText"
     | "AnamorphicText"
     | "DominoChainText"
-    | "EmberBurnText";
+    | "EmberBurnText"
+    | "PinArtText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1200,6 +1201,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number / number",
         defaultValue: "0.16 / 600 / 140",
         description: "Glow band width, spark particle count, and spark ascent distance.",
+      },
+    ],
+  },
+  {
+    name: "PinArtText",
+    category: "kinetic",
+    summary:
+      "Pushes instanced brushed-metal cylinder pins forward through a dark frame in tactile 3D relief.",
+    handle: "PinArtTextHandle { play, pause, press, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "backColor / pinSpacing",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x27272a / 8",
+        description: "Recessed pin color and uniform pin board grid spacing.",
+      },
+      {
+        name: "pushDepth / waveSpeed",
+        type: "number / number",
+        defaultValue: "28 / 1.5",
+        description: "Peak pin relief extension along Z and wave oscillation speed.",
       },
     ],
   },

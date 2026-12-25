@@ -58,7 +58,8 @@ export type EffectKind =
   | "ferrofluid"
   | "anamorphic"
   | "domino"
-  | "ember";
+  | "ember"
+  | "pinart";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -205,6 +206,8 @@ export type PlaygroundState = {
   burnWidth: number;
   sparkCount: number;
   riseHeight: number;
+  pinSpacing: number;
+  pushDepth: number;
 };
 
 export type EffectPreset = {
@@ -260,6 +263,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "ascii",
   "halftone",
   "laser",
+  "pinart",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -324,6 +328,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "anamorphic", label: "Anamorphic", component: "AnamorphicText", category: "physics" },
   { value: "domino", label: "Domino", component: "DominoChainText", category: "physics" },
   { value: "ember", label: "Ember", component: "EmberBurnText", category: "physics" },
+  { value: "pinart", label: "PinArt", component: "PinArtText", category: "kinetic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -479,6 +484,8 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   burnWidth: 0.16,
   sparkCount: 600,
   riseHeight: 140,
+  pinSpacing: 8,
+  pushDepth: 28,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1312,6 +1319,22 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       riseHeight: 140,
     },
   },
+  {
+    id: "executive-pinart",
+    label: "Executive PinArt",
+    effect: "pinart",
+    summary: "Brushed metal cylinder pins pushed forward in tactile 3D relief across a dark frame.",
+    values: {
+      effect: "pinart",
+      text: "PRESS",
+      color: "#ffdb33",
+      backColor: "#27272a",
+      fontSize: 72,
+      pinSpacing: 8,
+      pushDepth: 28,
+      waveSpeed: 1.5,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1676,6 +1699,13 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `burnWidth={${state.burnWidth}}`,
       `sparkCount={${state.sparkCount}}`,
       `riseHeight={${state.riseHeight}}`,
+    );
+  } else if (state.effect === "pinart") {
+    specificProps.push(
+      `backColor="${state.backColor}"`,
+      `pinSpacing={${state.pinSpacing}}`,
+      `pushDepth={${state.pushDepth}}`,
+      `waveSpeed={${state.waveSpeed}}`,
     );
   }
 
