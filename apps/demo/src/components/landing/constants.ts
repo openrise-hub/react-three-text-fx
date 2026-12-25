@@ -66,7 +66,8 @@ export type ComponentApiDoc = {
     | "GearClockworkText"
     | "MetaballText"
     | "EmbroideryText"
-    | "CoralReefText";
+    | "CoralReefText"
+    | "LedMatrixText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1364,6 +1365,32 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number / number",
         defaultValue: "90 / 14 / 0.12",
         description: "Root branch clusters, base spire length, and underwater current sway.",
+      },
+    ],
+  },
+  {
+    name: "LedMatrixText",
+    category: "retro",
+    summary: "Scrolls crisp 5x7 bitmap marquee text across an instanced dome LED stadium panel.",
+    handle: "LedMatrixTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / color / offColor",
+        type: "string | string[] / ColorRepresentation / ColorRepresentation",
+        defaultValue: "required / 0xffdb33 / 0x18181f",
+        description: "Ticker message text, lit LED color, and unlit bulb color.",
+      },
+      {
+        name: "cols / rows / ledSpacing",
+        type: "number / number / number",
+        defaultValue: "36 / 9 / 10",
+        description: "Matrix column and row dimensions plus spacing between LED domes.",
+      },
+      {
+        name: "scrollSpeed",
+        type: "number",
+        defaultValue: "6",
+        description: "Horizontal ticker speed in columns per second.",
       },
     ],
   },
