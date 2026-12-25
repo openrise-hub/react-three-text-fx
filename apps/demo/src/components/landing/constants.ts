@@ -58,7 +58,8 @@ export type ComponentApiDoc = {
     | "CausticPoolText"
     | "FerrofluidText"
     | "AnamorphicText"
-    | "DominoChainText";
+    | "DominoChainText"
+    | "EmberBurnText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1177,6 +1178,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "1.4 / 1.15",
         description: "Chain propagation speed and peak fall angle in radians.",
+      },
+    ],
+  },
+  {
+    name: "EmberBurnText",
+    category: "physics",
+    summary:
+      "Consumes extruded lettering along a noise-warped burn front with rising additive sparks.",
+    handle: "EmberBurnTextHandle { play, pause, reignite, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "emberColor / charColor",
+        type: "ColorRepresentation / ColorRepresentation",
+        defaultValue: "0xff5a1f / 0x1c1917",
+        description: "Molten glow edge tint and charred crust color.",
+      },
+      {
+        name: "burnWidth / sparkCount / riseHeight",
+        type: "number / number / number",
+        defaultValue: "0.16 / 600 / 140",
+        description: "Glow band width, spark particle count, and spark ascent distance.",
       },
     ],
   },

@@ -15,6 +15,7 @@ import {
   CylinderDrumText,
   DominoChainText,
   ElasticStretchText,
+  EmberBurnText,
   ExplodingText,
   FerrofluidText,
   FlipDotText,
@@ -947,6 +948,25 @@ export function TextEffectCanvas({
                 spacing={state.dominoSpacing}
                 waveSpeed={state.waveSpeed}
                 tiltAngle={state.tiltAngle}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "ember" ? (
+              <EmberBurnText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                emberColor={state.emberColor}
+                charColor={state.charColor}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                burnWidth={state.burnWidth}
+                sparkCount={state.sparkCount}
+                riseHeight={state.riseHeight}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

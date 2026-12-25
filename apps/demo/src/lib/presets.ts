@@ -57,7 +57,8 @@ export type EffectKind =
   | "caustic"
   | "ferrofluid"
   | "anamorphic"
-  | "domino";
+  | "domino"
+  | "ember";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -200,6 +201,10 @@ export type PlaygroundState = {
   dominoSpacing: number;
   waveSpeed: number;
   tiltAngle: number;
+  charColor: string;
+  burnWidth: number;
+  sparkCount: number;
+  riseHeight: number;
 };
 
 export type EffectPreset = {
@@ -318,6 +323,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "ferrofluid", label: "Ferrofluid", component: "FerrofluidText", category: "physics" },
   { value: "anamorphic", label: "Anamorphic", component: "AnamorphicText", category: "physics" },
   { value: "domino", label: "Domino", component: "DominoChainText", category: "physics" },
+  { value: "ember", label: "Ember", component: "EmberBurnText", category: "physics" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -469,6 +475,10 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   dominoSpacing: 9,
   waveSpeed: 1.4,
   tiltAngle: 1.15,
+  charColor: "#1c1917",
+  burnWidth: 0.16,
+  sparkCount: 600,
+  riseHeight: 140,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1284,6 +1294,24 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       tiltAngle: 1.15,
     },
   },
+  {
+    id: "ember-ash",
+    label: "Ember Ash",
+    effect: "ember",
+    summary: "Progressive burn front with charred edges, molten glow, and rising sparks.",
+    values: {
+      effect: "ember",
+      text: "EMBER",
+      color: "#f5f5f5",
+      emberColor: "#ff5a1f",
+      charColor: "#1c1917",
+      fontSize: 82,
+      depth: 16,
+      burnWidth: 0.16,
+      sparkCount: 600,
+      riseHeight: 140,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1640,6 +1668,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `spacing={${state.dominoSpacing}}`,
       `waveSpeed={${state.waveSpeed}}`,
       `tiltAngle={${state.tiltAngle}}`,
+    );
+  } else if (state.effect === "ember") {
+    specificProps.push(
+      `emberColor="${state.emberColor}"`,
+      `charColor="${state.charColor}"`,
+      `burnWidth={${state.burnWidth}}`,
+      `sparkCount={${state.sparkCount}}`,
+      `riseHeight={${state.riseHeight}}`,
     );
   }
 
