@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-seven components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Forty-eight components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -22,7 +22,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `StainedGlassText`: procedural Voronoi lead-came mullions framing backlit jewel-toned glass cells
 - `CausticPoolText`: underwater caustic light webs rippling across extruded glyphs and an additive pool floor
 
-### Physics & Fields (11)
+### Physics & Fields (12)
 
 - `ExplodingText`: Fibonacci sphere shard explosion with centroid-origin rotation and transformed Phong normals
 - `BezierText`: tessellated shards sweeping along cubic Bezier arcs (inspired by classic `THREE.BAS` text reveals)
@@ -35,6 +35,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `VortexSwirlText`: tessellated shards spiraling into a funnel vortex before smoothly reassembling
 - `ShockwaveRingText`: radial shockwave rings propagating outward across subdivided geometry with normal lift
 - `ElasticStretchText`: volume-preserving squash-and-stretch elastic bounces staggered across each glyph
+- `FerrofluidText`: glossy black-metal lettering erupting with normal-aligned magnetic spikes drawn toward the pointer
 
 ### Kinetic & Mechanical (9)
 
@@ -124,7 +125,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All forty-seven components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, and `LenticularText`) omit `fontPath` and `fontSize`.
+All forty-eight components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, and `LenticularText`) omit `fontPath` and `fontSize`.
 
 | Prop                   | Type                        | Default     | Description                                                             |
 | ---------------------- | --------------------------- | ----------- | ----------------------------------------------------------------------- |
@@ -185,7 +186,7 @@ All forty-seven components accept these common playback and accessibility props.
 | `HalftoneDotText`       | `dotSpacing` (`8`), `waveFrequency` (`3.2`)                                                                                                                                            | `HalftoneDotTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)`                    |
 | `LaserEtchText`         | `hotColor` (`0xfff7ed`), `etchDuration` (`3.2`)                                                                                                                                        | `LaserEtchTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                    |
 | `PixelDissolveText`     | `emberColor` (`0xff4d4f`), `pixelSize` (`5`)                                                                                                                                           | `PixelDissolveTextHandle`: `play()`, `pause()`, `restart()`, `setProgress(p)`                |
-| `LenticularText`        | `alternateText` (`"TEXT FX"`), `secondaryColor` (`0x22d3ee`), `backgroundColor` (`0x111116`), `slatCount` (`24`), `slatDepth` (`14`), `sweepAngle` (`0.72`), `sheenIntensity` (`0.65`) | `LenticularTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)`           |     | `StainedGlassText` | `accentColor` (`0x22d3ee`), `leadColor` (`0x111116`), `cellScale` (`0.09`), `leadWidth` (`0.08`), `glowIntensity` (`1.15`) | `StainedGlassTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `CausticPoolText` | `causticColor` (`0x67e8f9`), `causticScale` (`0.045`), `waveAmplitude` (`2.5`), `floorOpacity` (`0.72`) | `CausticPoolTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `LenticularText`        | `alternateText` (`"TEXT FX"`), `secondaryColor` (`0x22d3ee`), `backgroundColor` (`0x111116`), `slatCount` (`24`), `slatDepth` (`14`), `sweepAngle` (`0.72`), `sheenIntensity` (`0.65`) | `LenticularTextHandle`: `play()`, `pause()`, `flip()`, `reset()`, `setProgress(p)`           |     | `StainedGlassText` | `accentColor` (`0x22d3ee`), `leadColor` (`0x111116`), `cellScale` (`0.09`), `leadWidth` (`0.08`), `glowIntensity` (`1.15`) | `StainedGlassTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `CausticPoolText` | `causticColor` (`0x67e8f9`), `causticScale` (`0.045`), `waveAmplitude` (`2.5`), `floorOpacity` (`0.72`) | `CausticPoolTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |     | `FerrofluidText` | `accentColor` (`0x22d3ee`), `spikeHeight` (`9`), `spikeFrequency` (`0.09`), `fieldRadius` (`110`) | `FerrofluidTextHandle`: `play()`, `pause()`, `pulse()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
