@@ -2170,6 +2170,40 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "domino" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Spacing"
+                value={state.dominoSpacing}
+                min={5}
+                max={16}
+                step={1}
+                onChange={(value) => update("dominoSpacing", value)}
+              />
+              <SliderRow
+                label="Wave speed"
+                value={state.waveSpeed}
+                min={0.4}
+                max={3.5}
+                step={0.1}
+                onChange={(value) => update("waveSpeed", value)}
+              />
+              <SliderRow
+                label="Tilt angle"
+                value={state.tiltAngle}
+                min={0.3}
+                max={1.4}
+                step={0.05}
+                onChange={(value) => update("tiltAngle", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

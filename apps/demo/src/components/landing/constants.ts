@@ -57,7 +57,8 @@ export type ComponentApiDoc = {
     | "StainedGlassText"
     | "CausticPoolText"
     | "FerrofluidText"
-    | "AnamorphicText";
+    | "AnamorphicText"
+    | "DominoChainText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1154,6 +1155,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "150 / 0.78",
         description: "Maximum Z dispersion and camera orbit sweep angle in radians.",
+      },
+    ],
+  },
+  {
+    name: "DominoChainText",
+    category: "physics",
+    summary:
+      "Arranges instanced bottom-pivoted domino tiles inside glyph silhouettes that topple in waves.",
+    handle: "DominoChainTextHandle { play, pause, triggerWave, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / spacing",
+        type: "ColorRepresentation / number",
+        defaultValue: "0xffdb33 / 9",
+        description: "Toppled highlight color and domino grid spacing.",
+      },
+      {
+        name: "waveSpeed / tiltAngle",
+        type: "number / number",
+        defaultValue: "1.4 / 1.15",
+        description: "Chain propagation speed and peak fall angle in radians.",
       },
     ],
   },
