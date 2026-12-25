@@ -2149,6 +2149,27 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "anamorphic" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <SliderRow
+                label="Depth spread"
+                value={state.depthSpread}
+                min={40}
+                max={240}
+                step={5}
+                onChange={(value) => update("depthSpread", value)}
+              />
+              <SliderRow
+                label="Sweep angle"
+                value={state.sweepAngle}
+                min={0.2}
+                max={1.2}
+                step={0.02}
+                onChange={(value) => update("sweepAngle", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"
