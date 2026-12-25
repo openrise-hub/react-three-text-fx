@@ -1,6 +1,7 @@
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import {
+  AnamorphicText,
   AsciiMatrixText,
   BalloonInflateText,
   BezierText,
@@ -910,6 +911,23 @@ export function TextEffectCanvas({
                 spikeHeight={state.spikeHeight}
                 spikeFrequency={state.spikeFrequency}
                 fieldRadius={state.fieldRadius}
+                maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "anamorphic" ? (
+              <AnamorphicText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                fontSize={state.fontSize}
+                depth={state.depth}
+                depthSpread={state.depthSpread}
+                sweepAngle={state.sweepAngle}
                 maxEdgeLength={state.maxEdgeLength}
                 animationProgress={progressProp}
                 speed={state.speed}

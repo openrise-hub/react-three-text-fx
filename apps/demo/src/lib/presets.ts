@@ -55,7 +55,8 @@ export type EffectKind =
   | "lenticular"
   | "stainedglass"
   | "caustic"
-  | "ferrofluid";
+  | "ferrofluid"
+  | "anamorphic";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -194,6 +195,7 @@ export type PlaygroundState = {
   spikeHeight: number;
   spikeFrequency: number;
   fieldRadius: number;
+  depthSpread: number;
 };
 
 export type EffectPreset = {
@@ -309,6 +311,7 @@ export const EFFECT_META: EffectMeta[] = [
   },
   { value: "caustic", label: "Caustic", component: "CausticPoolText", category: "optics" },
   { value: "ferrofluid", label: "Ferrofluid", component: "FerrofluidText", category: "physics" },
+  { value: "anamorphic", label: "Anamorphic", component: "AnamorphicText", category: "physics" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -456,6 +459,7 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   spikeHeight: 9,
   spikeFrequency: 0.09,
   fieldRadius: 110,
+  depthSpread: 150,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1239,6 +1243,22 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       maxEdgeLength: 12,
     },
   },
+  {
+    id: "forced-perspective",
+    label: "Forced Perspective",
+    effect: "anamorphic",
+    summary: "Scattered depth shards aligning into flat typography from the sweet-spot angle.",
+    values: {
+      effect: "anamorphic",
+      text: "ALIGN",
+      color: "#ffdb33",
+      fontSize: 82,
+      depth: 12,
+      depthSpread: 150,
+      sweepAngle: 0.78,
+      maxEdgeLength: 18,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1581,6 +1601,12 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `spikeHeight={${state.spikeHeight}}`,
       `spikeFrequency={${state.spikeFrequency}}`,
       `fieldRadius={${state.fieldRadius}}`,
+      `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "anamorphic") {
+    specificProps.push(
+      `depthSpread={${state.depthSpread}}`,
+      `sweepAngle={${state.sweepAngle}}`,
       `maxEdgeLength={${state.maxEdgeLength}}`,
     );
   }

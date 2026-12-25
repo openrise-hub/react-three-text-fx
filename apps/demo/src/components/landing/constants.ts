@@ -56,7 +56,8 @@ export type ComponentApiDoc = {
     | "LenticularText"
     | "StainedGlassText"
     | "CausticPoolText"
-    | "FerrofluidText";
+    | "FerrofluidText"
+    | "AnamorphicText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1137,6 +1138,22 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "0.09 / 110",
         description: "Magnetic ripple frequency and pointer attraction falloff radius.",
+      },
+    ],
+  },
+  {
+    name: "AnamorphicText",
+    category: "physics",
+    summary:
+      "Scatters shards across Z with inverse-perspective scaling so glyphs snap into alignment at yaw zero.",
+    handle: "AnamorphicTextHandle { play, pause, align, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "depthSpread / sweepAngle",
+        type: "number / number",
+        defaultValue: "150 / 0.78",
+        description: "Maximum Z dispersion and camera orbit sweep angle in radians.",
       },
     ],
   },
