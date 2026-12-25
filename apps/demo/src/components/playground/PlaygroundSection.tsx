@@ -2303,6 +2303,48 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "slitscan" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Background"
+                value={state.backgroundColor}
+                onChange={(value) => update("backgroundColor", value)}
+              />
+              <SliderRow
+                label="Slit delay"
+                value={state.slitDelay}
+                min={0.2}
+                max={4}
+                step={0.1}
+                onChange={(value) => update("slitDelay", value)}
+              />
+              <SliderRow
+                label="Smear strength"
+                value={state.smearStrength}
+                min={0.02}
+                max={0.4}
+                step={0.02}
+                onChange={(value) => update("smearStrength", value)}
+              />
+              <SliderRow
+                label="Chromatic split"
+                value={state.chromaticSplit}
+                min={0}
+                max={0.8}
+                step={0.02}
+                onChange={(value) => update("chromaticSplit", value)}
+              />
+              <SliderRow
+                label="Wave amplitude"
+                value={state.waveAmplitude}
+                min={0}
+                max={32}
+                step={1}
+                onChange={(value) => update("waveAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

@@ -61,7 +61,8 @@ export type ComponentApiDoc = {
     | "DominoChainText"
     | "EmberBurnText"
     | "PinArtText"
-    | "AccordionFoldText";
+    | "AccordionFoldText"
+    | "SlitScanText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1244,6 +1245,33 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number / number",
         defaultValue: "8 / 0.72",
         description: "Number of concertina pleat segments and maximum fold compression.",
+      },
+    ],
+  },
+  {
+    name: "SlitScanText",
+    category: "kinetic",
+    summary:
+      "Applies staggered temporal scan-band offsets with RGB delay across an undulating ribbon.",
+    handle: "SlitScanTextHandle { play, pause, reset, setProgress }",
+    props: [
+      {
+        name: "text / backgroundColor",
+        type: "string / ColorRepresentation",
+        defaultValue: "required / 0x111116",
+        description: "Repeated canvas typography text and backdrop color.",
+      },
+      {
+        name: "slitDelay / smearStrength",
+        type: "number / number",
+        defaultValue: "1.6 / 0.18",
+        description: "Vertical scan phase delay and horizontal shear displacement.",
+      },
+      {
+        name: "chromaticSplit / waveAmplitude",
+        type: "number / number",
+        defaultValue: "0.28 / 14",
+        description: "Per-channel RGB time offset and ribbon Z wave height.",
       },
     ],
   },

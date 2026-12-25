@@ -60,7 +60,8 @@ export type EffectKind =
   | "domino"
   | "ember"
   | "pinart"
-  | "accordion";
+  | "accordion"
+  | "slitscan";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -211,6 +212,9 @@ export type PlaygroundState = {
   pushDepth: number;
   folds: number;
   foldDepth: number;
+  slitDelay: number;
+  smearStrength: number;
+  chromaticSplit: number;
 };
 
 export type EffectPreset = {
@@ -247,6 +251,7 @@ export const NO_FONT_EFFECTS = new Set<EffectKind>([
   "ribbon",
   "lenticular",
   "accordion",
+  "slitscan",
 ]);
 
 export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
@@ -269,6 +274,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "laser",
   "pinart",
   "accordion",
+  "slitscan",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -335,6 +341,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "ember", label: "Ember", component: "EmberBurnText", category: "physics" },
   { value: "pinart", label: "PinArt", component: "PinArtText", category: "kinetic" },
   { value: "accordion", label: "Accordion", component: "AccordionFoldText", category: "kinetic" },
+  { value: "slitscan", label: "SlitScan", component: "SlitScanText", category: "kinetic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -494,6 +501,9 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   pushDepth: 28,
   folds: 8,
   foldDepth: 0.72,
+  slitDelay: 1.6,
+  smearStrength: 0.18,
+  chromaticSplit: 0.28,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1357,6 +1367,22 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       foldDepth: 0.72,
     },
   },
+  {
+    id: "analog-slitscan",
+    label: "Analog SlitScan",
+    effect: "slitscan",
+    summary: "Time-delayed horizontal scan bands stretching moving typography with RGB separation.",
+    values: {
+      effect: "slitscan",
+      text: "SLITSCAN",
+      color: "#ffdb33",
+      backgroundColor: "#111116",
+      slitDelay: 1.6,
+      smearStrength: 0.18,
+      chromaticSplit: 0.28,
+      waveAmplitude: 14,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1734,6 +1760,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `backgroundColor="${state.backgroundColor}"`,
       `folds={${state.folds}}`,
       `foldDepth={${state.foldDepth}}`,
+    );
+  } else if (state.effect === "slitscan") {
+    specificProps.push(
+      `backgroundColor="${state.backgroundColor}"`,
+      `slitDelay={${state.slitDelay}}`,
+      `smearStrength={${state.smearStrength}}`,
+      `chromaticSplit={${state.chromaticSplit}}`,
+      `waveAmplitude={${state.waveAmplitude}}`,
     );
   }
 
