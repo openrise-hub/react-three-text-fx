@@ -2368,6 +2368,48 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "metaball" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Accent color"
+                value={state.accentColor}
+                onChange={(value) => update("accentColor", value)}
+              />
+              <SliderRow
+                label="Ball count"
+                value={state.ballCount}
+                min={8}
+                max={48}
+                step={2}
+                onChange={(value) => update("ballCount", value)}
+              />
+              <SliderRow
+                label="Ball radius"
+                value={state.ballRadius}
+                min={6}
+                max={26}
+                step={1}
+                onChange={(value) => update("ballRadius", value)}
+              />
+              <SliderRow
+                label="Smoothness"
+                value={state.smoothness}
+                min={4}
+                max={28}
+                step={1}
+                onChange={(value) => update("smoothness", value)}
+              />
+              <SliderRow
+                label="Wobble"
+                value={state.wobbleAmplitude}
+                min={0}
+                max={14}
+                step={0.5}
+                onChange={(value) => update("wobbleAmplitude", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

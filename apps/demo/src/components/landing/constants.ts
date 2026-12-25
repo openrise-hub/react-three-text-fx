@@ -63,7 +63,8 @@ export type ComponentApiDoc = {
     | "PinArtText"
     | "AccordionFoldText"
     | "SlitScanText"
-    | "GearClockworkText";
+    | "GearClockworkText"
+    | "MetaballText";
   category: Exclude<EffectCategory, "all">;
   summary: string;
   handle: string;
@@ -1295,6 +1296,28 @@ export const apiDocs: ComponentApiDoc[] = [
         type: "number",
         defaultValue: "5",
         description: "Number of interlocking spur gears in the train.",
+      },
+    ],
+  },
+  {
+    name: "MetaballText",
+    category: "organic",
+    summary:
+      "Raymarches smooth-minimum liquid metaball spheres fusing organically into glyph silhouettes.",
+    handle: "MetaballTextHandle { play, pause, reset, setProgress }",
+    props: [
+      ...sharedProps,
+      {
+        name: "accentColor / smoothness",
+        type: "ColorRepresentation / number",
+        defaultValue: "0x22d3ee / 14",
+        description: "Fresnel rim tint and polynomial smooth-min blending radius.",
+      },
+      {
+        name: "ballCount / ballRadius / wobbleAmplitude",
+        type: "number / number / number",
+        defaultValue: "36 / 15 / 6",
+        description: "Number of raymarched spheres (max 48), base radius, and organic drift.",
       },
     ],
   },

@@ -89,6 +89,8 @@ export type {
 export { MagneticGlyphText } from "./components/MagneticGlyphText";
 export type { MeltingTextHandle, MeltingTextProps } from "./components/MeltingText";
 export { MeltingText } from "./components/MeltingText";
+export type { MetaballTextHandle, MetaballTextProps } from "./components/MetaballText";
+export { MetaballText } from "./components/MetaballText";
 export type { MobiusStripTextHandle, MobiusStripTextProps } from "./components/MobiusStripText";
 export { MobiusStripText } from "./components/MobiusStripText";
 export type { NeonTubeTextHandle, NeonTubeTextProps } from "./components/NeonTubeText";

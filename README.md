@@ -6,7 +6,7 @@
 
 **Live Playground:** [https://fx.openrise.tech](https://fx.openrise.tech)
 
-Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-five components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
+Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `three`). Fifty-six components organized across optics, physics, kinetic, organic, and retro styles, built with strict TypeScript, clean GPU disposal, declarative scrubbing, imperative playback handles, and `prefers-reduced-motion` support:
 
 ### Optics & Glass (11)
 
@@ -56,7 +56,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `SlitScanText`: analog slit-scan shader stretching moving canvas typography with RGB time offsets (no typeface JSON required)
 - `GearClockworkText`: metallic lettering framed by interlocking toothed spur gears rotating at matched tooth ratios
 
-### Organic & Sculptural (7)
+### Organic & Sculptural (8)
 
 - `MeltingText`: tessellated typography dripping downward with smooth floor pooling and perturbed Phong normals
 - `BalloonInflateText`: tessellated typography inflated along welded smooth normals into glossy floating foil balloons
@@ -65,6 +65,7 @@ Procedural 3D typography effects for React Three Fiber (`@react-three/fiber` + `
 - `CrystalGeodeText`: faceted instanced mineral crystal spires growing along extruded glyph normals
 - `OrigamiFoldText`: sequential beveled letters folding along crisp staggered architectural hinges
 - `TerrainReliefText`: canvas-sampled heightfield terrain relief mesh paired with an aligned wireframe (no typeface JSON required)
+- `MetaballText`: GPU raymarched smooth-minimum liquid spheres coalescing into glossy mercury letterforms
 
 ### Retro & Drafting (9)
 
@@ -134,7 +135,7 @@ Store your typeface JSON locally (for example, `public/fonts/helvetiker_bold.typ
 
 ### Shared Props
 
-All fifty-five components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
+All fifty-six components accept these common playback and accessibility props. Canvas-driven components (`KineticMarqueeText`, `ClothBannerText`, `TerrainReliefText`, `SplitFlapText`, `CylinderDrumText`, `MobiusStripText`, `RibbonWaveText`, `LenticularText`, `AccordionFoldText`, and `SlitScanText`) omit `fontPath` and `fontSize`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -206,6 +207,7 @@ All fifty-five components accept these common playback and accessibility props. 
 | `AccordionFoldText` | `backgroundColor` (`0x111116`), `folds` (`8`), `foldDepth` (`0.72`) | `AccordionFoldTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 | `SlitScanText` | `backgroundColor` (`0x111116`), `slitDelay` (`1.6`), `smearStrength` (`0.18`), `chromaticSplit` (`0.28`), `waveAmplitude` (`14`) | `SlitScanTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 | `GearClockworkText` | `gearColor` (`0xb45309`), `accentColor` (`0xffdb33`), `gearCount` (`5`) | `GearClockworkTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
+| `MetaballText` | `accentColor` (`0x22d3ee`), `ballCount` (`36`), `ballRadius` (`15`), `smoothness` (`14`), `wobbleAmplitude` (`6`) | `MetaballTextHandle`: `play()`, `pause()`, `reset()`, `setProgress(p)` |
 
 ## Reduced Motion
 
