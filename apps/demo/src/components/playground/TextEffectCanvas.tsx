@@ -33,6 +33,7 @@ import {
   LiquidChromeText,
   MagneticGlyphText,
   MeltingText,
+  MetaballText,
   MobiusStripText,
   NeonTubeText,
   OrbitText,
@@ -1035,6 +1036,24 @@ export function TextEffectCanvas({
                 fontSize={state.fontSize}
                 depth={state.depth}
                 gearCount={state.gearCount}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "metaball" ? (
+              <MetaballText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                ballCount={state.ballCount}
+                ballRadius={state.ballRadius}
+                smoothness={state.smoothness}
+                wobbleAmplitude={state.wobbleAmplitude}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

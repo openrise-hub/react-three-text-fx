@@ -62,7 +62,8 @@ export type EffectKind =
   | "pinart"
   | "accordion"
   | "slitscan"
-  | "clockwork";
+  | "clockwork"
+  | "metaball";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -218,6 +219,10 @@ export type PlaygroundState = {
   chromaticSplit: number;
   gearColor: string;
   gearCount: number;
+  ballCount: number;
+  ballRadius: number;
+  smoothness: number;
+  wobbleAmplitude: number;
 };
 
 export type EffectPreset = {
@@ -278,6 +283,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "pinart",
   "accordion",
   "slitscan",
+  "metaball",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -346,6 +352,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "accordion", label: "Accordion", component: "AccordionFoldText", category: "kinetic" },
   { value: "slitscan", label: "SlitScan", component: "SlitScanText", category: "kinetic" },
   { value: "clockwork", label: "Clockwork", component: "GearClockworkText", category: "kinetic" },
+  { value: "metaball", label: "Metaball", component: "MetaballText", category: "organic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -510,6 +517,10 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   chromaticSplit: 0.28,
   gearColor: "#b45309",
   gearCount: 5,
+  ballCount: 36,
+  ballRadius: 15,
+  smoothness: 14,
+  wobbleAmplitude: 6,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1405,6 +1416,23 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       gearCount: 5,
     },
   },
+  {
+    id: "liquid-metaballs",
+    label: "Liquid Metaballs",
+    effect: "metaball",
+    summary: "GPU raymarched smooth-minimum liquid spheres fusing across glyph silhouettes.",
+    values: {
+      effect: "metaball",
+      text: "BLOB",
+      color: "#e4e4e7",
+      accentColor: "#22d3ee",
+      fontSize: 82,
+      ballCount: 36,
+      ballRadius: 15,
+      smoothness: 14,
+      wobbleAmplitude: 6,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1796,6 +1824,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `gearColor="${state.gearColor}"`,
       `accentColor="${state.accentColor}"`,
       `gearCount={${state.gearCount}}`,
+    );
+  } else if (state.effect === "metaball") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `ballCount={${state.ballCount}}`,
+      `ballRadius={${state.ballRadius}}`,
+      `smoothness={${state.smoothness}}`,
+      `wobbleAmplitude={${state.wobbleAmplitude}}`,
     );
   }
 
