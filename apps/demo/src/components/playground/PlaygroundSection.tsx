@@ -2243,6 +2243,40 @@ export function PlaygroundSection({ state, onStateChange }: PlaygroundSectionPro
             </div>
           ) : null}
 
+          {state.effect === "pinart" ? (
+            <div className="flex flex-col gap-4 border-t border-[var(--border)] pt-4">
+              <ColorRow
+                label="Base color"
+                value={state.backColor}
+                onChange={(value) => update("backColor", value)}
+              />
+              <SliderRow
+                label="Pin spacing"
+                value={state.pinSpacing}
+                min={5}
+                max={14}
+                step={1}
+                onChange={(value) => update("pinSpacing", value)}
+              />
+              <SliderRow
+                label="Push depth"
+                value={state.pushDepth}
+                min={10}
+                max={52}
+                step={2}
+                onChange={(value) => update("pushDepth", value)}
+              />
+              <SliderRow
+                label="Wave speed"
+                value={state.waveSpeed}
+                min={0.4}
+                max={3.5}
+                step={0.1}
+                onChange={(value) => update("waveSpeed", value)}
+              />
+            </div>
+          ) : null}
+
           <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4">
             <SwitchRow
               label="Autoplay"

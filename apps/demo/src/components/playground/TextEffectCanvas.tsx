@@ -38,6 +38,7 @@ import {
   ParticleMorphText,
   PearlAuraText,
   PendulumSwingText,
+  PinArtText,
   PixelDissolveText,
   RibbonWaveText,
   ShockwaveRingText,
@@ -967,6 +968,23 @@ export function TextEffectCanvas({
                 burnWidth={state.burnWidth}
                 sparkCount={state.sparkCount}
                 riseHeight={state.riseHeight}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "pinart" ? (
+              <PinArtText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                backColor={state.backColor}
+                fontSize={state.fontSize}
+                pinSpacing={state.pinSpacing}
+                pushDepth={state.pushDepth}
+                waveSpeed={state.waveSpeed}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}
