@@ -1,3 +1,8 @@
+export type {
+  AccordionFoldTextHandle,
+  AccordionFoldTextProps,
+} from "./components/AccordionFoldText";
+export { AccordionFoldText } from "./components/AccordionFoldText";
 export type { AnamorphicTextHandle, AnamorphicTextProps } from "./components/AnamorphicText";
 export { AnamorphicText } from "./components/AnamorphicText";
 export type { AsciiMatrixTextHandle, AsciiMatrixTextProps } from "./components/AsciiMatrixText";
