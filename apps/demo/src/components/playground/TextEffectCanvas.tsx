@@ -13,6 +13,7 @@ import {
   ConstellationText,
   CrystalGeodeText,
   CylinderDrumText,
+  DominoChainText,
   ElasticStretchText,
   ExplodingText,
   FerrofluidText,
@@ -929,6 +930,23 @@ export function TextEffectCanvas({
                 depthSpread={state.depthSpread}
                 sweepAngle={state.sweepAngle}
                 maxEdgeLength={state.maxEdgeLength}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "domino" ? (
+              <DominoChainText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                spacing={state.dominoSpacing}
+                waveSpeed={state.waveSpeed}
+                tiltAngle={state.tiltAngle}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

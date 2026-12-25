@@ -56,7 +56,8 @@ export type EffectKind =
   | "stainedglass"
   | "caustic"
   | "ferrofluid"
-  | "anamorphic";
+  | "anamorphic"
+  | "domino";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -196,6 +197,9 @@ export type PlaygroundState = {
   spikeFrequency: number;
   fieldRadius: number;
   depthSpread: number;
+  dominoSpacing: number;
+  waveSpeed: number;
+  tiltAngle: number;
 };
 
 export type EffectPreset = {
@@ -242,6 +246,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "mobius",
   "ribbon",
   "lenticular",
+  "domino",
   "stroke",
   "voxel",
   "flipdot",
@@ -312,6 +317,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "caustic", label: "Caustic", component: "CausticPoolText", category: "optics" },
   { value: "ferrofluid", label: "Ferrofluid", component: "FerrofluidText", category: "physics" },
   { value: "anamorphic", label: "Anamorphic", component: "AnamorphicText", category: "physics" },
+  { value: "domino", label: "Domino", component: "DominoChainText", category: "physics" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -460,6 +466,9 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   spikeFrequency: 0.09,
   fieldRadius: 110,
   depthSpread: 150,
+  dominoSpacing: 9,
+  waveSpeed: 1.4,
+  tiltAngle: 1.15,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1259,6 +1268,22 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       maxEdgeLength: 18,
     },
   },
+  {
+    id: "domino-wave",
+    label: "Domino Wave",
+    effect: "domino",
+    summary: "Instanced bottom-pivoted domino tiles toppling in a chain wave across each glyph.",
+    values: {
+      effect: "domino",
+      text: "CHAIN",
+      color: "#f5f5f5",
+      accentColor: "#ffdb33",
+      fontSize: 84,
+      dominoSpacing: 9,
+      waveSpeed: 1.4,
+      tiltAngle: 1.15,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1608,6 +1633,13 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `depthSpread={${state.depthSpread}}`,
       `sweepAngle={${state.sweepAngle}}`,
       `maxEdgeLength={${state.maxEdgeLength}}`,
+    );
+  } else if (state.effect === "domino") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `spacing={${state.dominoSpacing}}`,
+      `waveSpeed={${state.waveSpeed}}`,
+      `tiltAngle={${state.tiltAngle}}`,
     );
   }
 

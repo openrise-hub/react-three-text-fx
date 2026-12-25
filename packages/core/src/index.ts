@@ -34,6 +34,8 @@ export type { CrystalGeodeTextHandle, CrystalGeodeTextProps } from "./components
 export { CrystalGeodeText } from "./components/CrystalGeodeText";
 export type { CylinderDrumTextHandle, CylinderDrumTextProps } from "./components/CylinderDrumText";
 export { CylinderDrumText } from "./components/CylinderDrumText";
+export type { DominoChainTextHandle, DominoChainTextProps } from "./components/DominoChainText";
+export { DominoChainText } from "./components/DominoChainText";
 export type {
   ElasticStretchTextHandle,
   ElasticStretchTextProps,
