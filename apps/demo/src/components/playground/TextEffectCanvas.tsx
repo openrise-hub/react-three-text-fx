@@ -17,6 +17,7 @@ import {
   DominoChainText,
   ElasticStretchText,
   EmberBurnText,
+  EmbroideryText,
   ExplodingText,
   FerrofluidText,
   FlipDotText,
@@ -1054,6 +1055,24 @@ export function TextEffectCanvas({
                 ballRadius={state.ballRadius}
                 smoothness={state.smoothness}
                 wobbleAmplitude={state.wobbleAmplitude}
+                animationProgress={progressProp}
+                speed={state.speed}
+                autoplay={state.autoplay}
+                respectReducedMotion={state.respectReducedMotion}
+              />
+            ) : null}
+
+            {state.effect === "embroidery" ? (
+              <EmbroideryText
+                text={displayText}
+                fontPath={LOCAL_FONT_PATH}
+                color={state.color}
+                accentColor={state.accentColor}
+                fontSize={state.fontSize}
+                stitchSpacing={state.stitchSpacing}
+                stitchLength={state.stitchLength}
+                stitchAngle={state.stitchAngle}
+                sewDuration={state.sewDuration}
                 animationProgress={progressProp}
                 speed={state.speed}
                 autoplay={state.autoplay}

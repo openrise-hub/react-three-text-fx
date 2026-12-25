@@ -63,7 +63,8 @@ export type EffectKind =
   | "accordion"
   | "slitscan"
   | "clockwork"
-  | "metaball";
+  | "metaball"
+  | "embroidery";
 
 export type PlaygroundState = {
   effect: EffectKind;
@@ -223,6 +224,10 @@ export type PlaygroundState = {
   ballRadius: number;
   smoothness: number;
   wobbleAmplitude: number;
+  stitchSpacing: number;
+  stitchLength: number;
+  stitchAngle: number;
+  sewDuration: number;
 };
 
 export type EffectPreset = {
@@ -284,6 +289,7 @@ export const NO_DEPTH_EFFECTS = new Set<EffectKind>([
   "accordion",
   "slitscan",
   "metaball",
+  "embroidery",
 ]);
 
 export const EFFECT_META: EffectMeta[] = [
@@ -353,6 +359,7 @@ export const EFFECT_META: EffectMeta[] = [
   { value: "slitscan", label: "SlitScan", component: "SlitScanText", category: "kinetic" },
   { value: "clockwork", label: "Clockwork", component: "GearClockworkText", category: "kinetic" },
   { value: "metaball", label: "Metaball", component: "MetaballText", category: "organic" },
+  { value: "embroidery", label: "Embroidery", component: "EmbroideryText", category: "organic" },
 ];
 
 export const COLOR_SWATCHES = [
@@ -521,6 +528,10 @@ export const DEFAULT_PLAYGROUND_STATE: PlaygroundState = {
   ballRadius: 15,
   smoothness: 14,
   wobbleAmplitude: 6,
+  stitchSpacing: 6,
+  stitchLength: 8.5,
+  stitchAngle: 0.65,
+  sewDuration: 3.6,
 };
 
 export const EFFECT_PRESETS: EffectPreset[] = [
@@ -1433,6 +1444,24 @@ export const EFFECT_PRESETS: EffectPreset[] = [
       wobbleAmplitude: 6,
     },
   },
+  {
+    id: "silk-embroidery",
+    label: "Silk Embroidery",
+    effect: "embroidery",
+    summary:
+      "Instanced satin-stitch thread capsules with silk sheen sewing progressively across glyphs.",
+    values: {
+      effect: "embroidery",
+      text: "SEWN",
+      color: "#f43f5e",
+      accentColor: "#ffdb33",
+      fontSize: 84,
+      stitchSpacing: 6,
+      stitchLength: 8.5,
+      stitchAngle: 0.65,
+      sewDuration: 3.6,
+    },
+  },
 ];
 
 export function formatEscapedJsxText(text: string): string {
@@ -1832,6 +1861,14 @@ export function generateEffectSnippet(state: PlaygroundState): string {
       `ballRadius={${state.ballRadius}}`,
       `smoothness={${state.smoothness}}`,
       `wobbleAmplitude={${state.wobbleAmplitude}}`,
+    );
+  } else if (state.effect === "embroidery") {
+    specificProps.push(
+      `accentColor="${state.accentColor}"`,
+      `stitchSpacing={${state.stitchSpacing}}`,
+      `stitchLength={${state.stitchLength}}`,
+      `stitchAngle={${state.stitchAngle}}`,
+      `sewDuration={${state.sewDuration}}`,
     );
   }
 
